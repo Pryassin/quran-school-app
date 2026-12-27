@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme/app_typography.dart';
 
@@ -10,15 +11,20 @@ class AppBrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset('assets/images/logo.png', width: 40, height: 39),
+        SvgPicture.asset(
+          'assets/images/school_logo.svg',
+          width: 40,
+          height: 40,
+          excludeFromSemantics: true,
+        ),
         const SizedBox(width: 8),
         const Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('ASSAHABA', style: AppTypography.brandTitle),
+              Text('THE COMPANIONS SCHOOL', style: AppTypography.brandTitle),
               Text(
-                'Centre Communautaire Islamic',
+                'Assahaba Islamic Center',
                 style: AppTypography.brandSubtitle,
               ),
             ],

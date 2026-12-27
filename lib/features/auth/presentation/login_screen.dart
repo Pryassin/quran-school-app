@@ -187,22 +187,19 @@ class _LoginHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // The largest copy there is, because this logo is bigger than on Home.
-        // TODO: Replace with a larger or SVG logo
-        Image.asset(
-          'assets/images/4.0x/logo.png',
+        SvgPicture.asset(
+          'assets/images/school_logo.svg',
           width: 110,
-          height: 107.25,
-          filterQuality: FilterQuality.medium,
+          height: 110,
           excludeFromSemantics: true,
         ),
         const SizedBox(height: 26),
         const Text.rich(
           TextSpan(
-            text: 'Welcome to ',
+            text: 'Welcome to\n',
             children: [
               TextSpan(
-                text: 'Assahaba',
+                text: 'The Companions School',
                 style: TextStyle(color: AppColors.primaryGreen),
               ),
             ],

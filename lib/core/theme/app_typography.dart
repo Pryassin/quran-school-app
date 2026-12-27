@@ -282,7 +282,7 @@ abstract final class AppTypography {
     height: 18 / 12,
   );
 
-  // "Welcome to Assahaba" on the login screen: Rubik Semi Bold 22.
+  // "Welcome to The Companions School" on the login screen: Rubik Semi Bold 22.
   static const loginTitle = TextStyle(
     fontFamily: fontFamily,
     fontSize: 22,

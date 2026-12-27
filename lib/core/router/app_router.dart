@@ -92,8 +92,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // TODO: Replace with the parent and admin screens
       GoRoute(
         path: '/other-role',
-        builder: (context, state) =>
-            const ComingSoonScreen(title: 'Assahaba', showLogout: true),
+        builder: (context, state) => const ComingSoonScreen(
+          title: 'The Companions School',
+          showLogout: true,
+        ),
       ),
       GoRoute(
         path: '/student/homework-submitted',
