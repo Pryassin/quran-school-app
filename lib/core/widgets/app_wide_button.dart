@@ -9,6 +9,7 @@ import 'app_spinner.dart';
 class AppWideButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
+  final Color color;
 
   /// Fades the button, shows a spinner and ignores taps.
   final bool isLoading;
@@ -17,6 +18,7 @@ class AppWideButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
+    this.color = AppColors.primaryGreen,
     this.isLoading = false,
   });
 
@@ -33,8 +35,8 @@ class AppWideButton extends StatelessWidget {
     return FilledButton(
       onPressed: isLoading ? null : onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.primaryGreen,
-        disabledBackgroundColor: AppColors.primaryGreen.withValues(alpha: 0.78),
+        backgroundColor: color,
+        disabledBackgroundColor: color.withValues(alpha: 0.78),
         foregroundColor: Colors.white,
         minimumSize: const Size(double.infinity, 40),
         tapTargetSize: MaterialTapTargetSize.padded,

@@ -4,12 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/providers/session_provider.dart';
-import '../../features/student/presentation/homework_editor_screen.dart';
+import '../../shared/screens/homework_editor_screen.dart';
 import '../../shared/screens/pdf_screen.dart';
 import '../../shared/screens/photo_screen.dart';
-import '../../features/student/presentation/homework_preview_screen.dart';
+import '../../features/student/presentation/student_homework_preview_screen.dart';
 import '../../features/student/presentation/homework_submission_screen.dart';
 import '../widgets/app_success_screen.dart';
+import '../widgets/coming_soon_screen.dart';
 import '../../features/student/presentation/student_assignment_details_screen.dart';
 import '../../features/student/presentation/student_assignments_screen.dart';
 import '../../features/student/presentation/student_attendance_screen.dart';
@@ -23,7 +24,12 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/student/presentation/student_progress_screen.dart';
 import '../../features/student/presentation/student_schedule_screen.dart';
 import '../../features/student/presentation/student_shell.dart';
+import '../../features/teacher/presentation/teacher_assignment_form_screen.dart';
+import '../../features/teacher/presentation/teacher_assignment_preview_screen.dart';
+import '../../features/teacher/presentation/teacher_assignment_screen.dart';
+import '../../features/teacher/presentation/teacher_assignments_screen.dart';
 import '../../features/teacher/presentation/teacher_grade_screen.dart';
+import '../../features/teacher/providers/teacher_assignments_provider.dart';
 import '../../features/teacher/presentation/teacher_group_list_screen.dart';
 import '../../features/teacher/presentation/teacher_groups_screen.dart';
 import '../../features/teacher/presentation/teacher_home_screen.dart';
@@ -31,7 +37,35 @@ import '../../features/teacher/presentation/teacher_homework_list_screen.dart';
 import '../../features/teacher/presentation/teacher_homework_screen.dart';
 import '../../features/teacher/presentation/teacher_schedule_screen.dart';
 import '../../features/teacher/presentation/teacher_shell.dart';
-import '../widgets/coming_soon_screen.dart';
+
+/// The form of an assignment, with its preview and text editor.
+GoRoute _assignmentFormRoute(
+  String path,
+  GlobalKey<NavigatorState> rootNavigatorKey,
+) {
+  String draftIdOf(GoRouterState state) =>
+      state.pathParameters['id'] ?? newAssignmentId;
+  return GoRoute(
+    path: path,
+    builder: (context, state) =>
+        TeacherAssignmentFormScreen(draftId: draftIdOf(state)),
+    routes: [
+      GoRoute(
+        path: 'preview',
+        builder: (context, state) =>
+            TeacherAssignmentPreviewScreen(draftId: draftIdOf(state)),
+      ),
+      GoRoute(
+        path: 'write',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => HomeworkEditorScreen(
+          draftId: draftIdOf(state),
+          hint: 'Instructions',
+        ),
+      ),
+    ],
+  );
+}
 
 final _editProfileRoute = GoRoute(
   path: 'edit',
@@ -76,6 +110,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           onDone: () => context.go(
             '/teacher/homework/${state.pathParameters['groupId']}',
           ),
+        ),
+      ),
+      GoRoute(
+        path: '/teacher/assignment-sent',
+        builder: (context, state) => AppSuccessScreen(
+          message: 'Your homework has been successfully sent',
+          actionLabel: 'Back to recent',
+          onDone: () => context.go('/teacher/assignments'),
         ),
       ),
       GoRoute(
@@ -160,16 +202,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         routes: [
                           GoRoute(
                             path: 'preview',
-                            builder: (context, state) => HomeworkPreviewScreen(
-                              assignmentId: state.pathParameters['id']!,
-                            ),
+                            builder: (context, state) =>
+                                StudentHomeworkPreviewScreen(
+                                  assignmentId: state.pathParameters['id']!,
+                                ),
                           ),
                           // Above the tabs: the design has no bottom bar here.
                           GoRoute(
                             path: 'write',
                             parentNavigatorKey: rootNavigatorKey,
                             builder: (context, state) => HomeworkEditorScreen(
-                              assignmentId: state.pathParameters['id']!,
+                              draftId: state.pathParameters['id']!,
                             ),
                           ),
                         ],
@@ -216,6 +259,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         ),
                         routes: [
                           GoRoute(
+                            path: 'assignment/:id',
+                            builder: (context, state) =>
+                                TeacherAssignmentScreen(
+                                  assignmentId: state.pathParameters['id']!,
+                                  canEdit: false,
+                                ),
+                          ),
+                          GoRoute(
                             path: ':id',
                             builder: (context, state) => TeacherHomeworkScreen(
                               groupId: state.pathParameters['groupId']!,
@@ -255,11 +306,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              // TODO: Replace with the recent assignments
               GoRoute(
                 path: '/teacher/assignments',
-                builder: (context, state) =>
-                    const ComingSoonScreen(title: 'Assignments'),
+                builder: (context, state) => const TeacherAssignmentsScreen(),
+                routes: [
+                  _assignmentFormRoute('new', rootNavigatorKey),
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) => TeacherAssignmentScreen(
+                      assignmentId: state.pathParameters['id']!,
+                    ),
+                    routes: [_assignmentFormRoute('edit', rootNavigatorKey)],
+                  ),
+                ],
               ),
             ],
           ),

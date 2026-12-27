@@ -1,30 +1,24 @@
+import 'homework_draft.dart';
 import 'homework_submission.dart';
+import 'submitted_file.dart';
 
 enum AssignmentStatus { pending, submitted, graded }
-
-/// A file the teacher added to an assignment.
-class AssignmentAttachment {
-  final String name;
-  final String url;
-
-  const AssignmentAttachment({required this.name, required this.url});
-
-  bool get isPdf => name.toLowerCase().endsWith('.pdf');
-}
 
 class StudentAssignment {
   final String id;
   final String title;
-  final String description;
+
+  /// Has no title of its own.
+  final WrittenAnswer instructions;
+
+  /// From the teacher.
+  final List<SubmittedFile> files;
   final String subjectName;
   final String teacherName;
   final String? teacherPhotoId;
 
   /// The last day to send the homework.
   final DateTime dueDate;
-
-  /// Files from the teacher. In the design, but not in the API yet.
-  final List<AssignmentAttachment> attachments;
 
   /// What the student sent, or null if nothing was sent yet.
   final HomeworkSubmission? submission;
@@ -36,12 +30,12 @@ class StudentAssignment {
   const StudentAssignment({
     required this.id,
     required this.title,
-    required this.description,
+    required this.instructions,
+    this.files = const [],
     required this.subjectName,
     required this.teacherName,
     this.teacherPhotoId,
     required this.dueDate,
-    this.attachments = const [],
     this.submission,
     this.grade,
     this.remarks,
@@ -52,7 +46,12 @@ class StudentAssignment {
     return StudentAssignment(
       id: json['id'] as String,
       title: json['title'] as String,
-      description: json['description'] as String? ?? '',
+      instructions: WrittenAnswer.fromFormat(
+        title: '',
+        text: json['description'] as String? ?? '',
+        formatJson: json['descriptionFormat'] as String?,
+      ),
+      files: SubmittedFile.listFromJson(json['files']),
       subjectName: json['subjectName'] as String,
       teacherName: json['teacherName'] as String,
       teacherPhotoId: json['teacherPhotoId'] as String?,

@@ -32,6 +32,9 @@ class TeacherGroup {
     required this.students,
   });
 
+  /// "Class A - Tajweed".
+  String get name => '$className - $subjectName';
+
   factory TeacherGroup.fromJson(Map<String, dynamic> json) => TeacherGroup(
     id: json['id'] as String,
     className: json['className'] as String,

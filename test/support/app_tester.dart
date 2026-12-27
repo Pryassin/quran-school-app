@@ -25,18 +25,6 @@ extension AppTester on WidgetTester {
     await pump();
   }
 
-  /// Scrolls a page with a button at the bottom until [text] is built.
-  Future<void> scrollToText(String text) => scrollUntilVisible(
-    find.text(text),
-    200,
-    scrollable: find
-        .descendant(
-          of: find.byType(CustomScrollView),
-          matching: find.byType(Scrollable),
-        )
-        .first,
-  );
-
   /// A phone of 320 x 568 with text twice as large.
   void useSmallPhone() {
     view.physicalSize = const Size(320, 568);

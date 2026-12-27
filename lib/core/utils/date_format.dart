@@ -12,6 +12,13 @@ String formatDate(DateTime date) {
   return '$day-$month-${date.year}';
 }
 
+/// "2025-12-05", as the backend reads it.
+String formatApiDate(DateTime date) => DateTime.utc(
+  date.year,
+  date.month,
+  date.day,
+).toIso8601String().substring(0, 10);
+
 /// "Dec 05, 2025", as in the teacher app.
 String formatLongDate(DateTime date) =>
     '${_months[date.month - 1]} ${date.day.toString().padLeft(2, '0')}, '

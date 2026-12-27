@@ -155,7 +155,7 @@ void main() {
 
     await tester.tapText('Delete Account');
     await tester.pumpAndSettle();
-    await tester.tapText('Cancel');
+    await tester.tapText('No, Cancel');
     await tester.pumpAndSettle();
     expect(backend.count(post), 0);
 

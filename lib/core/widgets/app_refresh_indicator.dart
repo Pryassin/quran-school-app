@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import 'app_messenger.dart';
 
 /// Pull down to refresh. Says so when [onRefresh] fails; the content that was
 /// already loaded stays.
@@ -29,10 +30,7 @@ class AppRefreshIndicator extends StatelessWidget {
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(content: Text('Could not refresh. Try again.')),
-        );
+          .showMessage('Could not refresh. Try again.');
     }
   }
 }

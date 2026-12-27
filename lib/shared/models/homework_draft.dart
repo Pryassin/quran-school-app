@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/painting.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 
+import 'submitted_file.dart';
+
 /// Formatting of one character of a written answer.
 class AnswerStyle {
   final bool bold;
@@ -79,7 +81,7 @@ class AnswerStyle {
   int get hashCode => Object.hash(bold, italic, underline, strike, color);
 }
 
-/// The text part of a homework, written in the text editor.
+/// The text of a homework or of its instructions, written in the text editor.
 class WrittenAnswer {
   /// Limits of the backend.
   static const maxTitleLength = 200;
@@ -173,19 +175,50 @@ class HomeworkPdf {
   });
 }
 
-/// Homework that is being prepared and has not been sent yet.
+/// Homework that is being prepared and has not been sent yet: the answer of a
+/// student, or the instructions of a teacher.
 class HomeworkDraft {
   final WrittenAnswer answer;
   final List<XFile> photos;
   final HomeworkPdf? pdf;
 
+  /// Files that the backend has already, when a teacher changes an assignment.
+  final List<SubmittedFile> sentFiles;
+
+  /// The group that gets the homework. Only for teachers.
+  final String? groupId;
+
+  /// The last day to send the homework. Only for teachers.
+  final DateTime? dueDate;
+
   const HomeworkDraft({
     this.answer = const WrittenAnswer(),
     this.photos = const [],
     this.pdf,
+    this.sentFiles = const [],
+    this.groupId,
+    this.dueDate,
   });
 
+  /// [pdf] is a function so that it can also be set to null.
+  HomeworkDraft copyWith({
+    WrittenAnswer? answer,
+    List<XFile>? photos,
+    HomeworkPdf? Function()? pdf,
+    List<SubmittedFile>? sentFiles,
+    String? groupId,
+    DateTime? dueDate,
+  }) => HomeworkDraft(
+    answer: answer ?? this.answer,
+    photos: photos ?? this.photos,
+    pdf: pdf == null ? this.pdf : pdf(),
+    sentFiles: sentFiles ?? this.sentFiles,
+    groupId: groupId ?? this.groupId,
+    dueDate: dueDate ?? this.dueDate,
+  );
+
+  int get fileCount => sentFiles.length + photos.length + (pdf == null ? 0 : 1);
+
   /// Whether there is nothing to send. A title alone is not an answer.
-  bool get isEmpty =>
-      answer.text.trim().isEmpty && photos.isEmpty && pdf == null;
+  bool get isEmpty => answer.text.trim().isEmpty && fileCount == 0;
 }

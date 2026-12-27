@@ -6,6 +6,8 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/network/api_error.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_messenger.dart';
+import '../../../../core/widgets/app_sheet.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_user_avatar.dart';
 import '../../../../core/widgets/app_spinner.dart';
@@ -30,13 +32,9 @@ class _ProfilePhotoState extends ConsumerState<ProfilePhoto> {
   bool _isSaving = false;
 
   Future<void> _change({required bool hasPhoto}) async {
-    final action = await showModalBottomSheet<_PhotoAction>(
-      context: context,
-      useRootNavigator: true,
-      showDragHandle: true,
-      backgroundColor: AppColors.background,
-      isScrollControlled: true,
-      builder: (_) => _PhotoSheet(hasPhoto: hasPhoto),
+    final action = await showAppSheet<_PhotoAction>(
+      context,
+      _PhotoSheet(hasPhoto: hasPhoto),
     );
     if (action == null || !mounted) return;
 
@@ -57,9 +55,7 @@ class _ProfilePhotoState extends ConsumerState<ProfilePhoto> {
         await profile.uploadPhoto(photo);
       }
     } on Exception catch (error) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(_messageOf(error))));
+      messenger.showMessage(_messageOf(error));
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }

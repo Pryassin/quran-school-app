@@ -70,7 +70,7 @@ class AssignmentCard extends StatelessWidget {
               // Submitted cards keep the space of the "See more" button.
               constraints: BoxConstraints(minHeight: isPending ? 60 : 92),
               child: Text(
-                _preview(assignment.description),
+                _preview(assignment.instructions.text),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.cardBody.copyWith(color: textColor),

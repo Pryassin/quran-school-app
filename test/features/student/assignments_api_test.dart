@@ -9,12 +9,12 @@ import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/core/router/app_router.dart';
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
-import 'package:quran_school_app/features/student/data/student_assignments_repository.dart';
 import 'package:quran_school_app/shared/screens/pdf_screen.dart';
-import 'package:quran_school_app/features/student/providers/homework_draft_provider.dart';
+import 'package:quran_school_app/shared/providers/homework_draft_provider.dart';
 import 'package:quran_school_app/features/student/providers/student_assignments_provider.dart';
 import 'package:quran_school_app/shared/models/assignment_model.dart';
 import 'package:quran_school_app/shared/models/homework_draft.dart';
+import 'package:quran_school_app/shared/models/homework_exception.dart';
 
 import '../../support/app_tester.dart';
 import '../../support/fake_backend.dart';
@@ -107,6 +107,25 @@ void main() {
     expect(sent.answer.align, TextAlign.left);
     expect(sent.files.single.name, 'work.pdf');
     expect(sent.files.single.isImage, isFalse);
+  });
+
+  test('reads the instructions and files of the teacher', () {
+    final item = StudentAssignment.fromJson({
+      ..._assignment('new'),
+      'descriptionFormat': '{"runs":[{"start":0,"end":4,"bold":true}]}',
+      'files': [
+        {
+          'id': 'f1',
+          'fileName': 'lesson.pdf',
+          'contentType': 'application/pdf',
+          'sizeInBytes': 2048,
+        },
+      ],
+    });
+    expect(item.instructions.text, 'Read the lesson.');
+    expect(item.instructions.styles.first.bold, isTrue);
+    expect(item.instructions.styles.last.bold, isFalse);
+    expect(item.files.single.name, 'lesson.pdf');
   });
 
   test('keeps the text when its formatting cannot be read', () {

@@ -172,11 +172,7 @@ void main() {
     tester.useSmallPhone();
     await openList(tester);
     expect(tester.takeException(), isNull);
-    await tester.tapText('Evaluate');
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-    for (final button in ['Evaluate', 'Submit']) {
-      await tester.scrollToText(button);
+    for (final button in ['Evaluate', 'Evaluate', 'Submit']) {
       await tester.tapText(button);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: button);

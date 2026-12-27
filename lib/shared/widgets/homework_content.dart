@@ -9,7 +9,7 @@ import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_chevron.dart';
 import '../../core/widgets/app_tappable.dart';
 import '../models/homework_draft.dart';
-import '../models/homework_submission.dart';
+import '../models/submitted_file.dart';
 import 'answer_text_controller.dart';
 
 /// A written text with its PDFs and photos. Tapping a file opens it.

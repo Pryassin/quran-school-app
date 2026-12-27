@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/app_tappable.dart';
-import '../../../../shared/widgets/answer_text_controller.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/app_tappable.dart';
+import 'answer_text_controller.dart';
 
 /// Formatting bar of the text editor. Figma: a 234 x 32 pill with icons every
 /// 24 px. The color square swaps the icons for a row of colors.

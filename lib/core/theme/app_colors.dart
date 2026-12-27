@@ -55,6 +55,8 @@ abstract final class AppColors {
   static const absenceCardBg = Color(0xFFFAF9FA);
   static const absentBg = Color(0xFFF3D8D8);
 
+  static const dialogBg = Color(0xFFEEEEEE);
+
   // Teacher: homework and grading
   static const pendingBg = Color(0xFFFDE5BD);
   static const feedbackBg = Color(0xFFE9E7EC);

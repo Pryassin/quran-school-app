@@ -11,7 +11,6 @@ import '../../../core/widgets/app_state_message.dart';
 import '../../../core/widgets/app_wide_button.dart';
 import '../../../shared/models/assignment_model.dart';
 import '../providers/student_assignments_provider.dart';
-import 'widgets/assignment_attachments.dart';
 import 'widgets/assignment_details_skeleton.dart';
 import '../../../shared/widgets/homework_header.dart';
 import '../../../shared/widgets/titled_text.dart';
@@ -146,11 +145,11 @@ class _DetailsCard extends StatelessWidget {
             date: formatDate(assignment.dueDate),
           ),
           const SizedBox(height: 24),
-          TitledText(title: 'Instructions:', text: assignment.description),
-          if (assignment.attachments.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            AssignmentAttachments(attachments: assignment.attachments),
-          ],
+          HomeworkContent(
+            title: 'Instructions:',
+            answer: assignment.instructions,
+            files: assignment.files,
+          ),
           if (submission != null && !submission.isEmpty) ...[
             const SizedBox(height: 24),
             HomeworkContent(

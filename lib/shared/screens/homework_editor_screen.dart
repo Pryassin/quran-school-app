@@ -3,20 +3,27 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
-import '../../../core/widgets/app_screen_header.dart';
-import '../../../shared/models/homework_draft.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/widgets/app_screen_header.dart';
+import '../models/homework_draft.dart';
 import '../providers/homework_draft_provider.dart';
-import '../../../shared/widgets/answer_text_controller.dart';
-import 'widgets/answer_toolbar.dart';
+import '../widgets/answer_text_controller.dart';
+import '../widgets/answer_toolbar.dart';
 
-/// Writes the text part of the homework, from the Figma frame "Text Editor".
-/// The text is saved to the draft when the student goes back.
+/// Writes the text of a homework or of its instructions, from the Figma frame
+/// "Text Editor". The text is saved to the draft when the person goes back.
 class HomeworkEditorScreen extends ConsumerStatefulWidget {
-  final String assignmentId;
+  final String draftId;
 
-  const HomeworkEditorScreen({super.key, required this.assignmentId});
+  /// Shown while there is no text.
+  final String hint;
+
+  const HomeworkEditorScreen({
+    super.key,
+    required this.draftId,
+    this.hint = 'Answer',
+  });
 
   @override
   ConsumerState<HomeworkEditorScreen> createState() =>
@@ -25,7 +32,7 @@ class HomeworkEditorScreen extends ConsumerStatefulWidget {
 
 class _HomeworkEditorScreenState extends ConsumerState<HomeworkEditorScreen> {
   late final WrittenAnswer _initial = ref
-      .read(homeworkDraftProvider(widget.assignmentId))
+      .read(homeworkDraftProvider(widget.draftId))
       .answer;
   late final _title = TextEditingController(text: _initial.title);
   late final _body = AnswerTextController(_initial);
@@ -33,7 +40,7 @@ class _HomeworkEditorScreenState extends ConsumerState<HomeworkEditorScreen> {
 
   void _save() {
     ref
-        .read(homeworkDraftProvider(widget.assignmentId).notifier)
+        .read(homeworkDraftProvider(widget.draftId).notifier)
         .setAnswer(
           WrittenAnswer(
             title: _title.text,
@@ -100,7 +107,7 @@ class _HomeworkEditorScreenState extends ConsumerState<HomeworkEditorScreen> {
                   cursorColor: AppColors.navSelected,
                   textCapitalization: TextCapitalization.sentences,
                   keyboardType: TextInputType.multiline,
-                  decoration: _decoration('Answer', AppTypography.editorBody)
+                  decoration: _decoration(widget.hint, AppTypography.editorBody)
                       .copyWith(
                         // The field keeps 3 px free for the cursor, so 13 + 3 = 16.
                         contentPadding: const EdgeInsets.only(

@@ -37,7 +37,13 @@ class TeacherHomeworkScreen extends StatelessWidget {
           label: homework.isCorrected ? 'Change evaluation' : 'Evaluate',
           onPressed: () => context.go('$listPath/$homeworkId/grade'),
         ),
-        children: [_HomeworkCard(homework: homework)],
+        children: [
+          _HomeworkCard(
+            homework: homework,
+            onViewAssignment: () =>
+                context.push('$listPath/assignment/${homework.assignmentId}'),
+          ),
+        ],
       ),
     );
   }
@@ -45,8 +51,9 @@ class TeacherHomeworkScreen extends StatelessWidget {
 
 class _HomeworkCard extends StatelessWidget {
   final StudentHomework homework;
+  final VoidCallback onViewAssignment;
 
-  const _HomeworkCard({required this.homework});
+  const _HomeworkCard({required this.homework, required this.onViewAssignment});
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +74,22 @@ class _HomeworkCard extends StatelessWidget {
             title: 'Answer',
             answer: homework.submission.answer,
             files: homework.submission.files,
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ActionChip(
+              onPressed: onViewAssignment,
+              avatar: const Icon(
+                Icons.open_in_new,
+                color: AppColors.assignmentText,
+              ),
+              label: const Text(
+                'View homework',
+                style: AppTypography.bodyMuted,
+              ),
+              backgroundColor: AppColors.selectedBg,
+              side: BorderSide.none,
+            ),
           ),
           if (grade != null) ...[
             const Divider(height: 1, color: AppColors.heroCardBorder),

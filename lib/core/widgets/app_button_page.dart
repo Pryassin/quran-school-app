@@ -16,29 +16,26 @@ class AppButtonPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          sliver: SliverToBoxAdapter(
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Padding(
+            // Figma: 32 px below. The button adds 4 px around itself.
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: children,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children,
+                ),
+                Padding(padding: const EdgeInsets.only(top: 24), child: button),
+              ],
             ),
           ),
         ),
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              // Figma: 32 px below. The button adds 4 px around itself.
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 28),
-              child: button,
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
