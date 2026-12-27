@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'app_colors.dart';
+
+abstract final class AppTypography {
+  // Figma uses Rubik everywhere on the Student Home screen.
+  // The one exception is the button label, which is Inter.
+  // Both are bundled in assets/fonts and declared in pubspec.yaml.
+  static const String fontFamily = 'Rubik';
+
+  // letterSpacing is set to 0 everywhere because Text otherwise inherits
+  // Material's default spacing, which the design does not have.
+
+  // News header: Rubik Medium 16, #000000.
+  static const sectionTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textBlack,
+    height: 1.185,
+  );
+
+  // Banner title: Rubik Semi Bold 20, line height 128.3%.
+  // Base color black; the highlighted word uses primaryGreen.
+  static const bannerTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 20,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textBlack,
+    height: 1.28,
+  );
+
+  // Tile title: Rubik Semi Bold 18, line height 28, #041330.
+  static const tileTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 18,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textDark,
+    height: 28 / 18,
+  );
+
+  // Banner subtitle: Rubik Regular 12, line height 128.3%, #000000.
+  static const bodyMuted = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    letterSpacing: 0,
+    color: AppColors.textBlack,
+    height: 1.28,
+  );
+
+  // Button label: Inter Semi Bold 10, line height 128.3%.
+  static const buttonLabel = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 10,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w600,
+    height: 1.283,
+  );
+
+  // School name next to the logo: Rubik Semi Bold 14.
+  static const brandTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primaryGreen,
+    height: 1.283,
+  );
+
+  // Line under the school name: Rubik Regular 8.
+  static const brandSubtitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 8,
+    letterSpacing: 0,
+    color: AppColors.navSelected,
+    height: 1.283,
+  );
+
+  // News card caption: Rubik Medium 13.
+  static const newsTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 13,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textBlack,
+    height: 1.185,
+  );
+}
