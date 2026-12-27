@@ -14,6 +14,10 @@ class AppTabShell extends StatelessWidget {
   /// Shows the loading state of the bar.
   final bool isLoading;
 
+  /// Whether opening another tab shows its first page, instead of the page
+  /// that was open there.
+  final bool resetsTabs;
+
   /// See [AppBottomNav.itemOverflow].
   final double itemOverflow;
 
@@ -21,6 +25,7 @@ class AppTabShell extends StatelessWidget {
     super.key,
     required this.navigationShell,
     required this.isLoading,
+    this.resetsTabs = false,
     this.itemOverflow = 0,
   });
 
@@ -39,7 +44,7 @@ class AppTabShell extends StatelessWidget {
         // Tapping the current tab again returns to its first page.
         onTap: (index) => navigationShell.goBranch(
           index,
-          initialLocation: index == navigationShell.currentIndex,
+          initialLocation: resetsTabs || index == navigationShell.currentIndex,
         ),
         items: const [
           AppNavItem(

@@ -2,19 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/network/file_repository.dart';
-import '../../../../core/widgets/app_inline_note.dart';
-import '../../../../core/widgets/app_news_card.dart';
-import '../../../../core/widgets/skeleton_bone.dart';
-import '../../../../shared/models/news_item.dart';
-import '../../providers/student_school_provider.dart';
+import '../../core/network/file_repository.dart';
+import '../../core/widgets/app_inline_note.dart';
+import '../../core/widgets/app_news_card.dart';
+import '../../core/widgets/skeleton_bone.dart';
+import '../models/news_item.dart';
+import '../providers/news_provider.dart';
 
 const _padding = EdgeInsets.symmetric(horizontal: 16);
 
 /// Row of news on the Home tab. Scrolls past the right edge of the screen, as
 /// in Figma.
 class HomeNews extends ConsumerWidget {
-  const HomeNews({super.key});
+  /// The news pages are below this path.
+  final String homePath;
+
+  const HomeNews({super.key, required this.homePath});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,7 +28,9 @@ class HomeNews extends ConsumerWidget {
         child: AppInlineNote('There is no news at this moment'),
       ),
       AsyncValue(value: final items?) => _Row(
-        children: [for (final item in items) _NewsCard(item: item)],
+        children: [
+          for (final item in items) _NewsCard(item: item, homePath: homePath),
+        ],
       ),
       AsyncValue(isLoading: true) => const _Row(
         children: [
@@ -65,8 +70,9 @@ class _Row extends StatelessWidget {
 
 class _NewsCard extends ConsumerWidget {
   final NewsItem item;
+  final String homePath;
 
-  const _NewsCard({required this.item});
+  const _NewsCard({required this.item, required this.homePath});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -74,7 +80,7 @@ class _NewsCard extends ConsumerWidget {
     return AppNewsCard(
       title: item.title,
       image: imageId == null ? null : ref.watch(fileImageProvider(imageId)),
-      onTap: () => context.go('/student/news/${item.id}'),
+      onTap: () => context.go('$homePath/news/${item.id}'),
     );
   }
 }

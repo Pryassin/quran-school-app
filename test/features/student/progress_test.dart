@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_school_app/features/student/presentation/student_home_screen.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/grade_card.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/progress_header.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/progress_skeleton.dart';
+import 'package:quran_school_app/shared/widgets/grade_card.dart';
+import 'package:quran_school_app/shared/widgets/progress_header.dart';
+import 'package:quran_school_app/shared/widgets/progress_skeleton.dart';
 
 import '../../support/app_tester.dart';
 import '../../support/fake_backend.dart';

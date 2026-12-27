@@ -8,7 +8,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_user_avatar.dart';
 import '../../../core/widgets/app_load_error.dart';
 import '../providers/student_school_provider.dart';
-import 'widgets/article_view.dart';
+import '../../../shared/widgets/article_view.dart';
 import '../../../shared/widgets/school_images.dart';
 
 /// Course details, from the Figma section "Enrollment".

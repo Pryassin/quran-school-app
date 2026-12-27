@@ -16,6 +16,9 @@ class HomeworkHeader extends StatelessWidget {
   /// Covers the photo with gray, for submitted assignments in the list.
   final bool isFaded;
 
+  /// Next to the text.
+  final Widget? trailing;
+
   const HomeworkHeader({
     super.key,
     required this.name,
@@ -24,6 +27,7 @@ class HomeworkHeader extends StatelessWidget {
     required this.date,
     this.textColor = AppColors.assignmentText,
     this.isFaded = false,
+    this.trailing,
   });
 
   @override
@@ -49,6 +53,10 @@ class HomeworkHeader extends StatelessWidget {
             ],
           ),
         ),
+        if (trailing case final trailing?) ...[
+          const SizedBox(width: 12),
+          trailing,
+        ],
       ],
     );
   }

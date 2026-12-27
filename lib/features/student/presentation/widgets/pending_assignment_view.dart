@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/widgets/app_state_message.dart';
 import '../../../../shared/models/assignment_model.dart';
 import '../../providers/student_assignments_provider.dart';
-import 'assignments_load_error.dart';
+import '../../../../shared/widgets/assignments_load_error.dart';
 import 'homework_submission_skeleton.dart';
 
 /// Shows [child] only when homework can be sent for the assignment, and the

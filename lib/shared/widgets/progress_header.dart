@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/app_screen_header.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/widgets/app_screen_header.dart';
 
-/// Green top of My progress, with the average grade in a 72 px ring. Without
+/// Green top of the progress screen, with the average grade in a 72 px ring. Without
 /// an average it encourages the student to start.
 class ProgressHeader extends StatelessWidget {
   final String title;
@@ -13,24 +13,37 @@ class ProgressHeader extends StatelessWidget {
   /// From 0 to 100.
   final double? average;
 
+  /// The name of the student, when somebody else looks.
+  final String? studentName;
+
   const ProgressHeader({
     super.key,
     required this.title,
     required this.onBack,
     required this.average,
+    this.studentName,
   });
 
   @override
   Widget build(BuildContext context) {
     final average = this.average;
+    final name = studentName;
     final (headline, message) = switch (average) {
       null => (
-        'Ready to start the journey',
+        name == null
+            ? 'Ready to start the journey'
+            : '$name is ready to start the journey',
         'Every great scholar started with a single lesson',
       ),
       // Not in Figma, which only shows a high average.
-      < 50 => ('Keep Going', 'Small steps lead to meaningful progress'),
-      _ => ("You're Doing Great", 'Small steps lead to meaningful progress'),
+      < 50 => (
+        name == null ? 'Keep Going' : 'Keep encouraging $name',
+        'Small steps lead to meaningful progress',
+      ),
+      _ => (
+        name == null ? "You're Doing Great" : '$name is Doing Great',
+        'Small steps lead to meaningful progress',
+      ),
     };
 
     return ColoredBox(

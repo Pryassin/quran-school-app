@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_tab_shell.dart';
 import '../../../shared/providers/lessons_provider.dart';
+import '../../../shared/providers/news_provider.dart';
 import '../providers/student_assignments_provider.dart';
 import '../providers/student_attendance_provider.dart';
 import '../providers/student_school_provider.dart';

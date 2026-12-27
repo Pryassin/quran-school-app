@@ -4,7 +4,7 @@ import 'package:quran_school_app/core/utils/date_format.dart';
 import 'package:quran_school_app/core/widgets/app_news_card.dart';
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
 import 'package:quran_school_app/features/student/presentation/student_enrollments_screen.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/article_view.dart';
+import 'package:quran_school_app/shared/widgets/article_view.dart';
 import 'package:quran_school_app/shared/widgets/card_list_skeleton.dart';
 import 'package:quran_school_app/shared/widgets/day_lessons_card.dart';
 import 'package:quran_school_app/shared/widgets/group_skeleton.dart';

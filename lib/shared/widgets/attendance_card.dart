@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/utils/date_format.dart';
-import '../../../../core/widgets/app_badge.dart';
-import '../../../../core/widgets/app_user_avatar.dart';
-import '../../../../shared/models/attendance_model.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/utils/date_format.dart';
+import '../../core/widgets/app_badge.dart';
+import '../../core/widgets/app_user_avatar.dart';
+import '../models/attendance_model.dart';
 
-/// One missed class. Figma: full width, 96 high, 52 px photo.
-class AbsenceCard extends StatelessWidget {
-  final AttendanceRecord absence;
+/// Whether the student was at one class. Figma: full width, 96 high, 52 px photo.
+class AttendanceCard extends StatelessWidget {
+  final AttendanceRecord record;
 
-  const AbsenceCard({super.key, required this.absence});
+  const AttendanceCard({super.key, required this.record});
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +22,8 @@ class AbsenceCard extends StatelessWidget {
         spacing: 16,
         children: [
           AppUserAvatar(
-            name: absence.teacherName,
-            photoId: absence.teacherPhotoId,
+            name: record.teacherName,
+            photoId: record.teacherPhotoId,
             size: 52,
           ),
           Expanded(
@@ -31,7 +31,7 @@ class AbsenceCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  absence.teacherName,
+                  record.teacherName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.answerTitle.copyWith(
@@ -39,13 +39,13 @@ class AbsenceCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  absence.subjectName,
+                  record.subjectName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.listBody,
                 ),
                 Text(
-                  formatDate(absence.date),
+                  formatDate(record.date),
                   style: AppTypography.listBody.copyWith(
                     fontSize: 11,
                     height: 20 / 11,
@@ -54,7 +54,9 @@ class AbsenceCard extends StatelessWidget {
               ],
             ),
           ),
-          const AppBadge(label: 'Absent', color: AppColors.absentBg),
+          record.isAbsent
+              ? const AppBadge(label: 'Absent', color: AppColors.absentBg)
+              : const AppBadge(label: 'Present', color: AppColors.selectedBg),
         ],
       ),
     );

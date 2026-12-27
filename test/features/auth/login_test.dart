@@ -147,7 +147,7 @@ void main() {
   });
 
   testWidgets('keeps other roles out of the student screens', (tester) async {
-    await openApp(tester, saved: jsonEncode(_session(role: 'Parent').toJson()));
+    await openApp(tester, saved: jsonEncode(_session(role: 'Admin').toJson()));
     expect(find.byType(StudentHomeScreen), findsNothing);
     expect(find.text('Log out'), findsOneWidget);
   });

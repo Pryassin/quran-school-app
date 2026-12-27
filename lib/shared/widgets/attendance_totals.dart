@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
 
-/// How many students were there. Figma: three boxes next to each other.
+/// How many students were there, or how many classes a student followed. Figma: three boxes next to each other.
 class AttendanceTotals extends StatelessWidget {
   final int total;
   final int absent;

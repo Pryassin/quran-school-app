@@ -4,6 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/providers/session_provider.dart';
+import '../../features/parent/presentation/parent_assignment_details_screen.dart';
+import '../../features/parent/presentation/parent_assignments_screen.dart';
+import '../../features/parent/presentation/parent_attendance_screen.dart';
+import '../../features/parent/presentation/parent_home_screen.dart';
+import '../../features/parent/presentation/parent_profile_screen.dart';
+import '../../features/parent/presentation/parent_progress_screen.dart';
+import '../../features/parent/presentation/parent_shell.dart';
 import '../../shared/screens/homework_editor_screen.dart';
 import '../../shared/screens/pdf_screen.dart';
 import '../../shared/screens/photo_screen.dart';
@@ -19,7 +26,7 @@ import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/student/presentation/student_enrollments_screen.dart';
 import '../../features/student/presentation/student_group_screen.dart';
 import '../../features/student/presentation/student_home_screen.dart';
-import '../../features/student/presentation/student_news_screen.dart';
+import '../../shared/screens/news_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/student/presentation/student_progress_screen.dart';
 import '../../features/student/presentation/student_schedule_screen.dart';
@@ -68,6 +75,14 @@ GoRoute _assignmentFormRoute(
   );
 }
 
+GoRoute _newsRoute(String homePath) => GoRoute(
+  path: 'news/:id',
+  builder: (context, state) => NewsScreen(
+    newsId: state.pathParameters['id']!,
+    onBack: () => context.go(homePath),
+  ),
+);
+
 final _editProfileRoute = GoRoute(
   path: 'edit',
   builder: (context, state) => const EditProfileScreen(),
@@ -89,7 +104,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
-      // TODO: Replace with the parent and admin screens
+      // TODO: Replace with the admin screens
       GoRoute(
         path: '/other-role',
         builder: (context, state) => const ComingSoonScreen(
@@ -163,11 +178,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'schedule',
                     builder: (context, state) => const StudentScheduleScreen(),
                   ),
-                  GoRoute(
-                    path: 'news/:id',
-                    builder: (context, state) =>
-                        StudentNewsScreen(newsId: state.pathParameters['id']!),
-                  ),
+                  _newsRoute('/student'),
                   GoRoute(
                     path: 'enrollments',
                     builder: (context, state) =>
@@ -340,6 +351,59 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/teacher/profile',
                 builder: (context, state) => const ProfileScreen(),
+                routes: [_editProfileRoute],
+              ),
+            ],
+          ),
+        ],
+      ),
+      // One branch per bottom tab, as above.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => ParentShell(
+          navigationShell: navigationShell,
+          location: state.uri.path,
+        ),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/parent',
+                builder: (context, state) => const ParentHomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'progress',
+                    builder: (context, state) => const ParentProgressScreen(),
+                  ),
+                  GoRoute(
+                    path: 'attendance',
+                    builder: (context, state) => const ParentAttendanceScreen(),
+                  ),
+                  _newsRoute('/parent'),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/parent/assignments',
+                builder: (context, state) => const ParentAssignmentsScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) => ParentAssignmentDetailsScreen(
+                      assignmentId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/parent/profile',
+                builder: (context, state) => const ParentProfileScreen(),
                 routes: [_editProfileRoute],
               ),
             ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/skeleton_bone.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/skeleton_bone.dart';
 
 /// Loading state of My progress, from the Figma frame "Progress loading".
 class ProgressSkeleton extends StatelessWidget {

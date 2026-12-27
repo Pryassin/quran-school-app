@@ -9,7 +9,11 @@ class AppFeatureBanner extends StatelessWidget {
   final String? label;
   final String titlePrefix;
   final String titleHighlight;
+  final String titleSuffix;
   final String subtitle;
+
+  /// The longest line of the title and subtitle.
+  final double textWidth;
   final String imagePath;
   final String actionLabel;
   final VoidCallback onAction;
@@ -19,7 +23,9 @@ class AppFeatureBanner extends StatelessWidget {
     this.label,
     required this.titlePrefix,
     required this.titleHighlight,
+    this.titleSuffix = '',
     required this.subtitle,
+    this.textWidth = 229,
     required this.imagePath,
     required this.actionLabel,
     required this.onAction,
@@ -73,7 +79,7 @@ class AppFeatureBanner extends StatelessWidget {
                   const SizedBox(height: 8),
                 ],
                 SizedBox(
-                  width: 229,
+                  width: textWidth,
                   child: Text.rich(
                     TextSpan(
                       style: AppTypography.bannerTitle,
@@ -83,13 +89,14 @@ class AppFeatureBanner extends StatelessWidget {
                           text: titleHighlight,
                           style: const TextStyle(color: AppColors.primaryGreen),
                         ),
+                        TextSpan(text: titleSuffix),
                       ],
                     ),
                   ),
                 ),
                 const SizedBox(height: 4),
                 SizedBox(
-                  width: 229,
+                  width: textWidth,
                   child: Text(subtitle, style: AppTypography.bodyMuted),
                 ),
                 const SizedBox(height: 12),

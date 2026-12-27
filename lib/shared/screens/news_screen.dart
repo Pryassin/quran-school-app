@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../core/network/file_repository.dart';
-import '../../../core/widgets/app_async_screen.dart';
-import '../../../core/widgets/app_load_error.dart';
-import '../providers/student_school_provider.dart';
-import 'widgets/article_view.dart';
+import '../../core/network/file_repository.dart';
+import '../../core/widgets/app_async_screen.dart';
+import '../../core/widgets/app_load_error.dart';
+import '../providers/news_provider.dart';
+import '../widgets/article_view.dart';
 
 /// One piece of news, from the Figma section "News".
-class StudentNewsScreen extends ConsumerWidget {
+class NewsScreen extends ConsumerWidget {
   final String newsId;
+  final VoidCallback onBack;
 
-  const StudentNewsScreen({super.key, required this.newsId});
+  const NewsScreen({super.key, required this.newsId, required this.onBack});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -21,7 +21,7 @@ class StudentNewsScreen extends ConsumerWidget {
     return AppAsyncScreen(
       value: ref.watch(newsProvider),
       title: 'News',
-      onBack: () => context.go('/student'),
+      onBack: onBack,
       skeleton: const ArticleSkeleton(label: 'Loading news'),
       errorMessage: 'The news could not be loaded',
       onRetry: reload,

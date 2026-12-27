@@ -13,7 +13,7 @@ class AppSectionHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: AppTypography.sectionTitle),
+        Flexible(child: Text(title, style: AppTypography.sectionTitle)),
         if (trailing != null) trailing!,
       ],
     );

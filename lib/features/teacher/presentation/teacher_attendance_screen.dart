@@ -17,7 +17,7 @@ import '../../../shared/models/teacher_group.dart';
 import '../../../shared/widgets/card_list_skeleton.dart';
 import '../providers/teacher_attendance_provider.dart';
 import '../providers/teacher_school_provider.dart';
-import 'widgets/attendance_totals.dart';
+import '../../../shared/widgets/attendance_totals.dart';
 import 'widgets/date_chip.dart';
 import 'widgets/student_attendance_row.dart';
 

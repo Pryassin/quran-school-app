@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/skeleton_bone.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/skeleton_bone.dart';
 
 /// Loading state of the My Attendance screen, from the Figma frame
 /// "Attendance loading".

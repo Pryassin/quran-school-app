@@ -16,7 +16,13 @@ import 'widgets/profile_row.dart';
 // TODO: Add the Language, Preference and Password rows of the design
 // once they work
 class ProfileScreen extends ConsumerWidget {
-  const ProfileScreen({super.key});
+  /// Above the personal information.
+  final List<Widget> details;
+
+  /// Loads [details] again.
+  final Future<void> Function()? onRefresh;
+
+  const ProfileScreen({super.key, this.details = const [], this.onRefresh});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,7 +33,10 @@ class ProfileScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: AppRefreshIndicator(
-          onRefresh: () => ref.refresh(profileProvider.future),
+          onRefresh: () => Future.wait([
+            ref.refresh(profileProvider.future),
+            ?onRefresh?.call(),
+          ]),
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Stack(
@@ -61,6 +70,7 @@ class ProfileScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
+                      ...details,
                       const Text(
                         'Personal information',
                         style: AppTypography.field,

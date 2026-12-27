@@ -8,8 +8,8 @@ import '../../../core/widgets/app_brand_header.dart';
 import '../../../core/widgets/app_feature_banner.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../../core/widgets/app_section_header.dart';
-import '../providers/student_school_provider.dart';
-import 'widgets/home_news.dart';
+import '../../../shared/providers/news_provider.dart';
+import '../../../shared/widgets/home_news.dart';
 
 class StudentHomeScreen extends ConsumerWidget {
   const StudentHomeScreen({super.key});
@@ -101,7 +101,7 @@ class StudentHomeScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const HomeNews(),
+                const HomeNews(homePath: '/student'),
               ],
             ),
           ),

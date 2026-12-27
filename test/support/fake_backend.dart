@@ -58,6 +58,10 @@ Future<ProviderContainer> logInStudent(FakeBackend backend) =>
 Future<ProviderContainer> logInTeacher(FakeBackend backend) =>
     _logIn(backend, 'teacher1', 'Dr. Mohamed Abdelli', 'Teacher');
 
+/// The app's providers with a logged in parent, connected to [backend].
+Future<ProviderContainer> logInParent(FakeBackend backend) =>
+    _logIn(backend, 'parent1', 'Karim Bensalem', 'Parent');
+
 Future<ProviderContainer> _logIn(
   FakeBackend backend,
   String username,

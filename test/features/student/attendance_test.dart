@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_school_app/core/utils/date_format.dart';
 import 'package:quran_school_app/features/student/presentation/student_home_screen.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/absence_card.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/attendance_skeleton.dart';
+import 'package:quran_school_app/shared/widgets/attendance_card.dart';
+import 'package:quran_school_app/shared/widgets/attendance_skeleton.dart';
 import 'package:quran_school_app/features/student/providers/student_attendance_provider.dart';
 
 import '../../support/app_tester.dart';
@@ -73,7 +73,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('My Attendance'), findsOneWidget);
-    expect(find.byType(AbsenceCard), findsNWidgets(4));
+    expect(find.byType(AttendanceCard), findsNWidgets(4));
     expect(find.text('Absent'), findsNWidgets(4));
     expect(find.text('Dr. Mohamed Abdelli'), findsNWidgets(4));
     expect(find.text('Arabic'), findsOneWidget);
@@ -85,7 +85,7 @@ void main() {
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.byType(StudentHomeScreen), findsOneWidget);
-    expect(find.byType(AbsenceCard), findsNothing);
+    expect(find.byType(AttendanceCard), findsNothing);
   });
 
   testWidgets('congratulates a student who missed nothing', (tester) async {
@@ -110,7 +110,7 @@ void main() {
     );
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
-    expect(find.byType(AbsenceCard), findsOneWidget);
+    expect(find.byType(AttendanceCard), findsOneWidget);
   });
 
   testWidgets('keeps the list when a refresh fails', (tester) async {
@@ -121,11 +121,11 @@ void main() {
     await openAttendance(tester);
     await tester.pumpAndSettle();
     backend.answers[request] = (500, null);
-    await tester.fling(find.byType(AbsenceCard), const Offset(0, 300), 1000);
+    await tester.fling(find.byType(AttendanceCard), const Offset(0, 300), 1000);
     await tester.pumpAndSettle();
     expect(backend.count(request), 2);
     expect(find.text('Could not refresh. Try again.'), findsOneWidget);
-    expect(find.byType(AbsenceCard), findsOneWidget);
+    expect(find.byType(AttendanceCard), findsOneWidget);
   });
 
   testWidgets('fits a small phone with large text', (tester) async {
@@ -142,7 +142,7 @@ void main() {
     );
     await openAttendance(tester);
     await tester.pumpAndSettle();
-    expect(find.byType(AbsenceCard), findsOneWidget);
+    expect(find.byType(AttendanceCard), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

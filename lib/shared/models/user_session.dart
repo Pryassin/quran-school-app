@@ -4,6 +4,7 @@ import 'dart:convert';
 class UserSession {
   static const studentRole = 'Student';
   static const teacherRole = 'Teacher';
+  static const parentRole = 'Parent';
 
   final String token;
   final String username;
@@ -32,10 +33,11 @@ class UserSession {
   };
 
   /// Path of the user's Home tab. Null for roles without screens.
-  // TODO: Add the parent and admin apps
+  // TODO: Add the admin app
   String? get homePath => switch (role) {
     studentRole => '/student',
     teacherRole => '/teacher',
+    parentRole => '/parent',
     _ => null,
   };
 

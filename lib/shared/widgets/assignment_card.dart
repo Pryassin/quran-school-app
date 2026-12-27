@@ -1,24 +1,29 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/utils/date_format.dart';
-import '../../../../core/widgets/app_tappable.dart';
-import '../../../../shared/models/assignment_model.dart';
-import '../../../../shared/widgets/homework_header.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/utils/date_format.dart';
+import '../../core/widgets/app_badge.dart';
+import '../../core/widgets/app_tappable.dart';
+import '../models/assignment_model.dart';
+import 'homework_header.dart';
 
 /// Assignment card. Figma: 343 x 252, radius 12, padding 16 x 24. The whole
-/// card is tappable; "See more" only shows that. Submitted assignments are
-/// faded and have no "See more".
+/// card is tappable; "See more" only shows that, on pending assignments.
+/// Submitted assignments are faded, or have a badge with [showsStatus].
 class AssignmentCard extends StatelessWidget {
   static const _fade = 0.72;
 
   final StudentAssignment assignment;
+
+  /// Whether a badge says how far the homework is.
+  final bool showsStatus;
   final VoidCallback onTap;
 
   const AssignmentCard({
     super.key,
     required this.assignment,
+    this.showsStatus = false,
     required this.onTap,
   });
 
@@ -26,7 +31,7 @@ class AssignmentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const radius = BorderRadius.all(Radius.circular(12));
     final isPending = assignment.status == AssignmentStatus.pending;
-    final opacity = isPending ? 1.0 : _fade;
+    final opacity = isPending || showsStatus ? 1.0 : _fade;
     final textColor = AppColors.assignmentText.withValues(alpha: opacity);
 
     return AppTappable(
@@ -55,7 +60,8 @@ class AssignmentCard extends StatelessWidget {
               title: assignment.title,
               date: formatDate(assignment.dueDate),
               textColor: textColor,
-              isFaded: !isPending,
+              isFaded: !isPending && !showsStatus,
+              trailing: showsStatus ? _statusBadge() : null,
             ),
             const SizedBox(height: 24),
             Text(
@@ -68,7 +74,13 @@ class AssignmentCard extends StatelessWidget {
             const SizedBox(height: 8),
             ConstrainedBox(
               // Submitted cards keep the space of the "See more" button.
-              constraints: BoxConstraints(minHeight: isPending ? 60 : 92),
+              constraints: BoxConstraints(
+                minHeight: showsStatus
+                    ? 0
+                    : isPending
+                    ? 60
+                    : 92,
+              ),
               child: Text(
                 _preview(assignment.instructions.text),
                 maxLines: 3,
@@ -82,6 +94,25 @@ class AssignmentCard extends StatelessWidget {
       ),
     );
   }
+
+  Widget _statusBadge() => switch (assignment.status) {
+    AssignmentStatus.graded => const AppBadge(
+      label: 'Graded',
+      color: AppColors.selectedBg,
+    ),
+    AssignmentStatus.submitted => const AppBadge(
+      label: 'Sent',
+      color: AppColors.pendingBg,
+    ),
+    AssignmentStatus.pending when assignment.isPastDue => const AppBadge(
+      label: 'Overdue',
+      color: AppColors.absentBg,
+    ),
+    AssignmentStatus.pending => const AppBadge(
+      label: 'Not sent',
+      color: AppColors.pendingBg,
+    ),
+  };
 
   /// The first paragraph. Dots show that the details have more, as in Figma.
   static String _preview(String description) {
