@@ -8,22 +8,22 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_inline_note.dart';
 import '../../../../core/widgets/skeleton_bone.dart';
-import '../../providers/student_profile_provider.dart';
+import '../../providers/profile_provider.dart';
 
-/// Email, phone and address of the student, with a button to edit them.
+/// Email, phone and address of the user, with a button to edit them.
 /// Figma: 24 px icons, 32 px apart.
 class PersonalInfoCard extends ConsumerWidget {
   const PersonalInfoCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(studentProfileProvider);
+    final profile = ref.watch(profileProvider);
     final details = profile.value;
     if (details == null && !profile.isLoading) {
       return AppCard(
         child: AppInlineNote(
           'Your information could not be loaded',
-          onRetry: () => ref.invalidate(studentProfileProvider),
+          onRetry: () => ref.invalidate(profileProvider),
         ),
       );
     }
@@ -49,7 +49,9 @@ class PersonalInfoCard extends ConsumerWidget {
             top: 4,
             right: 4,
             child: IconButton(
-              onPressed: () => context.go('/student/profile/edit'),
+              onPressed: () => context.go(
+                '${GoRouterState.of(context).matchedLocation}/edit',
+              ),
               tooltip: 'Edit personal information',
               icon: SvgPicture.asset(
                 'assets/icons/edit.svg',
@@ -71,7 +73,7 @@ class _DetailRow extends StatelessWidget {
   final String icon;
   final String label;
 
-  /// Null while it loads, and empty when the student has not set it.
+  /// Null while it loads, and empty when the user has not set it.
   final String? value;
 
   const _DetailRow({

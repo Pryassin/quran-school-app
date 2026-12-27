@@ -5,11 +5,11 @@ import 'package:quran_school_app/core/widgets/app_news_card.dart';
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
 import 'package:quran_school_app/features/student/presentation/student_enrollments_screen.dart';
 import 'package:quran_school_app/features/student/presentation/widgets/article_view.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/day_lessons_card.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/enrollments_skeleton.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/group_skeleton.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/schedule_skeleton.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/teacher_tile.dart';
+import 'package:quran_school_app/shared/widgets/card_list_skeleton.dart';
+import 'package:quran_school_app/shared/widgets/day_lessons_card.dart';
+import 'package:quran_school_app/shared/widgets/group_skeleton.dart';
+import 'package:quran_school_app/shared/widgets/schedule_skeleton.dart';
+import 'package:quran_school_app/shared/widgets/person_tile.dart';
 import 'package:quran_school_app/shared/models/lesson.dart';
 
 import '../../support/app_tester.dart';
@@ -65,7 +65,7 @@ void main() {
       await tester.openApp(container);
       expect(backend.count(_classes), 0, reason: 'Home does not load it');
       await tester.tapText('See Now');
-      expect(find.byType(EnrollmentsSkeleton), findsOneWidget);
+      expect(find.byType(CardListSkeleton), findsOneWidget);
       await tester.pumpAndSettle();
       expect(find.byType(CourseCard), findsNWidgets(3));
 
@@ -107,7 +107,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Class A'), findsOneWidget);
       expect(find.text('Amine Sample'), findsOneWidget);
-      expect(find.byType(TeacherTile), findsNWidgets(2));
+      expect(find.byType(PersonTile), findsNWidgets(2));
       expect(find.text('Teacher of Arabic'), findsOneWidget);
     });
 
@@ -251,7 +251,7 @@ void main() {
     );
     await tester.openApp(container);
     for (final (tile, type) in [
-      ('Your\nGroup', TeacherTile),
+      ('Your\nGroup', PersonTile),
       ('See\nSchedule', LessonTile),
       ('See Now', CourseCard),
     ]) {

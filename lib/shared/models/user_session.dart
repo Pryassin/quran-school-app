@@ -3,6 +3,7 @@ import 'dart:convert';
 /// The logged in user, with the token that proves it to the backend.
 class UserSession {
   static const studentRole = 'Student';
+  static const teacherRole = 'Teacher';
 
   final String token;
   final String username;
@@ -30,7 +31,13 @@ class UserSession {
     'role': role,
   };
 
-  bool get isStudent => role == studentRole;
+  /// Path of the user's Home tab. Null for roles without screens.
+  // TODO: Add the parent and admin apps
+  String? get homePath => switch (role) {
+    studentRole => '/student',
+    teacherRole => '/teacher',
+    _ => null,
+  };
 
   /// Whether the backend would refuse the token because it is too old.
   /// Throws a [FormatException] if the token cannot be read.

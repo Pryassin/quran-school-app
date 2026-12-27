@@ -2,18 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_async_screen.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_chevron.dart';
 import '../../../core/widgets/app_message_page.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../shared/models/school_class.dart';
 import '../providers/student_school_provider.dart';
-import 'widgets/enrollments_skeleton.dart';
-import 'widgets/school_images.dart';
+import '../../../shared/widgets/card_list_skeleton.dart';
+import '../../../shared/widgets/photo_card.dart';
+import '../../../shared/widgets/school_images.dart';
 
 /// My enrollments, from the Figma section "Enrollment": the courses of every
 /// class the student is in.
@@ -26,7 +23,7 @@ class StudentEnrollmentsScreen extends ConsumerWidget {
       value: ref.watch(studentClassesProvider),
       title: 'My enrollments',
       onBack: () => context.go('/student'),
-      skeleton: const EnrollmentsSkeleton(),
+      skeleton: const CardListSkeleton(label: 'Loading enrollments'),
       errorMessage: 'Your enrollments could not be loaded',
       onRetry: () => ref.invalidate(studentClassesProvider),
       builder: (classes) {
@@ -55,7 +52,6 @@ class StudentEnrollmentsScreen extends ConsumerWidget {
   }
 }
 
-/// Figma: 343 x 84, with a 52 px photo.
 class CourseCard extends StatelessWidget {
   final Course course;
 
@@ -63,35 +59,11 @@ class CourseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
+    return PhotoCard(
+      photo: const CircleAvatar(radius: 26, backgroundImage: courseImage),
+      title: course.subjectName,
+      detail: course.teacherName,
       onTap: () => context.go('/student/enrollments/${course.id}'),
-      child: Row(
-        spacing: 16,
-        children: [
-          const CircleAvatar(radius: 26, backgroundImage: courseImage),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 4,
-              children: [
-                Text(
-                  course.subjectName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.answerTitle,
-                ),
-                Text(
-                  course.teacherName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.listBody,
-                ),
-              ],
-            ),
-          ),
-          const AppChevron(color: AppColors.primaryGreen),
-        ],
-      ),
     );
   }
 }

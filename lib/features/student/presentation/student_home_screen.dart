@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_action_tile.dart';
+import '../../../core/widgets/app_brand_header.dart';
 import '../../../core/widgets/app_feature_banner.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../../core/widgets/app_section_header.dart';
@@ -31,7 +31,7 @@ class StudentHomeScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const _BrandHeader(),
+                      const AppBrandHeader(),
                       const SizedBox(height: 24),
                       AppFeatureBanner(
                         titlePrefix: 'See your ',
@@ -107,32 +107,6 @@ class StudentHomeScreen extends ConsumerWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _BrandHeader extends StatelessWidget {
-  const _BrandHeader();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Image.asset('assets/images/logo.png', width: 40, height: 39),
-        const SizedBox(width: 8),
-        const Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('ASSAHABA', style: AppTypography.brandTitle),
-              Text(
-                'Centre Communautaire Islamic',
-                style: AppTypography.brandSubtitle,
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/skeleton_bone.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/skeleton_bone.dart';
 
 /// Loading state of My Schedule, from the Figma frame "Schedule loading".
 class ScheduleSkeleton extends StatelessWidget {

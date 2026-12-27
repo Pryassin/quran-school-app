@@ -13,16 +13,26 @@ import '../../features/student/presentation/student_assignment_details_screen.da
 import '../../features/student/presentation/student_assignments_screen.dart';
 import '../../features/student/presentation/student_attendance_screen.dart';
 import '../../features/student/presentation/student_course_details_screen.dart';
-import '../../features/student/presentation/student_edit_profile_screen.dart';
+import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/student/presentation/student_enrollments_screen.dart';
 import '../../features/student/presentation/student_group_screen.dart';
 import '../../features/student/presentation/student_home_screen.dart';
 import '../../features/student/presentation/student_news_screen.dart';
-import '../../features/student/presentation/student_profile_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/student/presentation/student_progress_screen.dart';
 import '../../features/student/presentation/student_schedule_screen.dart';
 import '../../features/student/presentation/student_shell.dart';
+import '../../features/teacher/presentation/teacher_group_list_screen.dart';
+import '../../features/teacher/presentation/teacher_groups_screen.dart';
+import '../../features/teacher/presentation/teacher_home_screen.dart';
+import '../../features/teacher/presentation/teacher_schedule_screen.dart';
+import '../../features/teacher/presentation/teacher_shell.dart';
 import '../widgets/coming_soon_screen.dart';
+
+final _editProfileRoute = GoRoute(
+  path: 'edit',
+  builder: (context, state) => const EditProfileScreen(),
+);
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -33,15 +43,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final session = ref.read(sessionProvider).value;
       final location = state.matchedLocation;
       if (session == null) return location == '/login' ? null : '/login';
-      // Only students have screens so far.
-      if (!session.isStudent) {
-        return location == '/other-role' ? null : '/other-role';
-      }
-      return location.startsWith('/student') ? null : '/student';
+      final home = session.homePath ?? '/other-role';
+      return location.startsWith(home) ? null : home;
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
-      // TODO: Replace with the teacher, parent and admin screens
+      // TODO: Replace with the parent and admin screens
       GoRoute(
         path: '/other-role',
         builder: (context, state) =>
@@ -152,14 +159,65 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/student/profile',
-                builder: (context, state) => const StudentProfileScreen(),
+                builder: (context, state) => const ProfileScreen(),
+                routes: [_editProfileRoute],
+              ),
+            ],
+          ),
+        ],
+      ),
+      // One branch per bottom tab, as above.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => TeacherShell(
+          navigationShell: navigationShell,
+          location: state.uri.path,
+        ),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/teacher',
+                builder: (context, state) => const TeacherHomeScreen(),
                 routes: [
                   GoRoute(
-                    path: 'edit',
+                    path: 'homework',
                     builder: (context, state) =>
-                        const StudentEditProfileScreen(),
+                        const TeacherGroupListScreen(path: '/teacher/homework'),
+                  ),
+                  GoRoute(
+                    path: 'attendance',
+                    builder: (context, state) => const TeacherGroupListScreen(
+                      path: '/teacher/attendance',
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'groups',
+                    builder: (context, state) => const TeacherGroupsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'schedule',
+                    builder: (context, state) => const TeacherScheduleScreen(),
                   ),
                 ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              // TODO: Replace with the recent assignments
+              GoRoute(
+                path: '/teacher/assignments',
+                builder: (context, state) =>
+                    const ComingSoonScreen(title: 'Assignments'),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/teacher/profile',
+                builder: (context, state) => const ProfileScreen(),
+                routes: [_editProfileRoute],
               ),
             ],
           ),

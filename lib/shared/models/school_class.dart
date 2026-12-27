@@ -4,12 +4,14 @@ class Course {
   final String subjectName;
   final String description;
   final String teacherName;
+  final String? teacherPhotoId;
 
   const Course({
     required this.id,
     required this.subjectName,
     required this.description,
     required this.teacherName,
+    this.teacherPhotoId,
   });
 
   factory Course.fromJson(Map<String, dynamic> json) => Course(
@@ -17,6 +19,7 @@ class Course {
     subjectName: json['subjectName'] as String,
     description: json['description'] as String? ?? '',
     teacherName: json['teacherName'] as String,
+    teacherPhotoId: json['teacherPhotoId'] as String?,
   );
 }
 

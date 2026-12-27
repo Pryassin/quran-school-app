@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/app_refresh_indicator.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/app_refresh_indicator.dart';
 
 /// Page with a green top that scrolls with the content, so there is room for
 /// it on small screens. Can be pulled down to refresh.

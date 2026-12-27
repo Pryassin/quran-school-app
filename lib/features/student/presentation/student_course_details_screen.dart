@@ -5,11 +5,11 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_initials_avatar.dart';
+import '../../../core/widgets/app_user_avatar.dart';
 import '../../../core/widgets/app_load_error.dart';
 import '../providers/student_school_provider.dart';
 import 'widgets/article_view.dart';
-import 'widgets/school_images.dart';
+import '../../../shared/widgets/school_images.dart';
 
 /// Course details, from the Figma section "Enrollment".
 class StudentCourseDetailsScreen extends ConsumerWidget {
@@ -49,8 +49,11 @@ class StudentCourseDetailsScreen extends ConsumerWidget {
             child: Row(
               spacing: 16,
               children: [
-                // TODO: Show the teacher's photo once the API has it
-                AppInitialsAvatar(name: course.teacherName, size: 52),
+                AppUserAvatar(
+                  name: course.teacherName,
+                  photoId: course.teacherPhotoId,
+                  size: 52,
+                ),
                 Expanded(
                   child: Text(
                     course.teacherName,

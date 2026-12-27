@@ -18,6 +18,7 @@ class StudentAssignment {
   final String description;
   final String subjectName;
   final String teacherName;
+  final String? teacherPhotoId;
 
   /// The last day to send the homework.
   final DateTime dueDate;
@@ -38,6 +39,7 @@ class StudentAssignment {
     required this.description,
     required this.subjectName,
     required this.teacherName,
+    this.teacherPhotoId,
     required this.dueDate,
     this.attachments = const [],
     this.submission,
@@ -53,6 +55,7 @@ class StudentAssignment {
       description: json['description'] as String? ?? '',
       subjectName: json['subjectName'] as String,
       teacherName: json['teacherName'] as String,
+      teacherPhotoId: json['teacherPhotoId'] as String?,
       dueDate: DateTime.parse(json['dueDate'] as String),
       submission: submission == null
           ? null

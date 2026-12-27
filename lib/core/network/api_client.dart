@@ -5,6 +5,19 @@ import '../../features/auth/providers/session_provider.dart';
 import '../config/app_config.dart';
 
 /// Sends requests to the backend, in the name of the logged in user.
+extension ApiList on Dio {
+  /// Loads a list whose items are read by [fromJson].
+  Future<List<T>> getList<T>(
+    String path,
+    T Function(Map<String, dynamic> json) fromJson,
+  ) async {
+    final response = await get<List<dynamic>>(path);
+    return [
+      for (final item in response.data!) fromJson(item as Map<String, dynamic>),
+    ];
+  }
+}
+
 final apiClientProvider = Provider<Dio>((ref) {
   final client = Dio(
     BaseOptions(

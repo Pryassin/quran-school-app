@@ -5,6 +5,8 @@ import '../theme/app_typography.dart';
 import 'app_primary_button.dart';
 
 class AppFeatureBanner extends StatelessWidget {
+  /// Small line above the title.
+  final String? label;
   final String titlePrefix;
   final String titleHighlight;
   final String subtitle;
@@ -14,6 +16,7 @@ class AppFeatureBanner extends StatelessWidget {
 
   const AppFeatureBanner({
     super.key,
+    this.label,
     required this.titlePrefix,
     required this.titleHighlight,
     required this.subtitle,
@@ -65,6 +68,10 @@ class AppFeatureBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (label case final label?) ...[
+                  Text(label, style: AppTypography.cardMeta),
+                  const SizedBox(height: 8),
+                ],
                 SizedBox(
                   width: 229,
                   child: Text.rich(

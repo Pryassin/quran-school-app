@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/date_format.dart';
-import '../../../../core/widgets/app_initials_avatar.dart';
+import '../../../../core/widgets/app_user_avatar.dart';
 import '../../../../shared/models/assignment_model.dart';
 
 /// Teacher initials and name, title and due date, at the top of a card.
@@ -26,9 +26,9 @@ class AssignmentHeader extends StatelessWidget {
     final metaStyle = AppTypography.cardMeta.copyWith(color: textColor);
     return Row(
       children: [
-        // TODO: Show the teacher's photo, as in Figma, once the API has it
-        AppInitialsAvatar(
+        AppUserAvatar(
           name: assignment.teacherName,
+          photoId: assignment.teacherPhotoId,
           size: 56,
           isFaded: isFaded,
         ),

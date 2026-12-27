@@ -1,35 +1,46 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/app_card.dart';
-import '../../../../shared/models/lesson.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/widgets/app_card.dart';
+import '../../core/widgets/app_user_avatar.dart';
+import '../models/lesson.dart';
 import 'school_images.dart';
-import 'teacher_tile.dart';
+import 'person_tile.dart';
 
-/// The lessons of a group on one day, or "No classes".
+/// The lessons of one day below a [title], or "No classes".
 class DayLessonsCard extends StatelessWidget {
-  final String? groupName;
+  final String? title;
+
+  /// Shown before the [title]. Figma: 40 px.
+  final Widget? photo;
   final List<Lesson> lessons;
 
-  const DayLessonsCard({super.key, this.groupName, required this.lessons});
+  /// Shows the group of each lesson instead of its teacher.
+  final bool showGroups;
+
+  const DayLessonsCard({
+    super.key,
+    this.title,
+    this.photo,
+    required this.lessons,
+    this.showGroups = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final groupName = this.groupName;
+    final title = this.title;
     return AppCard(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (groupName != null) ...[
+          if (title != null) ...[
             Row(
               spacing: 8,
               children: [
-                const CircleAvatar(radius: 20, backgroundImage: groupImage),
-                Expanded(
-                  child: Text(groupName, style: AppTypography.answerTitle),
-                ),
+                ?photo,
+                Expanded(child: Text(title, style: AppTypography.answerTitle)),
                 if (lessons.isNotEmpty)
                   Text(
                     lessons.length == 1
@@ -51,7 +62,7 @@ class DayLessonsCard extends StatelessWidget {
             for (final (index, lesson) in lessons.indexed)
               Padding(
                 padding: EdgeInsets.only(top: index == 0 ? 0 : 12),
-                child: LessonTile(lesson: lesson),
+                child: LessonTile(lesson: lesson, showGroup: showGroups),
               ),
         ],
       ),
@@ -63,16 +74,26 @@ class DayLessonsCard extends StatelessWidget {
 class LessonTile extends StatelessWidget {
   final Lesson lesson;
 
-  const LessonTile({super.key, required this.lesson});
+  /// Shows the group instead of the teacher.
+  final bool showGroup;
+
+  const LessonTile({super.key, required this.lesson, this.showGroup = false});
 
   @override
   Widget build(BuildContext context) {
     return AppCard(
       color: AppColors.panelBg,
       padding: const EdgeInsets.fromLTRB(8, 8, 24, 8),
-      child: TeacherTile(
-        name: lesson.teacherName,
-        subject: lesson.subjectName,
+      child: PersonTile(
+        photo: showGroup
+            ? const GroupPhoto()
+            : AppUserAvatar(
+                name: lesson.teacherName,
+                photoId: lesson.teacherPhotoId,
+                size: 40,
+              ),
+        name: showGroup ? lesson.className : lesson.teacherName,
+        detail: lesson.subjectName,
         isCompact: true,
         trailing: Text(
           '${lesson.startTime}\n${lesson.endTime}',

@@ -7,6 +7,7 @@ class AttendanceRecord {
   final DateTime date;
   final String subjectName;
   final String teacherName;
+  final String? teacherPhotoId;
   final AttendanceStatus status;
 
   const AttendanceRecord({
@@ -14,6 +15,7 @@ class AttendanceRecord {
     required this.date,
     required this.subjectName,
     required this.teacherName,
+    this.teacherPhotoId,
     required this.status,
   });
 
@@ -23,6 +25,7 @@ class AttendanceRecord {
         date: DateTime.parse(json['date'] as String),
         subjectName: json['subjectName'] as String,
         teacherName: json['teacherName'] as String,
+        teacherPhotoId: json['teacherPhotoId'] as String?,
         status: AttendanceStatus.values[json['status'] as int],
       );
 

@@ -8,7 +8,7 @@ import '../../../shared/models/assignment_model.dart';
 import '../providers/student_assignments_provider.dart';
 import 'widgets/assignment_filters.dart';
 import 'widgets/grade_card.dart';
-import 'widgets/green_header_page.dart';
+import '../../../shared/widgets/green_header_page.dart';
 import 'widgets/progress_header.dart';
 import 'widgets/progress_skeleton.dart';
 

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/network/api_error.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../providers/student_profile_provider.dart';
+import '../../providers/profile_provider.dart';
 import 'profile_row.dart';
 
 /// Asks the school to delete the account, or takes that request back. The
@@ -33,7 +33,7 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
               title: 'Delete your account?',
               message:
                   'Your school has to accept first. After that you cannot '
-                  'log in or see your homework and grades anymore.',
+                  'log in or see your classes and homework anymore.',
               dismissLabel: 'Cancel',
               confirmLabel: 'Send request',
               confirmColor: AppColors.error,
@@ -42,7 +42,7 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
     if (isConfirmed != true || !mounted) return;
 
     final messenger = ScaffoldMessenger.of(context);
-    final profile = ref.read(studentProfileProvider.notifier);
+    final profile = ref.read(profileProvider.notifier);
     setState(() => _isSending = true);
     try {
       await (isRequested
@@ -67,7 +67,7 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(studentProfileProvider).value;
+    final profile = ref.watch(profileProvider).value;
     final isRequested = profile?.isDeletionRequested ?? false;
     return ProfileRow(
       icon: 'trash',

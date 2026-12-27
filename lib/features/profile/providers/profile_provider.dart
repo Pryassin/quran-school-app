@@ -7,10 +7,10 @@ import '../../../core/network/api_error.dart';
 import '../../../core/network/file_repository.dart';
 import '../../../shared/models/user_profile.dart';
 import '../../auth/providers/session_provider.dart';
-import '../data/student_profile_repository.dart';
+import '../data/profile_repository.dart';
 
-final studentProfileRepositoryProvider = Provider(
-  (ref) => StudentProfileRepository(ref.watch(apiClientProvider)),
+final profileRepositoryProvider = Provider(
+  (ref) => ProfileRepository(ref.watch(apiClientProvider)),
 );
 
 /// Opens the phone's camera or gallery. Null when nothing was chosen.
@@ -28,24 +28,22 @@ final profilePhotoPickerProvider = Provider<ProfilePhotoPicker>(
       ),
 );
 
-/// The student's profile, loaded again for each login and without automatic
+/// The user's profile, loaded again for each login and without automatic
 /// retries, like the assignments.
-final studentProfileProvider =
-    AsyncNotifierProvider<StudentProfileNotifier, UserProfile>(
-      StudentProfileNotifier.new,
-      retry: (_, _) => null,
-    );
+final profileProvider = AsyncNotifierProvider<ProfileNotifier, UserProfile>(
+  ProfileNotifier.new,
+  retry: (_, _) => null,
+);
 
 /// The changes throw when they fail, and keep the profile as it was.
-class StudentProfileNotifier extends AsyncNotifier<UserProfile> {
-  StudentProfileRepository get _repository =>
-      ref.read(studentProfileRepositoryProvider);
+class ProfileNotifier extends AsyncNotifier<UserProfile> {
+  ProfileRepository get _repository => ref.read(profileRepositoryProvider);
 
   @override
   Future<UserProfile> build() async {
     if (ref.watch(sessionTokenProvider) == null) return const UserProfile();
     try {
-      return await ref.watch(studentProfileRepositoryProvider).getProfile();
+      return await ref.watch(profileRepositoryProvider).getProfile();
     } on DioException catch (error) {
       // The school deleted the account.
       if (error.code == 'User.NotFound') {

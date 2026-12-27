@@ -23,6 +23,12 @@ abstract final class AppColors {
   static const cardBlue = Color(0xFFE8EFFD);
   static const cardMint = Color(0xFFD9FCDB);
 
+  // Cards of the teacher's Home
+  static const menuCoral = Color(0xFFFEF6F6);
+  static const menuPurple = Color(0xFFF9F5FF);
+  static const menuBlue = Color(0xFFF6F9FE);
+  static const menuMint = Color(0xFFF0FEF1);
+
   static const newsCardBorder = Color(0xFFBCBCBC);
 
   // My Assignments (Figma node 1-20529)

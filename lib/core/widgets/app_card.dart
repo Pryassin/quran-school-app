@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import 'app_tappable.dart';
 
-/// Bordered surface with a corner radius of 12, as on most Figma screens.
+/// Bordered surface. Its corner radius is 12 on most Figma screens.
 class AppCard extends StatelessWidget {
-  static const _radius = BorderRadius.all(Radius.circular(12));
-
   final EdgeInsets padding;
   final Color color;
+  final double radius;
   final VoidCallback? onTap;
   final Widget child;
 
@@ -17,24 +16,26 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.color = AppColors.assignmentCardBg,
+    this.radius = 12,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final onTap = this.onTap;
+    final borderRadius = BorderRadius.circular(radius);
     final card = Container(
       width: double.infinity,
       padding: padding,
-      decoration: BoxDecoration(color: color, borderRadius: _radius),
+      decoration: BoxDecoration(color: color, borderRadius: borderRadius),
       // In front, so the border does not add to the padding.
       foregroundDecoration: BoxDecoration(
-        borderRadius: _radius,
+        borderRadius: borderRadius,
         border: Border.all(color: AppColors.heroCardBorder),
       ),
       child: child,
     );
     if (onTap == null) return card;
-    return AppTappable(onTap: onTap, borderRadius: _radius, child: card);
+    return AppTappable(onTap: onTap, borderRadius: borderRadius, child: card);
   }
 }

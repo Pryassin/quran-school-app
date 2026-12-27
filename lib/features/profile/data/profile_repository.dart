@@ -2,11 +2,11 @@ import 'package:dio/dio.dart';
 
 import '../../../shared/models/user_profile.dart';
 
-/// Loads and changes the profile of the logged in student.
-class StudentProfileRepository {
+/// Loads and changes the profile of the logged in user.
+class ProfileRepository {
   final Dio _client;
 
-  const StudentProfileRepository(this._client);
+  const ProfileRepository(this._client);
 
   Future<UserProfile> getProfile() async {
     final response = await _client.get<Map<String, dynamic>>('profile');

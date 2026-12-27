@@ -18,6 +18,7 @@ class FakeBackend implements HttpClientAdapter {
     // Home loads the news.
     'GET news': (200, const <Object?>[]),
     'GET profile': (200, const <String, Object?>{}),
+    'GET allocations/my': (200, const <Object?>[]),
   };
 
   int count(String request) =>
@@ -50,7 +51,19 @@ class FakeBackend implements HttpClientAdapter {
 }
 
 /// The app's providers with a logged in student, connected to [backend].
-Future<ProviderContainer> logInStudent(FakeBackend backend) async {
+Future<ProviderContainer> logInStudent(FakeBackend backend) =>
+    _logIn(backend, 'student1', 'Amine Sample', 'Student');
+
+/// The app's providers with a logged in teacher, connected to [backend].
+Future<ProviderContainer> logInTeacher(FakeBackend backend) =>
+    _logIn(backend, 'teacher1', 'Dr. Mohamed Abdelli', 'Teacher');
+
+Future<ProviderContainer> _logIn(
+  FakeBackend backend,
+  String username,
+  String fullName,
+  String role,
+) async {
   final payload = base64Url.encode(
     utf8.encode(
       jsonEncode({'exp': DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600}),
@@ -59,9 +72,9 @@ Future<ProviderContainer> logInStudent(FakeBackend backend) async {
   FlutterSecureStorage.setMockInitialValues({
     'session': jsonEncode({
       'token': 'a.$payload.b',
-      'username': 'student1',
-      'fullName': 'Amine Sample',
-      'role': 'Student',
+      'username': username,
+      'fullName': fullName,
+      'role': role,
     }),
   });
   final container = ProviderContainer();

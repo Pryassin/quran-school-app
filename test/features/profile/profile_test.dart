@@ -6,9 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
-import 'package:quran_school_app/features/student/presentation/student_edit_profile_screen.dart';
-import 'package:quran_school_app/features/student/presentation/widgets/profile_photo.dart';
-import 'package:quran_school_app/features/student/providers/student_profile_provider.dart';
+import 'package:quran_school_app/features/profile/presentation/edit_profile_screen.dart';
+import 'package:quran_school_app/features/profile/presentation/widgets/profile_photo.dart';
+import 'package:quran_school_app/features/profile/providers/profile_provider.dart';
 
 import '../../support/app_tester.dart';
 import '../../support/fake_backend.dart';
@@ -99,7 +99,7 @@ void main() {
     backend.answers[_get] = (200, {..._profile, 'address': '31 Street'});
     await tester.tapText('Save');
     await tester.pumpAndSettle();
-    expect(find.byType(StudentEditProfileScreen), findsNothing);
+    expect(find.byType(EditProfileScreen), findsNothing);
     expect(find.text('31 Street'), findsOneWidget);
     expect(lastBody(_put), {
       'email': 'new@example.com',
@@ -136,14 +136,14 @@ void main() {
     await File(photo.path).writeAsBytes([1, 2, 3]);
     backend.answers['POST files/upload'] = (200, {'id': 'photo'});
     backend.answers[_putPhoto] = (200, null);
-    container.listen(studentProfileProvider, (_, _) {});
-    await container.read(studentProfileProvider.future);
+    container.listen(profileProvider, (_, _) {});
+    await container.read(profileProvider.future);
 
     backend.answers[_get] = (200, {..._profile, 'photoId': 'photo'});
-    await container.read(studentProfileProvider.notifier).uploadPhoto(photo);
+    await container.read(profileProvider.notifier).uploadPhoto(photo);
 
     expect(lastBody(_putPhoto), {'fileId': 'photo'});
-    expect(container.read(studentProfileProvider).value?.photoId, 'photo');
+    expect(container.read(profileProvider).value?.photoId, 'photo');
   });
 
   testWidgets('asks to delete the account, and takes it back', (tester) async {
@@ -188,7 +188,7 @@ void main() {
   testWidgets('fits a small phone with large text', (tester) async {
     tester.useSmallPhone();
     await openEditor(tester);
-    expect(find.byType(StudentEditProfileScreen), findsOneWidget);
+    expect(find.byType(EditProfileScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

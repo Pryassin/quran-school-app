@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/skeleton_bone.dart';
+import '../../core/widgets/skeleton_bone.dart';
 
 /// Loading state of My Groups, from the Figma frame "Groups Loading".
 class GroupSkeleton extends StatelessWidget {

@@ -10,24 +10,23 @@ import '../../../core/widgets/app_screen_header.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/app_wide_button.dart';
 import '../../../shared/models/user_profile.dart';
-import '../providers/student_profile_provider.dart';
+import '../providers/profile_provider.dart';
 
-/// Changes the student's email, phone and address. Not in Figma.
-class StudentEditProfileScreen extends ConsumerStatefulWidget {
-  const StudentEditProfileScreen({super.key});
+/// Changes the user's email, phone and address. Not in Figma.
+class EditProfileScreen extends ConsumerStatefulWidget {
+  const EditProfileScreen({super.key});
 
   @override
-  ConsumerState<StudentEditProfileScreen> createState() =>
+  ConsumerState<EditProfileScreen> createState() =>
       _StudentEditProfileScreenState();
 }
 
-class _StudentEditProfileScreenState
-    extends ConsumerState<StudentEditProfileScreen> {
+class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
   static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   // The edit button only shows once the profile is loaded.
   late final UserProfile _profile =
-      ref.read(studentProfileProvider).value ?? const UserProfile();
+      ref.read(profileProvider).value ?? const UserProfile();
   late final _email = TextEditingController(text: _profile.email);
   late final _phone = TextEditingController(text: _profile.phoneNumber);
   late final _address = TextEditingController(text: _profile.address);
@@ -49,7 +48,7 @@ class _StudentEditProfileScreenState
     _isEmailWrong = email;
   });
 
-  /// Hides the error once the student corrects something.
+  /// Hides the error once the user corrects something.
   void _onChanged(String _) {
     if (_error != null) _showError(null);
   }
@@ -67,13 +66,13 @@ class _StudentEditProfileScreenState
     setState(() => _isSaving = true);
     try {
       await ref
-          .read(studentProfileProvider.notifier)
+          .read(profileProvider.notifier)
           .updateContact(
             email: email,
             phoneNumber: _phone.text.trim(),
             address: _address.text.trim(),
           );
-      if (mounted) context.go('/student/profile');
+      if (mounted) context.pop();
     } on DioException catch (error) {
       if (!mounted) return;
       _showError(
@@ -97,7 +96,7 @@ class _StudentEditProfileScreenState
           children: [
             AppScreenHeader(
               title: 'Personal information',
-              onBack: () => context.go('/student/profile'),
+              onBack: () => context.pop(),
             ),
             Expanded(
               child: SingleChildScrollView(

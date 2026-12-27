@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -8,15 +7,16 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_message_page.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
-import '../../../core/widgets/app_screen_header.dart';
 import '../../../core/widgets/app_state_message.dart';
+import '../../../core/widgets/app_user_avatar.dart';
 import '../../../shared/models/school_class.dart';
 import '../../auth/providers/session_provider.dart';
 import '../providers/student_school_provider.dart';
-import 'widgets/green_header_page.dart';
-import 'widgets/group_skeleton.dart';
-import 'widgets/school_images.dart';
-import 'widgets/teacher_tile.dart';
+import '../../../shared/widgets/green_header_page.dart';
+import '../../../shared/widgets/green_photo_header.dart';
+import '../../../shared/widgets/group_skeleton.dart';
+import '../../../shared/widgets/school_images.dart';
+import '../../../shared/widgets/person_tile.dart';
 
 /// My Groups, from the Figma section "Group". The design shows one group; any
 /// others follow below it.
@@ -59,67 +59,15 @@ class StudentGroupScreen extends ConsumerWidget {
           background: AppColors.panelBg,
           onRefresh: refresh,
           children: [
-            _GroupHeader(title: _title, onBack: goBack),
+            GreenPhotoHeader(
+              title: _title,
+              onBack: goBack,
+              photo: const GroupPhoto(size: GreenPhotoHeader.photoSize),
+            ),
             _GroupList(groups: groups, studentName: session?.fullName ?? ''),
           ],
         );
       },
-    );
-  }
-}
-
-/// Green header with a 120 px photo, half over the gray panel below it.
-class _GroupHeader extends StatelessWidget {
-  static const _photoSize = 120.0;
-
-  final String title;
-  final VoidCallback onBack;
-
-  const _GroupHeader({required this.title, required this.onBack});
-
-  @override
-  Widget build(BuildContext context) {
-    return ColoredBox(
-      color: AppColors.selectedBg,
-      child: Stack(
-        alignment: Alignment.bottomCenter,
-        children: [
-          Positioned(
-            top: -44,
-            left: 0,
-            right: 0,
-            child: SvgPicture.asset(
-              'assets/images/login_pattern.svg',
-              excludeFromSemantics: true,
-            ),
-          ),
-          Container(
-            height: _photoSize / 2 + 1,
-            decoration: const BoxDecoration(
-              color: AppColors.panelBg,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-            ),
-          ),
-          Column(
-            children: [
-              AppScreenHeader(title: title, onBack: onBack),
-              const SizedBox(height: 16),
-              Container(
-                width: _photoSize,
-                height: _photoSize,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.heroCardBorder),
-                  image: const DecorationImage(
-                    image: groupImage,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }
@@ -158,9 +106,14 @@ class _GroupList extends StatelessWidget {
             for (final course in group.courses)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: TeacherTile(
+                child: PersonTile(
+                  photo: AppUserAvatar(
+                    name: course.teacherName,
+                    photoId: course.teacherPhotoId,
+                    size: 40,
+                  ),
                   name: course.teacherName,
-                  subject: course.subjectName,
+                  detail: course.subjectName,
                 ),
               ),
           ],

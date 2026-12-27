@@ -1,25 +1,28 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/skeleton_bone.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/skeleton_bone.dart';
 
-/// Loading state of My enrollments, from the Figma frame "Enrollments
-/// loading".
-class EnrollmentsSkeleton extends StatelessWidget {
-  const EnrollmentsSkeleton({super.key});
+/// Loading state of a list of cards with a photo and two lines, from the Figma
+/// frames "Enrollments loading" and "HW groups loading".
+class CardListSkeleton extends StatelessWidget {
+  final String label;
+  final int cardCount;
+
+  const CardListSkeleton({super.key, required this.label, this.cardCount = 3});
 
   @override
   Widget build(BuildContext context) {
-    return const SkeletonPage(
-      label: 'Loading enrollments',
+    return SkeletonPage(
+      label: label,
       children: [
-        SkeletonHeader(),
-        SizedBox(height: 20),
-        _CardBone(),
-        SizedBox(height: 16),
-        _CardBone(),
-        SizedBox(height: 16),
-        _CardBone(),
+        const SkeletonHeader(),
+        const SizedBox(height: 20),
+        for (var card = 0; card < cardCount; card++)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 16),
+            child: _CardBone(),
+          ),
       ],
     );
   }

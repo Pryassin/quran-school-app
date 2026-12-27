@@ -5,16 +5,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/network/api_error.dart';
-import '../../../../core/network/file_repository.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/app_initials_avatar.dart';
+import '../../../../core/widgets/app_user_avatar.dart';
 import '../../../../core/widgets/app_spinner.dart';
-import '../../providers/student_profile_provider.dart';
+import '../../providers/profile_provider.dart';
 
 enum _PhotoAction { camera, gallery, remove }
 
-/// The student's photo, or their initials. Tapping it changes the photo.
+/// The user's photo, or their initials. Tapping it changes the photo.
 /// Figma: 120 px, with a 20 px camera badge.
 class ProfilePhoto extends ConsumerStatefulWidget {
   final String name;
@@ -42,7 +41,7 @@ class _ProfilePhotoState extends ConsumerState<ProfilePhoto> {
     if (action == null || !mounted) return;
 
     final messenger = ScaffoldMessenger.of(context);
-    final profile = ref.read(studentProfileProvider.notifier);
+    final profile = ref.read(profileProvider.notifier);
     try {
       if (action == _PhotoAction.remove) {
         setState(() => _isSaving = true);
@@ -79,7 +78,7 @@ class _ProfilePhotoState extends ConsumerState<ProfilePhoto> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(studentProfileProvider).value;
+    final profile = ref.watch(profileProvider).value;
     final photoId = profile?.photoId;
     final canChange = profile != null && !_isSaving;
 
@@ -92,12 +91,10 @@ class _ProfilePhotoState extends ConsumerState<ProfilePhoto> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            AppInitialsAvatar(
+            AppUserAvatar(
               name: widget.name,
+              photoId: photoId,
               size: _size,
-              photo: photoId == null
-                  ? null
-                  : ref.watch(fileImageProvider(photoId)),
               isFaded: _isSaving,
             ),
             if (_isSaving) const AppSpinner(),

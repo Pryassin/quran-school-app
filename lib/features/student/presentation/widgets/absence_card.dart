@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/date_format.dart';
-import '../../../../core/widgets/app_initials_avatar.dart';
+import '../../../../core/widgets/app_user_avatar.dart';
 import '../../../../shared/models/attendance_model.dart';
 
 /// One missed class. Figma: full width, 96 high, 52 px photo.
@@ -20,8 +20,11 @@ class AbsenceCard extends StatelessWidget {
       child: Row(
         spacing: 16,
         children: [
-          // TODO: Show the teacher's photo, as in Figma, once the API has it
-          AppInitialsAvatar(name: absence.teacherName, size: 52),
+          AppUserAvatar(
+            name: absence.teacherName,
+            photoId: absence.teacherPhotoId,
+            size: 52,
+          ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -6,7 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../auth/providers/session_provider.dart';
-import '../providers/student_profile_provider.dart';
+import '../providers/profile_provider.dart';
 import 'widgets/delete_account_row.dart';
 import 'widgets/personal_info_card.dart';
 import 'widgets/profile_photo.dart';
@@ -15,8 +15,8 @@ import 'widgets/profile_row.dart';
 /// Profile tab, from the Figma section "Profile".
 // TODO: Add the Language, Preference and Password rows of the design
 // once they work
-class StudentProfileScreen extends ConsumerWidget {
-  const StudentProfileScreen({super.key});
+class ProfileScreen extends ConsumerWidget {
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,7 +27,7 @@ class StudentProfileScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: AppRefreshIndicator(
-          onRefresh: () => ref.refresh(studentProfileProvider.future),
+          onRefresh: () => ref.refresh(profileProvider.future),
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Stack(
@@ -70,7 +70,7 @@ class StudentProfileScreen extends ConsumerWidget {
                       const Text('Other', style: AppTypography.field),
                       ProfileRow(
                         icon: 'user',
-                        label: 'Student ID',
+                        label: '${session?.role ?? 'User'} ID',
                         value: session?.username ?? '',
                       ),
                       const DeleteAccountRow(),

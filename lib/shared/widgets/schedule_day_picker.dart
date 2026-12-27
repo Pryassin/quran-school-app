@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/utils/date_format.dart';
-import '../../../../core/widgets/app_chevron.dart';
-import '../../../../core/widgets/app_screen_header.dart';
-import '../../../../core/widgets/app_tappable.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/utils/date_format.dart';
+import '../../core/widgets/app_chevron.dart';
+import '../../core/widgets/app_screen_header.dart';
+import '../../core/widgets/app_tappable.dart';
 
 /// Month with arrows, above the days of that month. [day] is selected.
 class ScheduleDayPicker extends StatelessWidget {
