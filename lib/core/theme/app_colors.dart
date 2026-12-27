@@ -54,6 +54,7 @@ abstract final class AppColors {
   // My Attendance (Figma node 1-19694)
   static const absenceCardBg = Color(0xFFFAF9FA);
   static const absentBg = Color(0xFFF3D8D8);
+  static const absentRowBg = Color(0xFFFCEEEE);
 
   static const dialogBg = Color(0xFFEEEEEE);
 

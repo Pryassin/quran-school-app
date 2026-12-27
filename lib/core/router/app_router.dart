@@ -28,6 +28,7 @@ import '../../features/teacher/presentation/teacher_assignment_form_screen.dart'
 import '../../features/teacher/presentation/teacher_assignment_preview_screen.dart';
 import '../../features/teacher/presentation/teacher_assignment_screen.dart';
 import '../../features/teacher/presentation/teacher_assignments_screen.dart';
+import '../../features/teacher/presentation/teacher_attendance_screen.dart';
 import '../../features/teacher/presentation/teacher_grade_screen.dart';
 import '../../features/teacher/providers/teacher_assignments_provider.dart';
 import '../../features/teacher/presentation/teacher_group_list_screen.dart';
@@ -291,6 +292,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => const TeacherGroupListScreen(
                       path: '/teacher/attendance',
                     ),
+                    routes: [
+                      GoRoute(
+                        path: ':groupId',
+                        builder: (context, state) => TeacherAttendanceScreen(
+                          groupId: state.pathParameters['groupId']!,
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'groups',

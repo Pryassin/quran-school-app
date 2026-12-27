@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_tab_shell.dart';
 import '../../../shared/providers/lessons_provider.dart';
 import '../providers/teacher_assignments_provider.dart';
+import '../providers/teacher_attendance_provider.dart';
 import '../providers/teacher_homework_provider.dart';
 import '../providers/teacher_school_provider.dart';
 
@@ -30,6 +31,10 @@ class TeacherShell extends ConsumerWidget {
         ['teacher', 'homework', final groupId, ...] => isFirstLoad(
           ref,
           groupHomeworkProvider(groupId),
+        ),
+        ['teacher', 'attendance', final groupId] => isFirstLoad(
+          ref,
+          groupAttendanceProvider(groupId),
         ),
         ['teacher', 'homework' || 'attendance' || 'groups', ...] => isFirstLoad(
           ref,
