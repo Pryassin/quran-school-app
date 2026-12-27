@@ -87,4 +87,84 @@ abstract final class AppTypography {
     color: AppColors.textBlack,
     height: 1.185,
   );
+
+  // Screen title in the header: Rubik Regular 18, #000000.
+  static const screenTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 18,
+    letterSpacing: 0,
+    color: AppColors.textBlack,
+    height: 24 / 18,
+  );
+
+  // Segments and filter chips: Material label large, Roboto Medium 14/20.
+  static const controlLabel = TextStyle(
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    letterSpacing: 0.1,
+    fontWeight: FontWeight.w500,
+    height: 20 / 14,
+  );
+
+  // Assignment card title: Rubik Medium 18.
+  static const cardTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 18,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w500,
+    height: 21 / 18,
+  );
+
+  // Teacher, date and "Instructions:" on the assignment card: Rubik 14.
+  static const cardMeta = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0,
+    height: 17 / 14,
+  );
+
+  // Instructions on the assignment card: Rubik Regular 14, line height 19.
+  static const cardBody = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0,
+    height: 19 / 14,
+  );
+
+  // "See more" on the assignment card: Rubik Medium 10.
+  static const cardAction = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 10,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+    height: 1.283,
+  );
+
+  // Empty and error screens: letter spacing 4%.
+  static const stateTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 18,
+    letterSpacing: 0.72,
+    fontWeight: FontWeight.w600,
+    color: AppColors.navSelected,
+    height: 28 / 18,
+  );
+  static const stateMessage = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    letterSpacing: 0.48,
+    color: AppColors.textSubtle,
+    height: 18 / 12,
+  );
+
+  // "Try again": Rubik Bold 12.
+  static const stateAction = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    letterSpacing: 0.48,
+    fontWeight: FontWeight.w700,
+    color: AppColors.primaryGreen,
+    height: 18 / 12,
+  );
 }

@@ -7,6 +7,10 @@ class StudentAssignment {
   final String description;
   final String subjectName;
   final String className;
+  final String teacherName;
+
+  /// Asset path for now; becomes a URL once the API is connected.
+  final String teacherPhoto;
   final DateTime dueDate;
   final String? fileUrl;
   final double? grade;
@@ -19,6 +23,8 @@ class StudentAssignment {
     required this.description,
     required this.subjectName,
     required this.className,
+    required this.teacherName,
+    required this.teacherPhoto,
     required this.dueDate,
     this.fileUrl,
     this.grade,
