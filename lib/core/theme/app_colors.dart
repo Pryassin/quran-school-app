@@ -42,6 +42,8 @@ abstract final class AppColors {
   static const attachmentText = Color(0xFF322E3D);
   static const cardText = Color(0xFF1D1B20);
   static const uploadBorder = Color(0xFFC8C8C8);
+  // Not in Figma: keeps the white remove icon visible on light photos.
+  static const photoButtonBg = Color(0x80000000);
 
   // Login (Figma section "Login"). The red is the one of "Log Out".
   static const error = Color(0xFFF30C0C);

@@ -235,6 +235,8 @@ class _PhotoTile extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          // Shows the edges of the tile behind transparent images.
+          const ColoredBox(color: AppColors.skeletonLight),
           Image.file(
             File(photo.path),
             fit: BoxFit.cover,
@@ -253,10 +255,17 @@ class _PhotoTile extends StatelessWidget {
               tooltip: 'Remove photo',
               padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
               constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-              icon: SvgPicture.asset(
-                'assets/icons/close_circle.svg',
-                width: 24,
-                height: 24,
+              // The icon is white, so it needs a dark disc on light photos.
+              icon: DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: AppColors.photoButtonBg,
+                  shape: BoxShape.circle,
+                ),
+                child: SvgPicture.asset(
+                  'assets/icons/close_circle.svg',
+                  width: 24,
+                  height: 24,
+                ),
               ),
             ),
           ),
