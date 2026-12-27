@@ -49,6 +49,22 @@ class StudentAssignment {
     this.remarks,
   });
 
+  StudentAssignment copyWith({String? fileUrl}) => StudentAssignment(
+    id: id,
+    allocationId: allocationId,
+    title: title,
+    description: description,
+    subjectName: subjectName,
+    className: className,
+    teacherName: teacherName,
+    teacherPhoto: teacherPhoto,
+    dueDate: dueDate,
+    attachments: attachments,
+    fileUrl: fileUrl ?? this.fileUrl,
+    grade: grade,
+    remarks: remarks,
+  );
+
   AssignmentStatus get status {
     if (grade != null) return AssignmentStatus.graded;
     if (fileUrl != null && fileUrl!.isNotEmpty) {

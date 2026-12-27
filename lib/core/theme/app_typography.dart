@@ -160,6 +160,63 @@ abstract final class AppTypography {
     height: 12 / 9,
   );
 
+  // Title on the written answer card: Rubik Medium 16, line height 24.
+  static const answerTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16,
+    letterSpacing: 0.15,
+    fontWeight: FontWeight.w500,
+    color: AppColors.cardText,
+    height: 24 / 16,
+  );
+
+  // "Upload IMG", "Upload PDF" and "Add": Rubik Regular 11, line height 24.
+  static const uploadLabel = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 11,
+    letterSpacing: 0.15,
+    color: AppColors.navSelected,
+    height: 24 / 11,
+  );
+
+  // Black upload button and file size: Rubik Regular 10.
+  static const caption = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 10,
+    letterSpacing: 0,
+    color: AppColors.navSelected,
+    height: 1.283,
+  );
+
+  // Text editor title: Rubik Semi Bold 22, letter spacing 4%.
+  static const editorTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 22,
+    letterSpacing: 0.88,
+    fontWeight: FontWeight.w600,
+    color: AppColors.navSelected,
+    height: 28 / 22,
+  );
+
+  // Text editor body: Rubik Regular 14, line height 24, #121212 at 82%.
+  static const editorBody = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0,
+    color: Color(0xD1121212),
+    height: 24 / 14,
+  );
+
+  // "Well Submitted": Rubik Semi Bold 24, letter spacing 4%.
+  static const confirmationTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 24,
+    letterSpacing: 0.96,
+    fontWeight: FontWeight.w600,
+    color: AppColors.navSelected,
+    height: 28 / 24,
+  );
+
   // Empty and error screens: letter spacing 4%.
   static const stateTitle = TextStyle(
     fontFamily: fontFamily,

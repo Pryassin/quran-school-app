@@ -18,16 +18,7 @@ class AppScreenHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(4, 4, 4, 20),
       child: Row(
         children: [
-          IconButton(
-            onPressed: onBack,
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            icon: Image.asset(
-              'assets/icons/arrow_left.png',
-              width: 24,
-              height: 24,
-              color: AppColors.assignmentText,
-            ),
-          ),
+          AppBackButton(onPressed: onBack),
           Expanded(
             child: Text(
               title,
@@ -38,6 +29,27 @@ class AppScreenHeader extends StatelessWidget {
           // Same width as the arrow button, so the title stays centered.
           const SizedBox(width: 48),
         ],
+      ),
+    );
+  }
+}
+
+/// Back arrow: 24 px, inside a 48 px touch area.
+class AppBackButton extends StatelessWidget {
+  final VoidCallback onPressed;
+
+  const AppBackButton({super.key, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onPressed,
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+      icon: Image.asset(
+        'assets/icons/arrow_left.png',
+        width: 24,
+        height: 24,
+        color: AppColors.assignmentText,
       ),
     );
   }
