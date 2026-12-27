@@ -250,8 +250,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'homework',
-                    builder: (context, state) =>
-                        const TeacherGroupListScreen(path: '/teacher/homework'),
+                    builder: (context, state) => const TeacherGroupListScreen(
+                      path: '/teacher/homework',
+                      showsPending: true,
+                    ),
                     routes: [
                       GoRoute(
                         path: ':groupId',

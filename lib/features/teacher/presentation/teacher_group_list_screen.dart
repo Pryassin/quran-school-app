@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_async_screen.dart';
+import '../../../core/widgets/app_badge.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../../shared/widgets/card_list_skeleton.dart';
 import '../../../shared/widgets/photo_card.dart';
@@ -16,7 +18,14 @@ class TeacherGroupListScreen extends ConsumerWidget {
   /// The page of a group is below this path.
   final String path;
 
-  const TeacherGroupListScreen({super.key, required this.path});
+  /// Whether a group shows how many homeworks wait for a grade.
+  final bool showsPending;
+
+  const TeacherGroupListScreen({
+    super.key,
+    required this.path,
+    this.showsPending = false,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,6 +49,12 @@ class TeacherGroupListScreen extends ConsumerWidget {
                   photo: const GroupPhoto(size: 52),
                   title: groups[index].className,
                   detail: groups[index].subjectName,
+                  badge: showsPending && groups[index].homeworkToGrade > 0
+                      ? AppBadge(
+                          label: '${groups[index].homeworkToGrade} pending',
+                          color: AppColors.pendingBg,
+                        )
+                      : null,
                   onTap: () => context.go('$path/${groups[index].id}'),
                 ),
               ),

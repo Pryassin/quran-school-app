@@ -11,6 +11,9 @@ class PhotoCard extends StatelessWidget {
   final String title;
   final String detail;
 
+  /// Next to [detail], or below it when there is no space.
+  final Widget? badge;
+
   /// In place of the arrow.
   final Widget? trailing;
   final VoidCallback onTap;
@@ -20,6 +23,7 @@ class PhotoCard extends StatelessWidget {
     required this.photo,
     required this.title,
     required this.detail,
+    this.badge,
     this.trailing,
     required this.onTap,
   });
@@ -43,11 +47,19 @@ class PhotoCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.answerTitle,
                 ),
-                Text(
-                  detail,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.listBody,
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      detail,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.listBody,
+                    ),
+                    ?badge,
+                  ],
                 ),
               ],
             ),

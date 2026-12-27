@@ -74,6 +74,22 @@ void main() {
     expect(formatLongDate(DateTime(2026, 3, 3)), 'Mar 03, 2026');
   });
 
+  testWidgets('shows which groups have homework to grade', (tester) async {
+    backend.answers['GET allocations/my'] = (
+      200,
+      [
+        teacherGroup('Class A', 'Tajweed', homeworkToGrade: 2),
+        teacherGroup('Class B', 'Tajweed'),
+      ],
+    );
+    await tester.openApp(container);
+    await tester.tapText('Check Now');
+    await tester.pumpAndSettle();
+    expect(find.text('Class B'), findsOneWidget);
+    expect(find.textContaining('pending'), findsOneWidget);
+    expect(find.text('2 pending'), findsOneWidget);
+  });
+
   testWidgets('separates the pending and the corrected', (tester) async {
     await openList(tester);
     expect(find.byType(HomeworkCard), findsOneWidget);
