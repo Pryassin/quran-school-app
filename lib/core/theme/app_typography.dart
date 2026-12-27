@@ -243,4 +243,41 @@ abstract final class AppTypography {
     color: AppColors.primaryGreen,
     height: 18 / 12,
   );
+
+  // "Welcome to Assahaba" on the login screen: Rubik Semi Bold 22.
+  static const loginTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 22,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textBlack,
+    height: 26 / 22,
+  );
+
+  // Line under the login title: Rubik Regular 14.
+  static const loginSubtitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0,
+    color: AppColors.textMuted,
+    height: 17 / 14,
+  );
+
+  // Label and text of a form field: Rubik Regular 14, as on Profile.
+  static const field = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0.5,
+    color: AppColors.cardText,
+    height: 17 / 14,
+  );
+
+  // Error and help lines on the login screen: Rubik Regular 12.
+  static const loginNote = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    letterSpacing: 0,
+    color: AppColors.textMuted,
+    height: 15 / 12,
+  );
 }

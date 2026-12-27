@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../shared/models/homework_draft.dart';
+import '../../auth/providers/session_provider.dart';
 import 'student_assignments_provider.dart';
 
 /// Opens the phone's photo and file pickers.
@@ -33,7 +34,8 @@ class HomeworkPicker {
 final homeworkPickerProvider = Provider((ref) => const HomeworkPicker());
 
 /// The unsent homework of one assignment. It is kept while the app is open,
-/// so leaving the screen does not lose the student's work.
+/// so leaving the screen does not lose the student's work. Logging out clears
+/// it.
 final homeworkDraftProvider =
     NotifierProvider.family<HomeworkDraftNotifier, HomeworkDraft, String>(
       HomeworkDraftNotifier.new,
@@ -45,7 +47,10 @@ class HomeworkDraftNotifier extends Notifier<HomeworkDraft> {
   HomeworkDraftNotifier(this.assignmentId);
 
   @override
-  HomeworkDraft build() => const HomeworkDraft();
+  HomeworkDraft build() {
+    ref.watch(sessionProvider);
+    return const HomeworkDraft();
+  }
 
   void setAnswer(WrittenAnswer answer) => state = HomeworkDraft(
     answer: answer,

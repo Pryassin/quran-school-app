@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/providers/session_provider.dart';
 import '../../features/student/presentation/homework_editor_screen.dart';
 import '../../features/student/presentation/homework_preview_screen.dart';
 import '../../features/student/presentation/homework_submission_screen.dart';
@@ -17,7 +19,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: '/student',
+    redirect: (context, state) {
+      final session = ref.read(sessionProvider).value;
+      final location = state.matchedLocation;
+      if (session == null) return location == '/login' ? null : '/login';
+      // Only students have screens so far.
+      if (!session.isStudent) {
+        return location == '/other-role' ? null : '/other-role';
+      }
+      return location.startsWith('/student') ? null : '/student';
+    },
     routes: [
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      // TODO: Replace with the teacher, parent and admin screens
+      GoRoute(
+        path: '/other-role',
+        builder: (context, state) =>
+            const ComingSoonScreen(title: 'Assahaba', showLogout: true),
+      ),
       GoRoute(
         path: '/student/homework-submitted',
         builder: (context, state) => const HomeworkSubmittedScreen(),
@@ -81,7 +100,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/student/profile',
                 builder: (context, state) =>
-                    const ComingSoonScreen(title: 'Profile'),
+                    const ComingSoonScreen(title: 'Profile', showLogout: true),
               ),
             ],
           ),
@@ -89,6 +108,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  // Checks the redirect again after a login or a logout.
+  ref.listen(sessionProvider, (_, _) => router.refresh());
   ref.onDispose(router.dispose);
   return router;
 });

@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- No backup: the saved login cannot be decrypted on another phone. -->
     <application
+        android:allowBackup="false"
         android:label="quran_school_app"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

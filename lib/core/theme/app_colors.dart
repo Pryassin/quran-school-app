@@ -43,6 +43,10 @@ abstract final class AppColors {
   static const cardText = Color(0xFF1D1B20);
   static const uploadBorder = Color(0xFFC8C8C8);
 
+  // Login (Figma section "Login"). The red is the one of "Log Out".
+  static const error = Color(0xFFF30C0C);
+  static const fieldHint = Color(0xFF757575);
+
   // Icon Accents — not verified against Figma. The tile icons are
   // Iconly Glass SVGs, so their colors come from the SVG files.
   static const iconCoral = Color(0xFFF2736C);

@@ -1,0 +1,49 @@
+import 'dart:convert';
+
+/// The logged in user, with the token that proves it to the backend.
+class UserSession {
+  static const studentRole = 'Student';
+
+  final String token;
+  final String username;
+  final String fullName;
+  final String role;
+
+  const UserSession({
+    required this.token,
+    required this.username,
+    required this.fullName,
+    required this.role,
+  });
+
+  factory UserSession.fromJson(Map<String, dynamic> json) => UserSession(
+    token: json['token'] as String,
+    username: json['username'] as String,
+    fullName: json['fullName'] as String,
+    role: json['role'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'token': token,
+    'username': username,
+    'fullName': fullName,
+    'role': role,
+  };
+
+  bool get isStudent => role == studentRole;
+
+  /// Whether the backend would refuse the token because it is too old.
+  /// Throws a [FormatException] if the token cannot be read.
+  bool get isExpired {
+    final parts = token.split('.');
+    if (parts.length != 3) throw const FormatException('Not a valid token');
+    final payload = jsonDecode(
+      utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+    );
+    if (payload case {'exp': final int seconds}) {
+      final expiry = DateTime.fromMillisecondsSinceEpoch(seconds * 1000);
+      return !DateTime.now().isBefore(expiry);
+    }
+    throw const FormatException('The token has no expiry time');
+  }
+}
