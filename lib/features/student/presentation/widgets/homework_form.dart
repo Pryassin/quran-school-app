@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/app_button_page.dart';
 import '../../../../core/widgets/app_tappable.dart';
 import '../../../../core/widgets/app_wide_button.dart';
 import '../../../../shared/models/homework_draft.dart';
@@ -27,44 +28,22 @@ class HomeworkForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          sliver: SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Use this section to provide your written submission',
-                  style: AppTypography.sectionTitle.copyWith(
-                    color: AppColors.assignmentText,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                _AnswerCard(
-                  answer: answer,
-                  onTap: () => context.push(
-                    '/student/assignments/$assignmentId/submit/write',
-                  ),
-                ),
-                ...children,
-              ],
-            ),
+    return AppButtonPage(
+      button: button,
+      children: [
+        Text(
+          'Use this section to provide your written submission',
+          style: AppTypography.sectionTitle.copyWith(
+            color: AppColors.assignmentText,
           ),
         ),
-        // Keeps the button at the bottom when the content is short.
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              // Figma: 32 px below. The button adds 4 px around itself.
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 28),
-              child: button,
-            ),
-          ),
+        const SizedBox(height: 16),
+        _AnswerCard(
+          answer: answer,
+          onTap: () =>
+              context.push('/student/assignments/$assignmentId/submit/write'),
         ),
+        ...children,
       ],
     );
   }

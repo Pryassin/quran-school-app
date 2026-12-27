@@ -1,24 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_typography.dart';
 
-/// Shown after homework was sent, from the Figma frame
-/// "Submission confirmation".
-class HomeworkSubmittedScreen extends StatelessWidget {
-  const HomeworkSubmittedScreen({super.key});
+/// Shown after something was sent, from the Figma frame "Submission
+/// confirmation".
+class AppSuccessScreen extends StatelessWidget {
+  final String message;
+  final String actionLabel;
+
+  /// Leaves the screen. There is no page behind it to go back to.
+  final VoidCallback onDone;
+
+  const AppSuccessScreen({
+    super.key,
+    required this.message,
+    required this.actionLabel,
+    required this.onDone,
+  });
 
   @override
   Widget build(BuildContext context) {
-    void goHome() => context.go('/student');
-
     return PopScope(
-      // There is no page behind this one, so "back" also goes home.
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) goHome();
+        if (!didPop) onDone();
       },
       child: Scaffold(
         body: SafeArea(
@@ -55,7 +62,7 @@ class HomeworkSubmittedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  'Your work has been successfully submitted',
+                  message,
                   textAlign: TextAlign.center,
                   style: AppTypography.stateMessage.copyWith(
                     fontWeight: FontWeight.w500,
@@ -63,7 +70,7 @@ class HomeworkSubmittedScreen extends StatelessWidget {
                 ),
                 Center(
                   child: TextButton(
-                    onPressed: goHome,
+                    onPressed: onDone,
                     style: TextButton.styleFrom(
                       // 8 px above the text as in Figma; the rest of the
                       // 48 px touch area is below it.
@@ -73,10 +80,7 @@ class HomeworkSubmittedScreen extends StatelessWidget {
                       visualDensity: VisualDensity.standard,
                       textStyle: AppTypography.stateAction,
                     ),
-                    child: const Text(
-                      'Back to home',
-                      style: AppTypography.stateAction,
-                    ),
+                    child: Text(actionLabel, style: AppTypography.stateAction),
                   ),
                 ),
               ],

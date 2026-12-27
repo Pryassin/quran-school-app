@@ -9,7 +9,11 @@ import '../theme/app_typography.dart';
 class AppTextField extends StatefulWidget {
   final String label;
   final String hint;
-  final String icon;
+  final String? icon;
+
+  /// More than one makes a taller field for a longer text.
+  final int lines;
+  final Color color;
   final TextEditingController controller;
   final FocusNode? focusNode;
   final bool enabled;
@@ -30,7 +34,9 @@ class AppTextField extends StatefulWidget {
     super.key,
     required this.label,
     required this.hint,
-    required this.icon,
+    this.icon,
+    this.lines = 1,
+    this.color = AppColors.assignmentCardBg,
     required this.controller,
     required this.onChanged,
     this.focusNode,
@@ -54,6 +60,8 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   Widget build(BuildContext context) {
     final border = widget.hasError ? AppColors.error : AppColors.heroCardBorder;
+    final icon = widget.icon;
+    final isLong = widget.lines > 1;
     return Opacity(
       opacity: widget.enabled ? 1 : 0.6,
       child: Column(
@@ -71,11 +79,18 @@ class _AppTextFieldState extends State<AppTextField> {
               focusNode: widget.focusNode,
               enabled: widget.enabled,
               obscureText: _isHidden,
-              autocorrect: false,
-              enableSuggestions: false,
+              autocorrect: isLong,
+              enableSuggestions: isLong,
+              minLines: widget.lines,
+              maxLines: widget.lines,
+              textCapitalization: isLong
+                  ? TextCapitalization.sentences
+                  : TextCapitalization.none,
               autofillHints: widget.autofillHints,
               keyboardType: widget.keyboardType,
-              textInputAction: widget.textInputAction,
+              textInputAction: isLong
+                  ? TextInputAction.newline
+                  : widget.textInputAction,
               inputFormatters: [
                 LengthLimitingTextInputFormatter(widget.maxLength),
               ],
@@ -89,12 +104,17 @@ class _AppTextFieldState extends State<AppTextField> {
                   color: AppColors.fieldHint,
                 ),
                 filled: true,
-                fillColor: AppColors.assignmentCardBg,
-                contentPadding: const EdgeInsets.symmetric(vertical: 19),
-                prefixIcon: Padding(
-                  padding: const EdgeInsets.only(left: 16, right: 12),
-                  child: SvgPicture.asset(widget.icon, width: 24, height: 24),
+                fillColor: widget.color,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: icon == null ? 16 : 0,
+                  vertical: isLong ? 16 : 19,
                 ),
+                prefixIcon: icon == null
+                    ? null
+                    : Padding(
+                        padding: const EdgeInsets.only(left: 16, right: 12),
+                        child: SvgPicture.asset(icon, width: 24, height: 24),
+                      ),
                 prefixIconConstraints: const BoxConstraints(minHeight: 24),
                 suffixIcon: widget.isPassword ? _buildVisibilityButton() : null,
                 enabledBorder: _border(border),

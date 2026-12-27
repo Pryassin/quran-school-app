@@ -5,10 +5,11 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/providers/session_provider.dart';
 import '../../features/student/presentation/homework_editor_screen.dart';
-import '../../features/student/presentation/homework_pdf_screen.dart';
+import '../../shared/screens/pdf_screen.dart';
+import '../../shared/screens/photo_screen.dart';
 import '../../features/student/presentation/homework_preview_screen.dart';
 import '../../features/student/presentation/homework_submission_screen.dart';
-import '../../features/student/presentation/homework_submitted_screen.dart';
+import '../widgets/app_success_screen.dart';
 import '../../features/student/presentation/student_assignment_details_screen.dart';
 import '../../features/student/presentation/student_assignments_screen.dart';
 import '../../features/student/presentation/student_attendance_screen.dart';
@@ -22,9 +23,12 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/student/presentation/student_progress_screen.dart';
 import '../../features/student/presentation/student_schedule_screen.dart';
 import '../../features/student/presentation/student_shell.dart';
+import '../../features/teacher/presentation/teacher_grade_screen.dart';
 import '../../features/teacher/presentation/teacher_group_list_screen.dart';
 import '../../features/teacher/presentation/teacher_groups_screen.dart';
 import '../../features/teacher/presentation/teacher_home_screen.dart';
+import '../../features/teacher/presentation/teacher_homework_list_screen.dart';
+import '../../features/teacher/presentation/teacher_homework_screen.dart';
 import '../../features/teacher/presentation/teacher_schedule_screen.dart';
 import '../../features/teacher/presentation/teacher_shell.dart';
 import '../widgets/coming_soon_screen.dart';
@@ -44,7 +48,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final location = state.matchedLocation;
       if (session == null) return location == '/login' ? null : '/login';
       final home = session.homePath ?? '/other-role';
-      return location.startsWith(home) ? null : home;
+      final isAllowed =
+          location.startsWith(home) || location.startsWith('/files/');
+      return isAllowed ? null : home;
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
@@ -56,12 +62,31 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/student/homework-submitted',
-        builder: (context, state) => const HomeworkSubmittedScreen(),
+        builder: (context, state) => AppSuccessScreen(
+          message: 'Your work has been successfully submitted',
+          actionLabel: 'Back to home',
+          onDone: () => context.go('/student'),
+        ),
       ),
       GoRoute(
-        path: '/student/homework-pdf/:id',
+        path: '/teacher/homework-graded/:groupId',
+        builder: (context, state) => AppSuccessScreen(
+          message: 'Your feedback has been successfully submitted',
+          actionLabel: 'Back to homeworks',
+          onDone: () => context.go(
+            '/teacher/homework/${state.pathParameters['groupId']}',
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/files/pdf/:id',
         builder: (context, state) =>
-            HomeworkPdfScreen(fileId: state.pathParameters['id']!),
+            PdfScreen(fileId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/files/photo/:id',
+        builder: (context, state) =>
+            PhotoScreen(fileId: state.pathParameters['id']!),
       ),
       // One branch per bottom tab, in the same order as in StudentShell.
       StatefulShellRoute.indexedStack(
@@ -183,6 +208,32 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'homework',
                     builder: (context, state) =>
                         const TeacherGroupListScreen(path: '/teacher/homework'),
+                    routes: [
+                      GoRoute(
+                        path: ':groupId',
+                        builder: (context, state) => TeacherHomeworkListScreen(
+                          groupId: state.pathParameters['groupId']!,
+                        ),
+                        routes: [
+                          GoRoute(
+                            path: ':id',
+                            builder: (context, state) => TeacherHomeworkScreen(
+                              groupId: state.pathParameters['groupId']!,
+                              homeworkId: state.pathParameters['id']!,
+                            ),
+                            routes: [
+                              GoRoute(
+                                path: 'grade',
+                                builder: (context, state) => TeacherGradeScreen(
+                                  groupId: state.pathParameters['groupId']!,
+                                  homeworkId: state.pathParameters['id']!,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'attendance',

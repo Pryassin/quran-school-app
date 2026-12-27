@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_tab_shell.dart';
 import '../../../shared/providers/lessons_provider.dart';
+import '../providers/teacher_homework_provider.dart';
 import '../providers/teacher_school_provider.dart';
 
 /// The tabs of the teacher.
@@ -24,11 +25,16 @@ class TeacherShell extends ConsumerWidget {
     const isFirstLoad = AppTabShell.isFirstLoad;
     return AppTabShell(
       navigationShell: navigationShell,
-      isLoading: switch (location.split('/').elementAtOrNull(2)) {
-        'homework' ||
-        'attendance' ||
-        'groups' => isFirstLoad(ref, teacherGroupsProvider),
-        'schedule' => isFirstLoad(ref, lessonsProvider),
+      isLoading: switch (Uri.parse(location).pathSegments) {
+        ['teacher', 'homework', final groupId, ...] => isFirstLoad(
+          ref,
+          groupHomeworkProvider(groupId),
+        ),
+        ['teacher', 'homework' || 'attendance' || 'groups', ...] => isFirstLoad(
+          ref,
+          teacherGroupsProvider,
+        ),
+        ['teacher', 'schedule'] => isFirstLoad(ref, lessonsProvider),
         _ => false,
       },
     );

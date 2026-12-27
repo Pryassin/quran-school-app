@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/date_format.dart';
+import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_user_avatar.dart';
 import '../../../../shared/models/attendance_model.dart';
 
@@ -53,26 +54,9 @@ class AbsenceCard extends StatelessWidget {
               ],
             ),
           ),
-          const _AbsentBadge(),
+          const AppBadge(label: 'Absent', color: AppColors.absentBg),
         ],
       ),
-    );
-  }
-}
-
-/// Figma: 46 x 19, radius 16.
-class _AbsentBadge extends StatelessWidget {
-  const _AbsentBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.absentBg,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: const Text('Absent', style: AppTypography.badge),
     );
   }
 }

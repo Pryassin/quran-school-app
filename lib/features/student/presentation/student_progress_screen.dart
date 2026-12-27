@@ -6,7 +6,7 @@ import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../shared/models/assignment_model.dart';
 import '../providers/student_assignments_provider.dart';
-import 'widgets/assignment_filters.dart';
+import '../../../core/widgets/app_filter_chips.dart';
 import 'widgets/grade_card.dart';
 import '../../../shared/widgets/green_header_page.dart';
 import 'widgets/progress_header.dart';
@@ -89,8 +89,8 @@ class _GradesState extends ConsumerState<_Grades> {
             ),
           )
         else ...[
-          SubjectFilter(
-            subjects: subjects.toList(),
+          AppFilterChips(
+            options: subjects.toList(),
             selected: subject,
             onChanged: (value) => setState(() => _subject = value),
           ),

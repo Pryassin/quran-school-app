@@ -10,7 +10,7 @@ import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/core/router/app_router.dart';
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
 import 'package:quran_school_app/features/student/data/student_assignments_repository.dart';
-import 'package:quran_school_app/features/student/presentation/homework_pdf_screen.dart';
+import 'package:quran_school_app/shared/screens/pdf_screen.dart';
 import 'package:quran_school_app/features/student/providers/homework_draft_provider.dart';
 import 'package:quran_school_app/features/student/providers/student_assignments_provider.dart';
 import 'package:quran_school_app/shared/models/assignment_model.dart';
@@ -172,8 +172,8 @@ void main() {
 
     await tester.tapText('work.pdf');
     await tester.pumpAndSettle();
-    expect(find.byType(HomeworkPdfScreen), findsOneWidget);
-    expect(find.text('Your PDF could not be loaded'), findsOneWidget);
+    expect(find.byType(PdfScreen), findsOneWidget);
+    expect(find.text('This PDF could not be loaded'), findsOneWidget);
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.text('Your homework:'), findsOneWidget);

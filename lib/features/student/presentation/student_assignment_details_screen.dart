@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/utils/date_format.dart';
+import '../../../core/utils/grade_format.dart';
 import '../../../core/widgets/app_screen_header.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../core/widgets/app_wide_button.dart';
@@ -11,9 +13,10 @@ import '../../../shared/models/assignment_model.dart';
 import '../providers/student_assignments_provider.dart';
 import 'widgets/assignment_attachments.dart';
 import 'widgets/assignment_details_skeleton.dart';
-import 'widgets/assignment_header.dart';
+import '../../../shared/widgets/homework_header.dart';
+import '../../../shared/widgets/titled_text.dart';
 import 'widgets/assignments_load_error.dart';
-import 'widgets/submitted_homework.dart';
+import '../../../shared/widgets/homework_content.dart';
 
 /// One assignment in full, from the Figma frame "Assignment Details".
 class StudentAssignmentDetailsScreen extends ConsumerWidget {
@@ -136,62 +139,37 @@ class _DetailsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AssignmentHeader(assignment: assignment),
+          HomeworkHeader(
+            name: assignment.teacherName,
+            photoId: assignment.teacherPhotoId,
+            title: assignment.title,
+            date: formatDate(assignment.dueDate),
+          ),
           const SizedBox(height: 24),
-          _Section(title: 'Instructions:', text: assignment.description),
+          TitledText(title: 'Instructions:', text: assignment.description),
           if (assignment.attachments.isNotEmpty) ...[
             const SizedBox(height: 8),
             AssignmentAttachments(attachments: assignment.attachments),
           ],
           if (submission != null && !submission.isEmpty) ...[
             const SizedBox(height: 24),
-            SubmittedHomework(submission: submission),
+            HomeworkContent(
+              title: 'Your homework:',
+              answer: submission.answer,
+              files: submission.files,
+            ),
           ],
           // Not in Figma; the requirements ask for the grade and remarks.
           if (grade != null) ...[
             const SizedBox(height: 24),
-            _Section(title: 'Grade:', text: '${_formatGrade(grade)}/100'),
+            TitledText(title: 'Grade:', text: '${formatGrade(grade)}/100'),
           ],
           if (remarks != null && remarks.isNotEmpty) ...[
             const SizedBox(height: 24),
-            _Section(title: 'Teacher remarks:', text: remarks),
+            TitledText(title: 'Teacher remarks:', text: remarks),
           ],
         ],
       ),
-    );
-  }
-
-  /// 18.0 becomes "18", 17.5 stays "17.5".
-  static String _formatGrade(double grade) =>
-      grade == grade.roundToDouble() ? grade.toStringAsFixed(0) : '$grade';
-}
-
-class _Section extends StatelessWidget {
-  final String title;
-  final String text;
-
-  const _Section({required this.title, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
-      children: [
-        Text(
-          title,
-          style: AppTypography.cardMeta.copyWith(
-            color: AppColors.assignmentText,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        Text(
-          text,
-          style: AppTypography.cardBody.copyWith(
-            color: AppColors.assignmentText,
-          ),
-        ),
-      ],
     );
   }
 }

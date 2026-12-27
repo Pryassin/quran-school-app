@@ -8,7 +8,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_screen_header.dart';
 import '../../../shared/models/homework_draft.dart';
 import '../providers/homework_draft_provider.dart';
-import 'widgets/answer_text_controller.dart';
+import '../../../shared/widgets/answer_text_controller.dart';
 import 'widgets/answer_toolbar.dart';
 
 /// Writes the text part of the homework, from the Figma frame "Text Editor".

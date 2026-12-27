@@ -8,7 +8,8 @@ import '../../../core/widgets/app_state_message.dart';
 import '../../../shared/models/assignment_model.dart';
 import '../providers/student_assignments_provider.dart';
 import 'widgets/assignment_card.dart';
-import 'widgets/assignment_filters.dart';
+import '../../../core/widgets/app_filter_chips.dart';
+import '../../../core/widgets/app_segmented_switch.dart';
 import 'widgets/assignments_load_error.dart';
 import 'widgets/assignments_skeleton.dart';
 
@@ -99,13 +100,15 @@ class _AssignmentsViewState extends ConsumerState<_AssignmentsView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const _Header(),
-        AssignmentStatusSwitch(
-          showSubmitted: _showSubmitted,
+        AppSegmentedSwitch(
+          firstLabel: 'Pending',
+          secondLabel: 'Submitted',
+          isSecond: _showSubmitted,
           onChanged: (value) => setState(() => _showSubmitted = value),
         ),
         if (subjects.isNotEmpty)
-          SubjectFilter(
-            subjects: subjects.toList(),
+          AppFilterChips(
+            options: subjects.toList(),
             selected: subject,
             onChanged: (value) => setState(() => _subject = value),
           ),

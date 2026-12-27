@@ -3,26 +3,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/network/file_repository.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/app_chevron.dart';
-import '../../../../core/widgets/app_tappable.dart';
-import '../../../../shared/models/homework_draft.dart';
-import '../../../../shared/models/homework_submission.dart';
+import '../../core/network/file_repository.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/widgets/app_chevron.dart';
+import '../../core/widgets/app_tappable.dart';
+import '../models/homework_draft.dart';
+import '../models/homework_submission.dart';
 import 'answer_text_controller.dart';
 
-/// What the student sent: the written answer, PDFs and photos. Not in Figma.
-class SubmittedHomework extends StatelessWidget {
-  final HomeworkSubmission submission;
+/// A written text with its PDFs and photos. Tapping a file opens it.
+class HomeworkContent extends StatelessWidget {
+  final String title;
+  final WrittenAnswer answer;
+  final List<SubmittedFile> files;
 
-  const SubmittedHomework({super.key, required this.submission});
+  const HomeworkContent({
+    super.key,
+    required this.title,
+    required this.answer,
+    required this.files,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final answer = submission.answer;
     final photos = [
-      for (final file in submission.files)
+      for (final file in files)
         if (file.isImage) file,
     ];
 
@@ -31,7 +37,7 @@ class SubmittedHomework extends StatelessWidget {
       spacing: 8,
       children: [
         Text(
-          'Your homework:',
+          title,
           style: AppTypography.cardMeta.copyWith(
             color: AppColors.assignmentText,
             fontWeight: FontWeight.w500,
@@ -47,7 +53,7 @@ class SubmittedHomework extends StatelessWidget {
               color: AppColors.assignmentText,
             ),
           ),
-        for (final file in submission.files)
+        for (final file in files)
           if (!file.isImage) _FileRow(file: file),
         if (photos.isNotEmpty)
           GridView.count(
@@ -76,7 +82,7 @@ class _FileRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppTappable(
-      onTap: () => context.push('/student/homework-pdf/${file.id}'),
+      onTap: () => context.push('/files/pdf/${file.id}'),
       borderRadius: const BorderRadius.all(Radius.circular(8)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
@@ -137,12 +143,15 @@ class _Photo extends ConsumerWidget {
       child: ColoredBox(
         color: AppColors.skeletonLight,
         child: switch (photo) {
-          AsyncValue(value: final bytes?) => Image.memory(
-            bytes,
-            fit: BoxFit.cover,
-            cacheWidth: 400,
-            semanticLabel: 'Homework photo',
-            errorBuilder: (_, _, _) => const SizedBox.expand(),
+          AsyncValue(value: final bytes?) => GestureDetector(
+            onTap: () => context.push('/files/photo/${file.id}'),
+            child: Image.memory(
+              bytes,
+              fit: BoxFit.cover,
+              cacheWidth: 400,
+              semanticLabel: 'Homework photo',
+              errorBuilder: (_, _, _) => const SizedBox.expand(),
+            ),
           ),
           AsyncValue(isLoading: true) => const SizedBox.expand(),
           _ => GestureDetector(

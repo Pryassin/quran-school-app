@@ -12,6 +12,11 @@ String formatDate(DateTime date) {
   return '$day-$month-${date.year}';
 }
 
+/// "Dec 05, 2025", as in the teacher app.
+String formatLongDate(DateTime date) =>
+    '${_months[date.month - 1]} ${date.day.toString().padLeft(2, '0')}, '
+    '${date.year}';
+
 /// "Dec 2025".
 String formatMonth(DateTime date) => '${_months[date.month - 1]} ${date.year}';
 

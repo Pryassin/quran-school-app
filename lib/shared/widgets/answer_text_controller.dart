@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/models/homework_draft.dart';
+import '../models/homework_draft.dart';
 
 /// Text field controller that keeps a style for every character.
 class AnswerTextController extends TextEditingController {

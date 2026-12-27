@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_error.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/app_form_error.dart';
 import '../../../core/widgets/app_screen_header.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/app_wide_button.dart';
@@ -87,7 +86,6 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final error = _error;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -141,16 +139,7 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       onChanged: _onChanged,
                       onSubmitted: (_) => _save(),
                     ),
-                    if (error != null)
-                      Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          error,
-                          style: AppTypography.loginNote.copyWith(
-                            color: AppColors.error,
-                          ),
-                        ),
-                      ),
+                    AppFormError(_error),
                     AppWideButton(
                       label: 'Save',
                       onPressed: _save,

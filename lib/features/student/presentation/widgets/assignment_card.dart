@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/date_format.dart';
 import '../../../../core/widgets/app_tappable.dart';
 import '../../../../shared/models/assignment_model.dart';
-import 'assignment_header.dart';
+import '../../../../shared/widgets/homework_header.dart';
 
 /// Assignment card. Figma: 343 x 252, radius 12, padding 16 x 24. The whole
 /// card is tappable; "See more" only shows that. Submitted assignments are
@@ -48,8 +49,11 @@ class AssignmentCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AssignmentHeader(
-              assignment: assignment,
+            HomeworkHeader(
+              name: assignment.teacherName,
+              photoId: assignment.teacherPhotoId,
+              title: assignment.title,
+              date: formatDate(assignment.dueDate),
               textColor: textColor,
               isFaded: !isPending,
             ),
