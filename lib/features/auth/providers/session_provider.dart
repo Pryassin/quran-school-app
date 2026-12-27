@@ -10,6 +10,11 @@ final sessionProvider = AsyncNotifierProvider<SessionNotifier, UserSession?>(
 );
 
 class SessionNotifier extends AsyncNotifier<UserSession?> {
+  bool _hasExpired = false;
+
+  /// Whether the user was logged out because the session was too old.
+  bool get hasExpired => _hasExpired;
+
   /// Restores the saved session, unless it is too old or cannot be read.
   @override
   Future<UserSession?> build() async {
@@ -17,6 +22,7 @@ class SessionNotifier extends AsyncNotifier<UserSession?> {
     try {
       final session = await storage.read();
       if (session == null || !session.isExpired) return session;
+      _hasExpired = true;
     } catch (_) {
       // Damaged data: the user logs in again.
     }
@@ -34,12 +40,21 @@ class SessionNotifier extends AsyncNotifier<UserSession?> {
     } catch (_) {
       // The user can still use the app, but logs in again next time.
     }
+    _hasExpired = false;
     state = AsyncData(session);
   }
 
   Future<void> logout() async {
     await _clear(ref.read(sessionStorageProvider));
+    _hasExpired = false;
     state = const AsyncData(null);
+  }
+
+  /// Called when the backend no longer accepts the session.
+  Future<void> expire() async {
+    _hasExpired = true;
+    state = const AsyncData(null);
+    await _clear(ref.read(sessionStorageProvider));
   }
 
   Future<void> _clear(SessionStorage storage) async {

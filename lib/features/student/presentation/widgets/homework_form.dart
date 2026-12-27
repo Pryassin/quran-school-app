@@ -7,6 +7,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_tappable.dart';
 import '../../../../core/widgets/app_wide_button.dart';
 import '../../../../shared/models/homework_draft.dart';
+import '../../data/student_assignments_repository.dart';
 
 /// Layout shared by the "Submission" and "Preview" screens: a heading, the
 /// written answer, [children], and a button at the bottom.
@@ -144,11 +145,17 @@ Future<void> pickSafely(
   final messenger = ScaffoldMessenger.of(context);
   try {
     await pick();
-  } on Exception {
+  } on Exception catch (error) {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(content: Text('Could not open the file. Try again.')),
+        SnackBar(
+          content: Text(
+            error is HomeworkException
+                ? homeworkErrorMessage(error)
+                : 'Could not open the file. Try again.',
+          ),
+        ),
       );
   }
 }
@@ -158,5 +165,18 @@ void showHomeworkMessage(BuildContext context, String message) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
 }
+
+String homeworkErrorMessage(Object error) => switch (error is HomeworkException
+    ? error.failure
+    : null) {
+  HomeworkFailure.noConnection =>
+    "Can't connect. Check your internet and try again.",
+  HomeworkFailure.alreadySent => 'This homework was already sent.',
+  HomeworkFailure.pastDue => 'The deadline has passed.',
+  HomeworkFailure.fileTooLarge => 'This file is too large. The limit is 10 MB.',
+  HomeworkFailure.wrongFileType => 'Only PDF, JPG and PNG files can be sent.',
+  HomeworkFailure.tooManyFiles => 'You can send up to 20 files.',
+  HomeworkFailure.unknown || null => 'Could not send your homework. Try again.',
+};
 
 const emptyHomeworkMessage = 'Add an answer, a photo or a PDF first.';

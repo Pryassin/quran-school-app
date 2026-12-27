@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,6 +70,11 @@ class _HomeworkEditorScreenState extends ConsumerState<HomeworkEditorScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: TextField(
                   controller: _title,
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(
+                      WrittenAnswer.maxTitleLength,
+                    ),
+                  ],
                   autofocus: _initial.isEmpty,
                   style: AppTypography.editorTitle,
                   cursorColor: AppColors.navSelected,
@@ -81,6 +87,11 @@ class _HomeworkEditorScreenState extends ConsumerState<HomeworkEditorScreen> {
               Expanded(
                 child: TextField(
                   controller: _body,
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(
+                      WrittenAnswer.maxTextLength,
+                    ),
+                  ],
                   expands: true,
                   maxLines: null,
                   textAlign: _align,

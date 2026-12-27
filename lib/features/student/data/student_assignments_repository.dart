@@ -1,119 +1,102 @@
+import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart' show XFile;
+
+import '../../../core/network/api_error.dart';
 import '../../../shared/models/assignment_model.dart';
 import '../../../shared/models/homework_draft.dart';
 
-/// Loads assignments and sends homework.
-// TODO: Replace the sample data with calls to the API. The API accepts one
-// file per assignment, while the design has text, a PDF and several photos.
-class StudentAssignmentsRepository {
-  final _assignments = [..._sampleAssignments];
-
-  Future<List<StudentAssignment>> getAssignments() async => [..._assignments];
-
-  Future<void> submitHomework(String assignmentId, HomeworkDraft draft) async {
-    // Stands in for the upload time.
-    await Future<void>.delayed(const Duration(seconds: 1));
-    final index = _assignments.indexWhere((item) => item.id == assignmentId);
-    if (index < 0) throw StateError('Assignment not found');
-    _assignments[index] = _assignments[index].copyWith(
-      fileUrl: 'sample://submitted-homework',
-    );
-  }
+enum HomeworkFailure {
+  noConnection,
+  alreadySent,
+  pastDue,
+  fileTooLarge,
+  wrongFileType,
+  tooManyFiles,
+  unknown,
 }
 
-// The Tajweed entries copy the Figma design, including its line breaks.
-final _sampleAssignments = [
-  _sample(
-    id: 'a1',
-    title: 'Arabic Verb Conjugation Worksheet',
-    description:
-        'Complete pages 14–15 from the workbook and upload a clear photo.',
-    subjectName: 'Arabic',
-    dueDate: DateTime(2026, 2, 3),
-  ),
-  _sample(
-    id: 'a2',
-    title: 'Five Pillars Summary',
-    description: 'Write a short one-page summary of the Five Pillars of Islam.',
-    subjectName: 'FiQh',
-    dueDate: DateTime(2026, 1, 20),
-    fileUrl: '/uploads/five_pillars.pdf',
-    grade: 90,
-    remarks: 'Clear structure and great effort.',
-  ),
-  _sample(
-    id: 'a3',
-    title: 'Hadith on Intentions',
-    description: 'Memorize the hadith and write down three lessons from it.',
-    subjectName: 'Hadith',
-    dueDate: DateTime(2026, 2, 5),
-  ),
-  _tajweed(id: 'a4'),
-  _tajweed(id: 'a5'),
-  _tajweed(id: 'a6', fileUrl: '/uploads/tajweed_1.pdf'),
-  _tajweed(id: 'a7', fileUrl: '/uploads/tajweed_2.pdf'),
-  _sample(
-    id: 'a8',
-    title: 'Surah Al-Mulk Memorization (1–10)',
-    description:
-        'Review verses 1 to 10 and submit a written reflection or PDF notes.',
-    subjectName: 'Quran',
-    dueDate: DateTime(2026, 2, 8),
-  ),
-];
+class HomeworkException implements Exception {
+  final HomeworkFailure failure;
 
-StudentAssignment _tajweed({required String id, String? fileUrl}) => _sample(
-  id: id,
-  title: 'Tajweed Essentials',
-  description:
-      'Read Surat Al-Fātiḥah and Surat Al-\n'
-      'Ikhlāṣ carefully and identify the Tajweed\n'
-      'rules you have learned.\n'
-      '\n'
-      'What to Do:\n'
-      ' 1. Write the names of the Tajweed rules found '
-      'in each verse (Makharij, Madd, Qalqalah, etc.).\n'
-      '\n'
-      ' 2. Highlight or underline the letters where each rule applies.\n'
-      '\n'
-      ' 3. Briefly explain why the rule is used\n'
-      '(1–2 lines).\n'
-      '\n'
-      'Deadline:\n'
-      'Before the next class.\n'
-      '\n'
-      'Note from Teacher:\n'
-      'Focus on understanding the rules, not speed. Accuracy matters.',
-  attachments: const [
-    AssignmentAttachment(name: 'Homework.pdf', url: '/files/homework.pdf'),
-    AssignmentAttachment(name: 'Homework.img', url: '/files/homework.img'),
-  ],
-  subjectName: 'Tajweed',
-  dueDate: DateTime(2026, 1, 27),
-  fileUrl: fileUrl,
-);
+  const HomeworkException(this.failure);
 
-StudentAssignment _sample({
-  required String id,
-  required String title,
-  required String description,
-  required String subjectName,
-  required DateTime dueDate,
-  List<AssignmentAttachment> attachments = const [],
-  String? fileUrl,
-  double? grade,
-  String? remarks,
-}) => StudentAssignment(
-  id: id,
-  allocationId: 'alloc-$id',
-  title: title,
-  description: description,
-  subjectName: subjectName,
-  className: 'Level 1 - A',
-  teacherName: 'Dr. Mohamed Abdelli',
-  teacherPhoto: 'assets/images/teacher_sample.png',
-  dueDate: dueDate,
-  attachments: attachments,
-  fileUrl: fileUrl,
-  grade: grade,
-  remarks: remarks,
-);
+  @override
+  String toString() => 'HomeworkException: ${failure.name}';
+}
+
+/// Loads assignments and sends homework.
+class StudentAssignmentsRepository {
+  /// Limits of the backend.
+  static const maxFileSize = 10 * 1024 * 1024;
+  static const maxFiles = 20;
+
+  final Dio _client;
+
+  const StudentAssignmentsRepository(this._client);
+
+  Future<List<StudentAssignment>> getAssignments() async {
+    final response = await _client.get<List<dynamic>>('assignments/my');
+    return [
+      for (final item in response.data!)
+        StudentAssignment.fromJson(item as Map<String, dynamic>),
+    ];
+  }
+
+  /// Sends the files, then the homework. Files in [uploadedIds] are not sent
+  /// again, and new ones are added to it. Throws a [HomeworkException] if
+  /// something could not be sent.
+  Future<void> submitHomework(
+    String assignmentId,
+    HomeworkDraft draft,
+    Map<XFile, String> uploadedIds,
+  ) async {
+    final answer = draft.answer;
+    final title = answer.title.trim();
+    final hasText = answer.text.trim().isNotEmpty;
+    try {
+      final fileIds = [
+        for (final file in [?draft.pdf?.file, ...draft.photos])
+          uploadedIds[file] ??= await _upload(
+            file,
+            // The picker can give the PDF a temporary name.
+            identical(file, draft.pdf?.file) ? draft.pdf!.name : file.name,
+          ),
+      ];
+      await _client.post<dynamic>(
+        'submissions',
+        data: {
+          'assignmentId': assignmentId,
+          if (title.isNotEmpty) 'answerTitle': title,
+          if (hasText) 'answerText': answer.text,
+          if (hasText) 'answerFormat': answer.formatJson,
+          'fileIds': fileIds,
+        },
+      );
+    } on DioException catch (error) {
+      // The files are gone from the backend, so they have to be sent again.
+      if (error.code == 'Submission.InvalidFiles') uploadedIds.clear();
+      throw HomeworkException(_failureOf(error));
+    }
+  }
+
+  Future<String> _upload(XFile file, String name) async {
+    final response = await _client.post<Map<String, dynamic>>(
+      'files/upload',
+      data: FormData.fromMap({
+        'file': await MultipartFile.fromFile(file.path, filename: name),
+      }),
+    );
+    return response.data!['id'] as String;
+  }
+
+  static HomeworkFailure _failureOf(DioException error) {
+    if (error.isConnectionProblem) return HomeworkFailure.noConnection;
+    return switch (error.code) {
+      'Submission.AlreadySubmitted' => HomeworkFailure.alreadySent,
+      'Assignment.PastDueDate' => HomeworkFailure.pastDue,
+      'File.TooLarge' => HomeworkFailure.fileTooLarge,
+      'File.InvalidType' => HomeworkFailure.wrongFileType,
+      _ => HomeworkFailure.unknown,
+    };
+  }
+}

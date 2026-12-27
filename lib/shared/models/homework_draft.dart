@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/painting.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 
@@ -40,6 +42,16 @@ class AnswerStyle {
     color: color,
   );
 
+  Map<String, Object> toJson() => {
+    if (bold) 'bold': true,
+    if (italic) 'italic': true,
+    if (underline) 'underline': true,
+    if (strike) 'strike': true,
+    if (color case final color?)
+      'color':
+          '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}',
+  };
+
   @override
   bool operator ==(Object other) =>
       other is AnswerStyle &&
@@ -55,6 +67,10 @@ class AnswerStyle {
 
 /// The text part of a homework, written in the text editor.
 class WrittenAnswer {
+  /// Limits of the backend.
+  static const maxTitleLength = 200;
+  static const maxTextLength = 20000;
+
   final String title;
   final String text;
 
@@ -70,6 +86,21 @@ class WrittenAnswer {
   });
 
   bool get isEmpty => title.trim().isEmpty && text.trim().isEmpty;
+
+  /// The formatting as JSON, for the backend. Only styled parts are listed:
+  /// `{"align":"left","runs":[{"start":0,"end":5,"bold":true}]}`. Positions
+  /// count UTF-16 code units, and colors look like "#1E7F5C".
+  String get formatJson {
+    final runs = <Map<String, Object>>[];
+    var start = 0;
+    for (var i = 1; i <= styles.length; i++) {
+      if (i < styles.length && styles[i] == styles[start]) continue;
+      final style = styles[start].toJson();
+      if (style.isNotEmpty) runs.add({'start': start, 'end': i, ...style});
+      start = i;
+    }
+    return jsonEncode({'align': align.name, 'runs': runs});
+  }
 }
 
 /// A PDF chosen from the phone.
@@ -97,5 +128,7 @@ class HomeworkDraft {
     this.pdf,
   });
 
-  bool get isEmpty => answer.isEmpty && photos.isEmpty && pdf == null;
+  /// Whether there is nothing to send. A title alone is not an answer.
+  bool get isEmpty =>
+      answer.text.trim().isEmpty && photos.isEmpty && pdf == null;
 }

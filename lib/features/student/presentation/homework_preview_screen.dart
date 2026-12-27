@@ -41,10 +41,10 @@ class _HomeworkPreviewScreenState extends ConsumerState<HomeworkPreviewScreen> {
     try {
       await ref.read(provider.notifier).submit();
       if (mounted) context.go('/student/homework-submitted');
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       setState(() => _isSubmitting = false);
-      showHomeworkMessage(context, 'Could not send your homework. Try again.');
+      showHomeworkMessage(context, homeworkErrorMessage(error));
     }
   }
 

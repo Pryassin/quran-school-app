@@ -33,9 +33,9 @@ class PendingAssignmentView extends ConsumerWidget {
         header,
         Expanded(
           child: switch (assignments) {
-            AsyncValue(value: final items?) =>
-              _canSubmit(items) ? child : const _NotAvailable(),
+            AsyncValue(value: final items?) => _content(items),
             _ => AssignmentsLoadError(
+              error: assignments.error,
               onRetry: () => ref.invalidate(studentAssignmentsProvider),
             ),
           },
@@ -44,24 +44,34 @@ class PendingAssignmentView extends ConsumerWidget {
     );
   }
 
-  bool _canSubmit(List<StudentAssignment> items) => items.any(
-    (item) =>
-        item.id == assignmentId && item.status == AssignmentStatus.pending,
-  );
+  Widget _content(List<StudentAssignment> items) {
+    for (final item in items) {
+      if (item.id != assignmentId) continue;
+      if (item.canSubmit) return child;
+      if (item.status == AssignmentStatus.pending) {
+        return const _NotAvailable(message: 'The deadline has passed');
+      }
+    }
+    return const _NotAvailable(
+      message: 'This homework was already sent or removed',
+    );
+  }
 }
 
 class _NotAvailable extends StatelessWidget {
-  const _NotAvailable();
+  final String message;
+
+  const _NotAvailable({required this.message});
 
   @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      padding: EdgeInsets.only(top: 96, bottom: 24),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(top: 96, bottom: 24),
       child: AppStateMessage(
         imagePath: 'assets/images/state_no_homework.png',
-        imageSize: Size(267.47, 212.86),
+        imageSize: const Size(267.47, 212.86),
         title: 'Nothing to submit',
-        message: 'This homework was already sent or removed',
+        message: message,
       ),
     );
   }

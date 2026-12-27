@@ -42,6 +42,7 @@ class StudentAssignmentDetailsScreen extends ConsumerWidget {
                 AsyncValue(isLoading: true) =>
                   const AssignmentDetailsSkeleton(),
                 _ => AssignmentsLoadError(
+                  error: assignments.error,
                   onRetry: () => ref.invalidate(studentAssignmentsProvider),
                 ),
               },
@@ -81,18 +82,25 @@ class _DetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPending = assignment.status == AssignmentStatus.pending;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, isPending ? 28 : 32),
+      padding: EdgeInsets.fromLTRB(16, 0, 16, assignment.canSubmit ? 28 : 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _DetailsCard(assignment: assignment),
           // Submitted work cannot be sent again, so it has no "Next".
-          if (isPending) ...[
+          if (assignment.canSubmit) ...[
             // Figma: 64 px. The button adds 4 px above and below itself.
             const SizedBox(height: 60),
             AppWideButton(label: 'Next', onPressed: onNext),
+          ] else if (assignment.status == AssignmentStatus.pending) ...[
+            const SizedBox(height: 24),
+            // Not in Figma; the backend refuses late homework.
+            const Text(
+              'The deadline has passed. Homework can no longer be sent.',
+              textAlign: TextAlign.center,
+              style: AppTypography.loginNote,
+            ),
           ],
         ],
       ),

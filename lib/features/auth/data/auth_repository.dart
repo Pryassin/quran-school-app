@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/api_error.dart';
 import '../../../shared/models/user_session.dart';
 
 enum LoginFailure { wrongCredentials, noConnection, tooManyTries, unknown }
@@ -36,17 +37,14 @@ class AuthRepository {
     }
   }
 
-  static LoginFailure _failureOf(DioException error) => switch (error.type) {
-    DioExceptionType.connectionError ||
-    DioExceptionType.connectionTimeout ||
-    DioExceptionType.sendTimeout ||
-    DioExceptionType.receiveTimeout => LoginFailure.noConnection,
-    _ => switch (error.response?.statusCode) {
+  static LoginFailure _failureOf(DioException error) {
+    if (error.isConnectionProblem) return LoginFailure.noConnection;
+    return switch (error.response?.statusCode) {
       401 => LoginFailure.wrongCredentials,
       429 => LoginFailure.tooManyTries,
       _ => LoginFailure.unknown,
-    },
-  };
+    };
+  }
 }
 
 final authRepositoryProvider = Provider(

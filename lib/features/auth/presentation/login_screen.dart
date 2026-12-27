@@ -25,7 +25,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _passwordFocus = FocusNode();
 
   bool _isLoading = false;
-  String? _error;
+  late String? _error = ref.read(sessionProvider.notifier).hasExpired
+      ? 'Your session ended. Log in again.'
+      : null;
   bool _isUsernameWrong = false;
   bool _isPasswordWrong = false;
 

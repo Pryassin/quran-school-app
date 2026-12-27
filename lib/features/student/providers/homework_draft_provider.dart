@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../shared/models/homework_draft.dart';
 import '../../auth/providers/session_provider.dart';
+import '../data/student_assignments_repository.dart';
 import 'student_assignments_provider.dart';
 
 /// Opens the phone's photo and file pickers.
@@ -34,21 +35,42 @@ class HomeworkPicker {
 final homeworkPickerProvider = Provider((ref) => const HomeworkPicker());
 
 /// The unsent homework of one assignment. It is kept while the app is open,
-/// so leaving the screen does not lose the student's work. Logging out clears
-/// it.
+/// so leaving the screen does not lose the student's work. It also survives an
+/// expired session, but not another student logging in.
 final homeworkDraftProvider =
     NotifierProvider.family<HomeworkDraftNotifier, HomeworkDraft, String>(
       HomeworkDraftNotifier.new,
     );
+
+/// The last student who logged in.
+final _draftOwnerProvider = NotifierProvider<_DraftOwner, String?>(
+  _DraftOwner.new,
+);
+
+class _DraftOwner extends Notifier<String?> {
+  @override
+  String? build() {
+    ref.listen(sessionProvider, (_, session) {
+      final username = session.value?.username;
+      if (username != null) state = username;
+    });
+    return ref.read(sessionProvider).value?.username;
+  }
+}
 
 class HomeworkDraftNotifier extends Notifier<HomeworkDraft> {
   final String assignmentId;
 
   HomeworkDraftNotifier(this.assignmentId);
 
+  /// Files that arrived already, with their id. Trying again after a failure
+  /// does not send them twice.
+  final _uploadedIds = Map<XFile, String>.identity();
+
   @override
   HomeworkDraft build() {
-    ref.watch(sessionProvider);
+    ref.watch(_draftOwnerProvider);
+    _uploadedIds.clear();
     return const HomeworkDraft();
   }
 
@@ -61,6 +83,7 @@ class HomeworkDraftNotifier extends Notifier<HomeworkDraft> {
   Future<void> addPhotos() async {
     final photos = await ref.read(homeworkPickerProvider).pickPhotos();
     if (photos.isEmpty) return;
+    _checkFileCount(state.photos.length + photos.length, state.pdf);
     _setPhotos([...state.photos, ...photos]);
   }
 
@@ -71,19 +94,42 @@ class HomeworkDraftNotifier extends Notifier<HomeworkDraft> {
 
   Future<void> choosePdf() async {
     final pdf = await ref.read(homeworkPickerProvider).pickPdf();
-    if (pdf != null) _setPdf(pdf);
+    if (pdf == null) return;
+    if (pdf.sizeInBytes > StudentAssignmentsRepository.maxFileSize) {
+      throw const HomeworkException(HomeworkFailure.fileTooLarge);
+    }
+    _checkFileCount(state.photos.length, pdf);
+    _setPdf(pdf);
   }
 
   void removePdf() => _setPdf(null);
 
   /// Sends the homework, then reloads the assignments so this one shows as
-  /// submitted. The draft is kept if sending fails.
+  /// submitted. Throws a [HomeworkException] and keeps the draft if sending
+  /// fails.
   Future<void> submit() async {
-    await ref
-        .read(studentAssignmentsRepositoryProvider)
-        .submitHomework(assignmentId, state);
+    try {
+      await ref
+          .read(studentAssignmentsRepositoryProvider)
+          .submitHomework(assignmentId, state, _uploadedIds);
+    } on HomeworkException catch (error) {
+      // The assignment changed since it was loaded.
+      if (error.failure == HomeworkFailure.alreadySent ||
+          error.failure == HomeworkFailure.pastDue) {
+        ref.invalidate(studentAssignmentsProvider);
+      }
+      rethrow;
+    }
+    _uploadedIds.clear();
     state = const HomeworkDraft();
     ref.invalidate(studentAssignmentsProvider);
+  }
+
+  static void _checkFileCount(int photoCount, HomeworkPdf? pdf) {
+    final count = photoCount + (pdf == null ? 0 : 1);
+    if (count > StudentAssignmentsRepository.maxFiles) {
+      throw const HomeworkException(HomeworkFailure.tooManyFiles);
+    }
   }
 
   void _setPhotos(List<XFile> photos) => state = HomeworkDraft(

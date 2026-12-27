@@ -4,12 +4,12 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../shared/models/assignment_model.dart';
 
-/// Teacher photo and name, title and due date, at the top of a card.
+/// Teacher initials and name, title and due date, at the top of a card.
 class AssignmentHeader extends StatelessWidget {
   final StudentAssignment assignment;
   final Color textColor;
 
-  /// Covers the photo with gray, for submitted assignments in the list.
+  /// Covers the initials with gray, for submitted assignments in the list.
   final bool isFaded;
 
   const AssignmentHeader({
@@ -27,13 +27,10 @@ class AssignmentHeader extends StatelessWidget {
         Container(
           width: 56,
           height: 56,
-          decoration: BoxDecoration(
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            image: DecorationImage(
-              image: AssetImage(assignment.teacherPhoto),
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.medium,
-            ),
+            color: AppColors.selectedBg,
           ),
           foregroundDecoration: isFaded
               ? const BoxDecoration(
@@ -41,6 +38,16 @@ class AssignmentHeader extends StatelessWidget {
                   color: Color(0x807C7C7C),
                 )
               : null,
+          // TODO: Show the teacher's photo, as in Figma, once the API has it
+          child: ExcludeSemantics(
+            child: Text(
+              _initials(assignment.teacherName),
+              textScaler: TextScaler.noScaling,
+              style: AppTypography.cardTitle.copyWith(
+                color: AppColors.primaryGreen,
+              ),
+            ),
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -61,6 +68,16 @@ class AssignmentHeader extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  /// "Dr. Mohamed Abdelli" becomes "MA".
+  static String _initials(String name) {
+    final words = [
+      for (final word in name.trim().split(RegExp(r'\s+')))
+        if (word.isNotEmpty && !word.endsWith('.')) word.characters.first,
+    ];
+    if (words.length < 2) return words.join().toUpperCase();
+    return '${words.first}${words.last}'.toUpperCase();
   }
 
   static String _formatDate(DateTime date) {
