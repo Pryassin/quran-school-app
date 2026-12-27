@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_typography.dart';
+import 'app_tappable.dart';
 
 /// Action tile matching the Figma Student Home design (node 1-19108).
 ///
@@ -13,6 +16,17 @@ import '../theme/app_typography.dart';
 /// describe the artwork without that margin, as measured in Figma.
 class AppActionTile extends StatelessWidget {
   static const double _iconBleed = 16;
+  static const double _titleTop = 118;
+  static const double _titleBottomGap = 24;
+
+  /// Tile height for the current text size: 198 at the default size, and
+  /// taller with larger system text so the two-line title stays inside.
+  static double heightOf(BuildContext context) {
+    const style = AppTypography.tileTitle;
+    final lineHeight =
+        MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
+    return math.max(198, _titleTop + 2 * lineHeight + _titleBottomGap);
+  }
 
   final String title;
   final Color backgroundColor;
@@ -35,17 +49,19 @@ class AppActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return AppTappable(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // Colored card: 160 x 140 at Y58, corner radius 24.
+          // Colored card: 160 x 140 at Y58, corner radius 24. Grows with
+          // the tile when the system text is larger.
           Positioned(
             left: 0,
             right: 0,
             top: 58,
-            height: 140,
+            bottom: 0,
             child: Container(
               decoration: BoxDecoration(
                 color: backgroundColor,
@@ -53,13 +69,17 @@ class AppActionTile extends StatelessWidget {
               ),
             ),
           ),
-          // Title at X14, Y118; uses the full tile width so that long
-          // words still fit with larger system text.
+          // Title at X14, Y118. Shrinks if a word is wider than the tile,
+          // so words are never cut or broken with larger system text.
           Positioned(
             left: 14,
-            top: 118,
+            top: _titleTop,
             right: 8,
-            child: Text(title, style: AppTypography.tileTitle),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topLeft,
+              child: Text(title, style: AppTypography.tileTitle),
+            ),
           ),
           // Icon, centered, sticking out above the card.
           Positioned(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import 'app_primary_button.dart';
@@ -58,7 +59,9 @@ class AppFeatureBanner extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 15),
+            // Figma: 24 above and 15 below the button. Both are 12 less here
+            // because the button's touch area adds 12 px on each side.
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 3),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -82,7 +85,7 @@ class AppFeatureBanner extends StatelessWidget {
                   width: 229,
                   child: Text(subtitle, style: AppTypography.bodyMuted),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 12),
                 AppPrimaryButton(label: actionLabel, onPressed: onAction),
               ],
             ),

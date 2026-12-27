@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
+import 'app_tappable.dart';
 
 /// News card from the Figma Student Home design: 275 x 128, with a
 /// 275 x 96 image (corner radius 12) above a caption and an arrow.
@@ -22,9 +23,9 @@ class AppNewsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const radius = BorderRadius.all(Radius.circular(12));
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return AppTappable(
       onTap: onTap,
+      borderRadius: radius,
       child: SizedBox(
         width: width,
         child: Column(

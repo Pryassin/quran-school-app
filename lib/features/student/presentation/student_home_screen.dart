@@ -61,9 +61,11 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             gridDelegate:
-                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,
-                                  mainAxisExtent: 198,
+                                  mainAxisExtent: AppActionTile.heightOf(
+                                    context,
+                                  ),
                                   mainAxisSpacing: 17,
                                   crossAxisSpacing: 23,
                                 ),
