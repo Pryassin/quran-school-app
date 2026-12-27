@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_tappable.dart';
 import '../../../../shared/models/assignment_model.dart';
+import 'assignment_header.dart';
 
 /// Assignment card. Figma: 343 x 252, radius 12, padding 16 x 24. The whole
 /// card is tappable; "See more" only shows that. Submitted assignments are
@@ -47,10 +48,10 @@ class AssignmentCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _CardHeader(
+            AssignmentHeader(
               assignment: assignment,
               textColor: textColor,
-              isPending: isPending,
+              isFaded: !isPending,
             ),
             const SizedBox(height: 24),
             Text(
@@ -65,7 +66,7 @@ class AssignmentCard extends StatelessWidget {
               // Submitted cards keep the space of the "See more" button.
               constraints: BoxConstraints(minHeight: isPending ? 60 : 92),
               child: Text(
-                assignment.description,
+                _preview(assignment.description),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.cardBody.copyWith(color: textColor),
@@ -77,67 +78,12 @@ class AssignmentCard extends StatelessWidget {
       ),
     );
   }
-}
 
-class _CardHeader extends StatelessWidget {
-  final StudentAssignment assignment;
-  final Color textColor;
-  final bool isPending;
-
-  const _CardHeader({
-    required this.assignment,
-    required this.textColor,
-    required this.isPending,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final metaStyle = AppTypography.cardMeta.copyWith(color: textColor);
-    return Row(
-      children: [
-        Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              image: AssetImage(assignment.teacherPhoto),
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.medium,
-            ),
-          ),
-          foregroundDecoration: isPending
-              ? null
-              : const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0x807C7C7C),
-                ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
-            children: [
-              Text(assignment.teacherName, style: metaStyle),
-              Text(
-                assignment.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.cardTitle.copyWith(color: textColor),
-              ),
-              Text(_formatDate(assignment.dueDate), style: metaStyle),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  static String _formatDate(DateTime date) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    return '$day-$month-${date.year}';
+  /// The first paragraph. Dots show that the details have more, as in Figma.
+  static String _preview(String description) {
+    final text = description.trim();
+    final end = text.indexOf('\n\n');
+    return end < 0 ? text : '${text.substring(0, end)}....';
   }
 }
 

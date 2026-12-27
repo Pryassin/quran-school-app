@@ -8,6 +8,7 @@ import '../../../shared/models/assignment_model.dart';
 import '../providers/student_assignments_provider.dart';
 import 'widgets/assignment_card.dart';
 import 'widgets/assignment_filters.dart';
+import 'widgets/assignments_load_error.dart';
 import 'widgets/assignments_skeleton.dart';
 
 /// My Assignments, from the Figma section "Assignment" (node 1-20529).
@@ -24,8 +25,16 @@ class StudentAssignmentsScreen extends ConsumerWidget {
         child: switch (assignments) {
           AsyncValue(value: final items?) => _AssignmentsView(items: items),
           AsyncValue(isLoading: true) => const AssignmentsSkeleton(),
-          _ => _AssignmentsError(
-            onRetry: () => ref.invalidate(studentAssignmentsProvider),
+          _ => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _Header(),
+              Expanded(
+                child: AssignmentsLoadError(
+                  onRetry: () => ref.invalidate(studentAssignmentsProvider),
+                ),
+              ),
+            ],
           ),
         },
       ),
@@ -119,35 +128,6 @@ class _AssignmentsViewState extends State<_AssignmentsView> {
                     ),
                   ),
                 ),
-        ),
-      ],
-    );
-  }
-}
-
-class _AssignmentsError extends StatelessWidget {
-  final VoidCallback onRetry;
-
-  const _AssignmentsError({required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const _Header(),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.only(top: 108, bottom: 24),
-            child: AppStateMessage(
-              imagePath: 'assets/images/state_no_internet.png',
-              imageSize: const Size(233, 252),
-              title: 'No internet connexion',
-              message: 'There is no internet connection try again later',
-              actionLabel: 'Try again',
-              onAction: onRetry,
-            ),
-          ),
         ),
       ],
     );

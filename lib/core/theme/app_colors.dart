@@ -37,6 +37,9 @@ abstract final class AppColors {
   static const skeleton = Color(0xFFD4D4D4);
   static const skeletonLight = Color(0xFFF0F0F0);
   static const skeletonNavBar = Color(0xFFF2F2F2);
+  static const skeletonCard = Color(0xFFF2F2F2);
+  static const attachmentBg = Color(0xFFD6E3DF);
+  static const attachmentText = Color(0xFF322E3D);
 
   // Icon Accents — not verified against Figma. The tile icons are
   // Iconly Glass SVGs, so their colors come from the SVG files.

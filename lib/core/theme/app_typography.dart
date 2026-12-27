@@ -141,6 +141,25 @@ abstract final class AppTypography {
     height: 1.283,
   );
 
+  // Full-width button: Rubik Medium 14, line height 20.
+  static const wideButtonLabel = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0.1,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+    height: 20 / 14,
+  );
+
+  // File tiles on the assignment details: Rubik Regular 9.
+  static const attachment = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 9,
+    letterSpacing: 0,
+    color: AppColors.attachmentText,
+    height: 12 / 9,
+  );
+
   // Empty and error screens: letter spacing 4%.
   static const stateTitle = TextStyle(
     fontFamily: fontFamily,

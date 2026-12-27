@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/student/presentation/student_assignment_details_screen.dart';
 import '../../features/student/presentation/student_assignments_screen.dart';
 import '../../features/student/presentation/student_home_screen.dart';
 import '../../features/student/presentation/student_shell.dart';
@@ -29,11 +30,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: '/student/assignments',
                 builder: (context, state) => const StudentAssignmentsScreen(),
                 routes: [
-                  // TODO: Replace with the assignment details screen
                   GoRoute(
                     path: ':id',
-                    builder: (context, state) =>
-                        const ComingSoonScreen(title: 'Assignment'),
+                    builder: (context, state) => StudentAssignmentDetailsScreen(
+                      assignmentId: state.pathParameters['id']!,
+                    ),
+                    routes: [
+                      // TODO: Replace with the homework submission screen
+                      GoRoute(
+                        path: 'submit',
+                        builder: (context, state) =>
+                            const ComingSoonScreen(title: 'Submit homework'),
+                      ),
+                    ],
                   ),
                 ],
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/skeleton_bone.dart';
 
 /// Loading state of the My Assignments screen, from the Figma frame
 /// "Assignment Loading".
@@ -22,9 +23,9 @@ class AssignmentsSkeleton extends StatelessWidget {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: _Bone(width: 32, height: 32, radius: 16),
+                  child: SkeletonBone(width: 32, height: 32, radius: 16),
                 ),
-                _Bone(width: 143, height: 24),
+                SkeletonBone(width: 143, height: 24),
               ],
             ),
             SizedBox(height: 32),
@@ -37,26 +38,6 @@ class AssignmentsSkeleton extends StatelessWidget {
             _CardBone(),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Bone extends StatelessWidget {
-  final double width;
-  final double height;
-  final double radius;
-
-  const _Bone({required this.width, required this.height, this.radius = 10});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: AppColors.skeleton,
-        borderRadius: BorderRadius.circular(radius),
       ),
     );
   }
@@ -97,11 +78,11 @@ class _ChipBones extends StatelessWidget {
       child: Row(
         spacing: 8,
         children: [
-          _Bone(width: 67, height: 32, radius: 16),
-          _Bone(width: 67, height: 32, radius: 16),
-          _Bone(width: 67, height: 32, radius: 16),
-          _Bone(width: 67, height: 32, radius: 16),
-          _Bone(width: 67, height: 32, radius: 16),
+          SkeletonBone(width: 67, height: 32, radius: 16),
+          SkeletonBone(width: 67, height: 32, radius: 16),
+          SkeletonBone(width: 67, height: 32, radius: 16),
+          SkeletonBone(width: 67, height: 32, radius: 16),
+          SkeletonBone(width: 67, height: 32, radius: 16),
         ],
       ),
     );
@@ -130,14 +111,14 @@ class _CardBone extends StatelessWidget {
           Row(
             spacing: 12,
             children: [
-              _Bone(width: 56, height: 56, radius: 28),
+              SkeletonBone(width: 56, height: 56, radius: 28),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 4,
                 children: [
-                  _Bone(width: 86, height: 14),
-                  _Bone(width: 143, height: 20),
-                  _Bone(width: 86, height: 14),
+                  SkeletonBone(width: 86, height: 14),
+                  SkeletonBone(width: 143, height: 20),
+                  SkeletonBone(width: 86, height: 14),
                 ],
               ),
             ],
@@ -147,11 +128,11 @@ class _CardBone extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8,
             children: [
-              _Bone(width: 86, height: 14),
-              _Bone(width: 263, height: 14),
-              _Bone(width: 263, height: 14),
-              _Bone(width: 177, height: 14),
-              _Bone(width: 78, height: 24, radius: 14),
+              SkeletonBone(width: 86, height: 14),
+              SkeletonBone(width: 263, height: 14),
+              SkeletonBone(width: 263, height: 14),
+              SkeletonBone(width: 177, height: 14),
+              SkeletonBone(width: 78, height: 24, radius: 14),
             ],
           ),
         ],
