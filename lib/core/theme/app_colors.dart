@@ -25,6 +25,11 @@ abstract final class AppColors {
 
   static const newsCardBorder = Color(0xFFBCBCBC);
 
+  // Assignment status badges — not from Figma.
+  static const statusPending = Color(0xFFFF9800);
+  static const statusSubmitted = Color(0xFF2196F3);
+  static const statusGraded = Color(0xFF4CAF50);
+
   // Icon Accents — not verified against Figma. The tile icons are
   // Iconly Glass SVGs, so their colors come from the SVG files.
   static const iconCoral = Color(0xFFF2736C);
