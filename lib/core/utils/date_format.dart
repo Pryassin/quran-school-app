@@ -3,6 +3,8 @@ const _months = [
   ...['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 ];
 
+const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
 /// "05-12-2025", the day first.
 String formatDate(DateTime date) {
   final day = date.day.toString().padLeft(2, '0');
@@ -12,3 +14,11 @@ String formatDate(DateTime date) {
 
 /// "Dec 2025".
 String formatMonth(DateTime date) => '${_months[date.month - 1]} ${date.year}';
+
+/// "Dec - 2025", as on the schedule.
+String formatScheduleMonth(DateTime date) =>
+    '${_months[date.month - 1]} - ${date.year}';
+
+/// "Sun, 5".
+String formatDay(DateTime date) =>
+    '${_weekdays[date.weekday - 1]}, ${date.day}';

@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/date_format.dart';
-import '../../../core/widgets/app_load_error.dart';
+import '../../../core/widgets/app_async_screen.dart';
+import '../../../core/widgets/app_message_page.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
-import '../../../core/widgets/app_screen_header.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../shared/models/attendance_model.dart';
 import '../providers/student_attendance_provider.dart';
@@ -21,38 +21,25 @@ class StudentAttendanceScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final absences = ref.watch(studentAbsencesProvider);
-
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: !absences.hasValue && absences.isLoading
-            ? const AttendanceSkeleton()
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppScreenHeader(
-                    title: 'My Attendance',
-                    onBack: () => context.go('/student'),
-                  ),
-                  Expanded(
-                    child: switch (absences) {
-                      AsyncValue(value: final items?) => AppRefreshIndicator(
-                        onRefresh: () =>
-                            ref.refresh(studentAbsencesProvider.future),
-                        child: items.isEmpty
-                            ? const _NoAbsences()
-                            : _AbsenceList(absences: items),
-                      ),
-                      _ => AppLoadError(
-                        error: absences.error,
-                        message: 'Your attendance could not be loaded',
-                        onRetry: () => ref.invalidate(studentAbsencesProvider),
-                      ),
-                    },
-                  ),
-                ],
-              ),
+    return AppAsyncScreen(
+      value: ref.watch(studentAbsencesProvider),
+      title: 'My Attendance',
+      onBack: () => context.go('/student'),
+      skeleton: const AttendanceSkeleton(),
+      errorMessage: 'Your attendance could not be loaded',
+      onRetry: () => ref.invalidate(studentAbsencesProvider),
+      builder: (absences) => AppRefreshIndicator(
+        onRefresh: () => ref.refresh(studentAbsencesProvider.future),
+        child: absences.isEmpty
+            ? const AppMessagePage(
+                message: AppStateMessage(
+                  imagePath: 'assets/images/state_no_absence.png',
+                  imageSize: Size(205, 264),
+                  title: 'No absent marked!',
+                  message: "It seems you haven't missed a single class yet!",
+                ),
+              )
+            : _AbsenceList(absences: absences),
       ),
     );
   }
@@ -94,24 +81,6 @@ class _AbsenceList extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-class _NoAbsences extends StatelessWidget {
-  const _NoAbsences();
-
-  @override
-  Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      physics: AlwaysScrollableScrollPhysics(),
-      padding: EdgeInsets.only(top: 108, bottom: 24),
-      child: AppStateMessage(
-        imagePath: 'assets/images/state_no_absence.png',
-        imageSize: Size(205, 264),
-        title: 'No absent marked!',
-        message: "It seems you haven't missed a single class yet!",
-      ),
     );
   }
 }

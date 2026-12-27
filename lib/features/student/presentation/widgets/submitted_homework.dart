@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/network/file_repository.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../shared/models/homework_draft.dart';
 import '../../../../shared/models/homework_submission.dart';
-import '../../providers/student_assignments_provider.dart';
 import 'answer_text_controller.dart';
 
 /// What the student sent: the written answer, PDFs and photos. Not in Figma.
@@ -108,7 +108,7 @@ class _Photo extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final photo = ref.watch(submittedFileProvider(file.id));
+    final photo = ref.watch(fileProvider(file.id));
     const failed = Center(
       child: Icon(
         Icons.refresh,
@@ -132,7 +132,7 @@ class _Photo extends ConsumerWidget {
           AsyncValue(isLoading: true) => const SizedBox.expand(),
           _ => GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => ref.invalidate(submittedFileProvider(file.id)),
+            onTap: () => ref.invalidate(fileProvider(file.id)),
             child: failed,
           ),
         },

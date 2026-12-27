@@ -5,10 +5,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/app_wide_button.dart';
 import '../data/auth_repository.dart';
 import '../providers/session_provider.dart';
-import 'widgets/login_field.dart';
 
 /// Figma section "Login". The router leaves this screen after the login.
 class LoginScreen extends ConsumerStatefulWidget {
@@ -124,7 +124,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     children: [
                       const _LoginHeader(),
                       const SizedBox(height: 32),
-                      LoginField(
+                      AppTextField(
                         label: 'Username',
                         hint: 'Enter your username',
                         icon: 'assets/icons/user.svg',
@@ -132,11 +132,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         focusNode: _usernameFocus,
                         enabled: !_isLoading,
                         hasError: _isUsernameWrong,
+                        autofillHints: const [AutofillHints.username],
                         onChanged: _onChanged,
                         onSubmitted: (_) => _passwordFocus.requestFocus(),
                       ),
                       const SizedBox(height: 16),
-                      LoginField(
+                      AppTextField(
                         label: 'Password',
                         hint: 'Enter your password',
                         icon: 'assets/icons/lock.svg',
@@ -145,6 +146,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         enabled: !_isLoading,
                         hasError: _isPasswordWrong,
                         isPassword: true,
+                        autofillHints: const [AutofillHints.password],
+                        textInputAction: TextInputAction.done,
                         onChanged: _onChanged,
                         onSubmitted: (_) => _login(),
                       ),

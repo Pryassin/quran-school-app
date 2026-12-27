@@ -11,7 +11,15 @@ import '../../features/student/presentation/homework_submitted_screen.dart';
 import '../../features/student/presentation/student_assignment_details_screen.dart';
 import '../../features/student/presentation/student_assignments_screen.dart';
 import '../../features/student/presentation/student_attendance_screen.dart';
+import '../../features/student/presentation/student_course_details_screen.dart';
+import '../../features/student/presentation/student_edit_profile_screen.dart';
+import '../../features/student/presentation/student_enrollments_screen.dart';
+import '../../features/student/presentation/student_group_screen.dart';
 import '../../features/student/presentation/student_home_screen.dart';
+import '../../features/student/presentation/student_news_screen.dart';
+import '../../features/student/presentation/student_profile_screen.dart';
+import '../../features/student/presentation/student_progress_screen.dart';
+import '../../features/student/presentation/student_schedule_screen.dart';
 import '../../features/student/presentation/student_shell.dart';
 import '../widgets/coming_soon_screen.dart';
 
@@ -60,6 +68,36 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) =>
                         const StudentAttendanceScreen(),
                   ),
+                  GoRoute(
+                    path: 'progress',
+                    builder: (context, state) => const StudentProgressScreen(),
+                  ),
+                  GoRoute(
+                    path: 'group',
+                    builder: (context, state) => const StudentGroupScreen(),
+                  ),
+                  GoRoute(
+                    path: 'schedule',
+                    builder: (context, state) => const StudentScheduleScreen(),
+                  ),
+                  GoRoute(
+                    path: 'news/:id',
+                    builder: (context, state) =>
+                        StudentNewsScreen(newsId: state.pathParameters['id']!),
+                  ),
+                  GoRoute(
+                    path: 'enrollments',
+                    builder: (context, state) =>
+                        const StudentEnrollmentsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) => StudentCourseDetailsScreen(
+                          courseId: state.pathParameters['id']!,
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ],
@@ -106,11 +144,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              // TODO: Replace with the profile screen
               GoRoute(
                 path: '/student/profile',
-                builder: (context, state) =>
-                    const ComingSoonScreen(title: 'Profile', showLogout: true),
+                builder: (context, state) => const StudentProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (context, state) =>
+                        const StudentEditProfileScreen(),
+                  ),
+                ],
               ),
             ],
           ),

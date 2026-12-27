@@ -22,7 +22,7 @@ class AssignmentsSkeleton extends StatelessWidget {
             SizedBox(height: 32),
             _SwitchBone(),
             SizedBox(height: 36),
-            _ChipBones(),
+            SkeletonChips(),
             SizedBox(height: 40),
             _CardBone(),
             SizedBox(height: 24),
@@ -51,30 +51,6 @@ class _SwitchBone extends StatelessWidget {
         widthFactor: 0.5,
         heightFactor: 1,
         child: ColoredBox(color: AppColors.skeleton),
-      ),
-    );
-  }
-}
-
-class _ChipBones extends StatelessWidget {
-  const _ChipBones();
-
-  @override
-  Widget build(BuildContext context) {
-    // The last chip runs past the right edge of the screen, as in Figma.
-    return const SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      physics: NeverScrollableScrollPhysics(),
-      clipBehavior: Clip.none,
-      child: Row(
-        spacing: 8,
-        children: [
-          SkeletonBone(width: 67, height: 32, radius: 16),
-          SkeletonBone(width: 67, height: 32, radius: 16),
-          SkeletonBone(width: 67, height: 32, radius: 16),
-          SkeletonBone(width: 67, height: 32, radius: 16),
-          SkeletonBone(width: 67, height: 32, radius: 16),
-        ],
       ),
     );
   }

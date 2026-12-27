@@ -13,6 +13,8 @@ import 'package:quran_school_app/features/auth/providers/session_provider.dart';
 import 'package:quran_school_app/features/student/presentation/student_home_screen.dart';
 import 'package:quran_school_app/shared/models/user_session.dart';
 
+import '../../support/app_tester.dart';
+
 UserSession _session({
   String role = 'Student',
   Duration validFor = const Duration(hours: 8),
@@ -99,7 +101,7 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Log out'));
+    await tester.tapText('Log Out');
     await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsOneWidget);
     expect(await savedSession(), isNull);

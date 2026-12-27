@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/core/utils/date_format.dart';
 import 'package:quran_school_app/features/student/presentation/student_home_screen.dart';
 import 'package:quran_school_app/features/student/presentation/widgets/absence_card.dart';
 import 'package:quran_school_app/features/student/presentation/widgets/attendance_skeleton.dart';
 import 'package:quran_school_app/features/student/providers/student_attendance_provider.dart';
 
+import '../../support/app_tester.dart';
 import '../../support/fake_backend.dart';
 
 const _present = 0;
@@ -32,20 +31,9 @@ void main() {
   });
 
   Future<void> openAttendance(WidgetTester tester) async {
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: const AssahabaApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
+    await tester.openApp(container);
     expect(backend.count(request), 0, reason: 'Home does not load it');
-    final tile = find.text('Your\nAttendance');
-    await tester.ensureVisible(tile);
-    await tester.pumpAndSettle();
-    await tester.tap(tile);
-    await tester.pump();
-    await tester.pump();
+    await tester.tapText('Your\nAttendance');
   }
 
   test('formats dates', () {
@@ -141,11 +129,7 @@ void main() {
   });
 
   testWidgets('fits a small phone with large text', (tester) async {
-    tester.view.physicalSize = const Size(320, 568);
-    tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    tester.useSmallPhone();
     backend.answers[request] = (
       200,
       [

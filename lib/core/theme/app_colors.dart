@@ -49,6 +49,10 @@ abstract final class AppColors {
   static const absenceCardBg = Color(0xFFFAF9FA);
   static const absentBg = Color(0xFFF3D8D8);
 
+  // My progress, My Groups and My Schedule
+  static const gradeGreen = Color(0xFF3DA870);
+  static const panelBg = Color(0xFFEBEBEB);
+
   // Login (Figma section "Login"). The red is the one of "Log Out".
   static const error = Color(0xFFF30C0C);
   static const fieldHint = Color(0xFF757575);

@@ -38,13 +38,16 @@ class AppScreenHeader extends StatelessWidget {
 class AppBackButton extends StatelessWidget {
   final VoidCallback onPressed;
 
-  const AppBackButton({super.key, required this.onPressed});
+  /// "Back" by default.
+  final String? tooltip;
+
+  const AppBackButton({super.key, required this.onPressed, this.tooltip});
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: onPressed,
-      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+      tooltip: tooltip ?? MaterialLocalizations.of(context).backButtonTooltip,
       icon: Image.asset(
         'assets/icons/arrow_left.png',
         width: 24,

@@ -1,14 +1,16 @@
-import 'dart:typed_data';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/file_repository.dart';
 import '../../../shared/models/assignment_model.dart';
 import '../../auth/providers/session_provider.dart';
 import '../data/student_assignments_repository.dart';
 
 final studentAssignmentsRepositoryProvider = Provider(
-  (ref) => StudentAssignmentsRepository(ref.watch(apiClientProvider)),
+  (ref) => StudentAssignmentsRepository(
+    ref.watch(apiClientProvider),
+    ref.watch(fileRepositoryProvider),
+  ),
 );
 
 /// The student's assignments, loaded again for each login so nobody sees
@@ -20,10 +22,3 @@ final studentAssignmentsProvider = FutureProvider<List<StudentAssignment>>((
   if (ref.watch(sessionTokenProvider) == null) return const [];
   return ref.watch(studentAssignmentsRepositoryProvider).getAssignments();
 }, retry: (_, _) => null);
-
-/// A sent file by its id. It is dropped from memory when no screen shows it.
-final submittedFileProvider = FutureProvider.autoDispose
-    .family<Uint8List, String>(
-      (ref, id) => ref.watch(studentAssignmentsRepositoryProvider).getFile(id),
-      retry: (_, _) => null,
-    );

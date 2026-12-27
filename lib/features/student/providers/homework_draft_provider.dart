@@ -2,6 +2,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/network/file_repository.dart';
 import '../../../shared/models/homework_draft.dart';
 import '../../auth/providers/session_provider.dart';
 import '../data/student_assignments_repository.dart';
@@ -95,7 +96,7 @@ class HomeworkDraftNotifier extends Notifier<HomeworkDraft> {
   Future<void> choosePdf() async {
     final pdf = await ref.read(homeworkPickerProvider).pickPdf();
     if (pdf == null) return;
-    if (pdf.sizeInBytes > StudentAssignmentsRepository.maxFileSize) {
+    if (pdf.sizeInBytes > FileRepository.maxFileSize) {
       throw const HomeworkException(HomeworkFailure.fileTooLarge);
     }
     _checkFileCount(state.photos.length, pdf);

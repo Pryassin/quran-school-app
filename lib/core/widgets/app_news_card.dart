@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
+import 'app_chevron.dart';
 import 'app_tappable.dart';
 
 /// News card from the Figma Student Home design: 275 x 128, with a
@@ -10,7 +11,9 @@ class AppNewsCard extends StatelessWidget {
   static const double width = 275;
 
   final String title;
-  final ImageProvider image;
+
+  /// Null while it loads, or when there is none.
+  final ImageProvider? image;
   final VoidCallback onTap;
 
   const AppNewsCard({
@@ -23,6 +26,7 @@ class AppNewsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const radius = BorderRadius.all(Radius.circular(12));
+    final image = this.image;
     return AppTappable(
       onTap: onTap,
       borderRadius: radius,
@@ -35,7 +39,10 @@ class AppNewsCard extends StatelessWidget {
               height: 96,
               decoration: BoxDecoration(
                 borderRadius: radius,
-                image: DecorationImage(image: image, fit: BoxFit.cover),
+                color: AppColors.skeletonLight,
+                image: image == null
+                    ? null
+                    : DecorationImage(image: image, fit: BoxFit.cover),
               ),
               foregroundDecoration: BoxDecoration(
                 borderRadius: radius,
@@ -54,15 +61,7 @@ class AppNewsCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                // Figma uses the left arrow, rotated 180 degrees.
-                RotatedBox(
-                  quarterTurns: 2,
-                  child: Image.asset(
-                    'assets/icons/arrow_left.png',
-                    width: 24,
-                    height: 24,
-                  ),
-                ),
+                const AppChevron(),
               ],
             ),
           ],

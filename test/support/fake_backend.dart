@@ -14,7 +14,11 @@ class FakeBackend implements HttpClientAdapter {
   final bodies = <String>[];
 
   /// Answers by "METHOD path": a status code and a JSON body.
-  final answers = <String, (int, Object?)>{};
+  final answers = <String, (int, Object?)>{
+    // Home loads the news.
+    'GET news': (200, const <Object?>[]),
+    'GET profile': (200, const <String, Object?>{}),
+  };
 
   int count(String request) =>
       requests.where((item) => '${item.method} ${item.path}' == request).length;

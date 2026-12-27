@@ -1,43 +1,54 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_typography.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_typography.dart';
 
 /// Labeled text field with an icon. Figma: 56 high, radius 12.
-class LoginField extends StatefulWidget {
+class AppTextField extends StatefulWidget {
   final String label;
   final String hint;
   final String icon;
   final TextEditingController controller;
-  final FocusNode focusNode;
+  final FocusNode? focusNode;
   final bool enabled;
   final bool hasError;
 
   /// Hides the text and adds a button to show it.
   final bool isPassword;
   final ValueChanged<String> onChanged;
-  final ValueChanged<String> onSubmitted;
+  final ValueChanged<String>? onSubmitted;
+  final Iterable<String>? autofillHints;
+  final TextInputType? keyboardType;
+  final TextInputAction textInputAction;
 
-  const LoginField({
+  /// Longer text cannot be typed.
+  final int? maxLength;
+
+  const AppTextField({
     super.key,
     required this.label,
     required this.hint,
     required this.icon,
     required this.controller,
-    required this.focusNode,
-    required this.enabled,
-    required this.hasError,
     required this.onChanged,
-    required this.onSubmitted,
+    this.focusNode,
+    this.enabled = true,
+    this.hasError = false,
+    this.onSubmitted,
+    this.autofillHints,
+    this.keyboardType,
+    this.textInputAction = TextInputAction.next,
+    this.maxLength,
     this.isPassword = false,
   });
 
   @override
-  State<LoginField> createState() => _LoginFieldState();
+  State<AppTextField> createState() => _AppTextFieldState();
 }
 
-class _LoginFieldState extends State<LoginField> {
+class _AppTextFieldState extends State<AppTextField> {
   late bool _isHidden = widget.isPassword;
 
   @override
@@ -62,14 +73,12 @@ class _LoginFieldState extends State<LoginField> {
               obscureText: _isHidden,
               autocorrect: false,
               enableSuggestions: false,
-              autofillHints: [
-                widget.isPassword
-                    ? AutofillHints.password
-                    : AutofillHints.username,
+              autofillHints: widget.autofillHints,
+              keyboardType: widget.keyboardType,
+              textInputAction: widget.textInputAction,
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(widget.maxLength),
               ],
-              textInputAction: widget.isPassword
-                  ? TextInputAction.done
-                  : TextInputAction.next,
               onChanged: widget.onChanged,
               onSubmitted: widget.onSubmitted,
               style: AppTypography.field,

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
 import '../providers/student_assignments_provider.dart';
 import '../providers/student_attendance_provider.dart';
+import '../providers/student_school_provider.dart';
 
 /// Shows the selected student tab above the shared bottom navigation bar.
 class StudentShell extends ConsumerWidget {
@@ -25,10 +26,15 @@ class StudentShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isAssignments = navigationShell.currentIndex == _assignmentsTab;
     // Only watched on their own page, so Home does not start loading them.
-    final isLoading =
-        (isAssignments && _isFirstLoad(ref, studentAssignmentsProvider)) ||
-        (location == '/student/attendance' &&
-            _isFirstLoad(ref, studentAbsencesProvider));
+    final isLoading = switch (location.split('/').elementAtOrNull(2)) {
+      'assignments' ||
+      'progress' => _isFirstLoad(ref, studentAssignmentsProvider),
+      'attendance' => _isFirstLoad(ref, studentAbsencesProvider),
+      'enrollments' || 'group' => _isFirstLoad(ref, studentClassesProvider),
+      'schedule' => _isFirstLoad(ref, studentLessonsProvider),
+      'news' => _isFirstLoad(ref, newsProvider),
+      _ => false,
+    };
 
     return Scaffold(
       body: navigationShell,

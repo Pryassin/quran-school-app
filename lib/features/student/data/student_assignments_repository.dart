@@ -1,9 +1,8 @@
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 
 import '../../../core/network/api_error.dart';
+import '../../../core/network/file_repository.dart';
 import '../../../shared/models/assignment_model.dart';
 import '../../../shared/models/homework_draft.dart';
 
@@ -28,13 +27,13 @@ class HomeworkException implements Exception {
 
 /// Loads assignments and sends homework.
 class StudentAssignmentsRepository {
-  /// Limits of the backend.
-  static const maxFileSize = 10 * 1024 * 1024;
+  /// Limit of the backend.
   static const maxFiles = 20;
 
   final Dio _client;
+  final FileRepository _files;
 
-  const StudentAssignmentsRepository(this._client);
+  const StudentAssignmentsRepository(this._client, this._files);
 
   Future<List<StudentAssignment>> getAssignments() async {
     final response = await _client.get<List<dynamic>>('assignments/my');
@@ -42,15 +41,6 @@ class StudentAssignmentsRepository {
       for (final item in response.data!)
         StudentAssignment.fromJson(item as Map<String, dynamic>),
     ];
-  }
-
-  /// Downloads a file that was sent with a homework.
-  Future<Uint8List> getFile(String id) async {
-    final response = await _client.get<List<int>>(
-      'files/$id',
-      options: Options(responseType: ResponseType.bytes),
-    );
-    return Uint8List.fromList(response.data!);
   }
 
   /// Sends the files, then the homework. Files in [uploadedIds] are not sent
@@ -67,10 +57,10 @@ class StudentAssignmentsRepository {
     try {
       final fileIds = [
         for (final file in [?draft.pdf?.file, ...draft.photos])
-          uploadedIds[file] ??= await _upload(
+          uploadedIds[file] ??= await _files.upload(
             file,
             // The picker can give the PDF a temporary name.
-            identical(file, draft.pdf?.file) ? draft.pdf!.name : file.name,
+            name: identical(file, draft.pdf?.file) ? draft.pdf!.name : null,
           ),
       ];
       await _client.post<dynamic>(
@@ -88,16 +78,6 @@ class StudentAssignmentsRepository {
       if (error.code == 'Submission.InvalidFiles') uploadedIds.clear();
       throw HomeworkException(_failureOf(error));
     }
-  }
-
-  Future<String> _upload(XFile file, String name) async {
-    final response = await _client.post<Map<String, dynamic>>(
-      'files/upload',
-      data: FormData.fromMap({
-        'file': await MultipartFile.fromFile(file.path, filename: name),
-      }),
-    );
-    return response.data!['id'] as String;
   }
 
   static HomeworkFailure _failureOf(DioException error) {

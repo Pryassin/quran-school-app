@@ -207,6 +207,25 @@ abstract final class AppTypography {
     height: 1.185,
   );
 
+  // "You're Doing Great", group and course names: Rubik Medium 20.
+  static const heading = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 20,
+    letterSpacing: 0,
+    fontWeight: FontWeight.w500,
+    color: AppColors.navSelected,
+    height: 24 / 20,
+  );
+
+  // Text of a course or news page: Rubik Regular 14, line height 20.
+  static const article = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0,
+    color: AppColors.textBlack,
+    height: 20 / 14,
+  );
+
   // Text editor title: Rubik Semi Bold 22, letter spacing 4%.
   static const editorTitle = TextStyle(
     fontFamily: fontFamily,
