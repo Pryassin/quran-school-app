@@ -1,17 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:quran_school_app/app.dart';
-import 'package:quran_school_app/core/network/api_client.dart';
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
-import 'package:quran_school_app/features/auth/providers/session_provider.dart';
 import 'package:quran_school_app/features/student/data/student_assignments_repository.dart';
 import 'package:quran_school_app/features/student/presentation/student_assignment_details_screen.dart';
 import 'package:quran_school_app/features/student/providers/homework_draft_provider.dart';
@@ -19,42 +15,7 @@ import 'package:quran_school_app/features/student/providers/student_assignments_
 import 'package:quran_school_app/shared/models/assignment_model.dart';
 import 'package:quran_school_app/shared/models/homework_draft.dart';
 
-/// Answers requests like the backend, without a network.
-class _FakeBackend implements HttpClientAdapter {
-  final requests = <RequestOptions>[];
-  final bodies = <String>[];
-
-  /// Answers by "METHOD path": a status code and a JSON body.
-  final answers = <String, (int, Object?)>{};
-
-  int count(String request) =>
-      requests.where((item) => '${item.method} ${item.path}' == request).length;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    final bytes = [
-      if (requestStream != null)
-        await for (final part in requestStream) ...part,
-    ];
-    requests.add(options);
-    bodies.add(utf8.decode(bytes, allowMalformed: true));
-    final (status, body) = answers['${options.method} ${options.path}']!;
-    return ResponseBody.fromString(
-      jsonEncode(body),
-      status,
-      headers: {
-        'content-type': ['application/json'],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
+import '../../support/fake_backend.dart';
 
 String _day(int offset) => DateTime.now()
     .toUtc()
@@ -77,30 +38,12 @@ Map<String, Object?> _assignment(
 };
 
 void main() {
-  late _FakeBackend backend;
+  late FakeBackend backend;
   late ProviderContainer container;
 
   Future<void> logIn() async {
-    final payload = base64Url.encode(
-      utf8.encode(
-        jsonEncode({
-          'exp': DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600,
-        }),
-      ),
-    );
-    FlutterSecureStorage.setMockInitialValues({
-      'session': jsonEncode({
-        'token': 'a.$payload.b',
-        'username': 'student1',
-        'fullName': 'Amine Sample',
-        'role': 'Student',
-      }),
-    });
-    backend = _FakeBackend();
-    container = ProviderContainer();
-    addTearDown(container.dispose);
-    container.read(apiClientProvider).httpClientAdapter = backend;
-    await container.read(sessionProvider.future);
+    backend = FakeBackend();
+    container = await logInStudent(backend);
   }
 
   test('reads assignments and their status', () async {

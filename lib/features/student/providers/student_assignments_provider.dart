@@ -17,10 +17,7 @@ final studentAssignmentsRepositoryProvider = Provider(
 final studentAssignmentsProvider = FutureProvider<List<StudentAssignment>>((
   ref,
 ) async {
-  final token = ref.watch(
-    sessionProvider.select((session) => session.value?.token),
-  );
-  if (token == null) return const [];
+  if (ref.watch(sessionTokenProvider) == null) return const [];
   return ref.watch(studentAssignmentsRepositoryProvider).getAssignments();
 }, retry: (_, _) => null);
 

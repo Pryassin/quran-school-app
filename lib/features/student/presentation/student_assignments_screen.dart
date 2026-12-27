@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../../core/widgets/app_screen_header.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../shared/models/assignment_model.dart';
@@ -83,20 +83,6 @@ class _AssignmentsViewState extends ConsumerState<_AssignmentsView> {
     return first?.subjectName;
   }
 
-  Future<void> _refresh() async {
-    try {
-      ref.invalidate(studentAssignmentsProvider);
-      await ref.read(studentAssignmentsProvider.future);
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(content: Text('Could not refresh. Try again.')),
-        );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final subjects = {for (final item in widget.items) item.subjectName};
@@ -124,9 +110,8 @@ class _AssignmentsViewState extends ConsumerState<_AssignmentsView> {
             onChanged: (value) => setState(() => _subject = value),
           ),
         Expanded(
-          child: RefreshIndicator(
-            color: AppColors.primaryGreen,
-            onRefresh: _refresh,
+          child: AppRefreshIndicator(
+            onRefresh: () => ref.refresh(studentAssignmentsProvider.future),
             child: visible.isEmpty
                 ? const SingleChildScrollView(
                     physics: AlwaysScrollableScrollPhysics(),

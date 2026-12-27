@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
@@ -72,7 +73,7 @@ class StudentHomeScreen extends StatelessWidget {
                           iconWidth: 74,
                           iconHeight: 76,
                           iconTop: 19,
-                          onTap: () => _showComingSoon(context, 'Attendance'),
+                          onTap: () => context.go('/student/attendance'),
                         ),
                         AppActionTile(
                           title: 'Your\nGroup',

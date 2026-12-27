@@ -9,6 +9,11 @@ final sessionProvider = AsyncNotifierProvider<SessionNotifier, UserSession?>(
   SessionNotifier.new,
 );
 
+/// Changes with each login, unlike the other details of the session.
+final sessionTokenProvider = Provider<String?>(
+  (ref) => ref.watch(sessionProvider.select((session) => session.value?.token)),
+);
+
 class SessionNotifier extends AsyncNotifier<UserSession?> {
   bool _hasExpired = false;
 

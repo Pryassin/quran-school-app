@@ -18,16 +18,7 @@ class AssignmentsSkeleton extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: SkeletonBone(width: 32, height: 32, radius: 16),
-                ),
-                SkeletonBone(width: 143, height: 24),
-              ],
-            ),
+            SkeletonHeader(),
             SizedBox(height: 32),
             _SwitchBone(),
             SizedBox(height: 36),

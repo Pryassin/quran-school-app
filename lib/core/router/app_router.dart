@@ -10,6 +10,7 @@ import '../../features/student/presentation/homework_submission_screen.dart';
 import '../../features/student/presentation/homework_submitted_screen.dart';
 import '../../features/student/presentation/student_assignment_details_screen.dart';
 import '../../features/student/presentation/student_assignments_screen.dart';
+import '../../features/student/presentation/student_attendance_screen.dart';
 import '../../features/student/presentation/student_home_screen.dart';
 import '../../features/student/presentation/student_shell.dart';
 import '../widgets/coming_soon_screen.dart';
@@ -43,14 +44,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       // One branch per bottom tab, in the same order as in StudentShell.
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) =>
-            StudentShell(navigationShell: navigationShell),
+        builder: (context, state, navigationShell) => StudentShell(
+          navigationShell: navigationShell,
+          location: state.uri.path,
+        ),
         branches: [
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: '/student',
                 builder: (context, state) => const StudentHomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'attendance',
+                    builder: (context, state) =>
+                        const StudentAttendanceScreen(),
+                  ),
+                ],
               ),
             ],
           ),

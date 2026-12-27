@@ -27,3 +27,22 @@ class SkeletonBone extends StatelessWidget {
     );
   }
 }
+
+/// Bones of a screen header: the back arrow and the centered title.
+class SkeletonHeader extends StatelessWidget {
+  const SkeletonHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Stack(
+      alignment: Alignment.center,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: SkeletonBone(width: 32, height: 32, radius: 16),
+        ),
+        SkeletonBone(width: 143, height: 24),
+      ],
+    );
+  }
+}

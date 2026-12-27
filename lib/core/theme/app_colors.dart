@@ -45,6 +45,10 @@ abstract final class AppColors {
   // Not in Figma: keeps the white remove icon visible on light photos.
   static const photoButtonBg = Color(0x80000000);
 
+  // My Attendance (Figma node 1-19694)
+  static const absenceCardBg = Color(0xFFFAF9FA);
+  static const absentBg = Color(0xFFF3D8D8);
+
   // Login (Figma section "Login"). The red is the one of "Log Out".
   static const error = Color(0xFFF30C0C);
   static const fieldHint = Color(0xFF757575);

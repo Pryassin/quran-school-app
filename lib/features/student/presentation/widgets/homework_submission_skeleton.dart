@@ -18,16 +18,7 @@ class HomeworkSubmissionSkeleton extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Stack(
-              alignment: Alignment.center,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: SkeletonBone(width: 32, height: 32, radius: 16),
-                ),
-                SkeletonBone(width: 143, height: 24),
-              ],
-            ),
+            const SkeletonHeader(),
             const SizedBox(height: 25),
             const SkeletonBone(width: double.infinity, height: 14),
             const SizedBox(height: 6),

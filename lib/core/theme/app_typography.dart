@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'app_colors.dart';
 
 abstract final class AppTypography {
@@ -186,6 +187,24 @@ abstract final class AppTypography {
     letterSpacing: 0,
     color: AppColors.navSelected,
     height: 1.283,
+  );
+
+  // Second line of a list card: Rubik Regular 14, line height 20.
+  static const listBody = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    letterSpacing: 0.25,
+    color: AppColors.cardText,
+    height: 20 / 14,
+  );
+
+  // "Absent" badge: Rubik Regular 9.
+  static const badge = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 9,
+    letterSpacing: 0,
+    color: AppColors.selectedText,
+    height: 1.185,
   );
 
   // Text editor title: Rubik Semi Bold 22, letter spacing 4%.

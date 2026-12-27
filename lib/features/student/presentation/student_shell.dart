@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_bottom_nav.dart';
 import '../providers/student_assignments_provider.dart';
+import '../providers/student_attendance_provider.dart';
 
 /// Shows the selected student tab above the shared bottom navigation bar.
 class StudentShell extends ConsumerWidget {
@@ -11,17 +12,23 @@ class StudentShell extends ConsumerWidget {
 
   final StatefulNavigationShell navigationShell;
 
-  const StudentShell({super.key, required this.navigationShell});
+  /// Path of the page that is open.
+  final String location;
+
+  const StudentShell({
+    super.key,
+    required this.navigationShell,
+    required this.location,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isAssignments = navigationShell.currentIndex == _assignmentsTab;
-    // Only watched on its own tab, so Home does not start loading it.
+    // Only watched on their own page, so Home does not start loading them.
     final isLoading =
-        isAssignments &&
-        ref.watch(
-          studentAssignmentsProvider.select((a) => a.isLoading && !a.hasValue),
-        );
+        (isAssignments && _isFirstLoad(ref, studentAssignmentsProvider)) ||
+        (location == '/student/attendance' &&
+            _isFirstLoad(ref, studentAbsencesProvider));
 
     return Scaffold(
       body: navigationShell,
@@ -55,4 +62,9 @@ class StudentShell extends ConsumerWidget {
       ),
     );
   }
+
+  static bool _isFirstLoad<T>(
+    WidgetRef ref,
+    FutureProvider<List<T>> provider,
+  ) => ref.watch(provider.select((a) => a.isLoading && !a.hasValue));
 }

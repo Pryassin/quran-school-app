@@ -1,8 +1,6 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/network/api_error.dart';
-import '../../../../core/widgets/app_state_message.dart';
+import '../../../../core/widgets/app_load_error.dart';
 
 /// Shown below the screen header when the assignments could not be loaded.
 class AssignmentsLoadError extends StatelessWidget {
@@ -16,21 +14,9 @@ class AssignmentsLoadError extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final error = this.error;
-    final isOffline = error is DioException && error.isConnectionProblem;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(top: 108, bottom: 24),
-      child: AppStateMessage(
-        imagePath: 'assets/images/state_no_internet.png',
-        imageSize: const Size(233, 252),
-        title: isOffline ? 'No internet connexion' : 'Something went wrong',
-        message: isOffline
-            ? 'There is no internet connection try again later'
-            : 'Your assignments could not be loaded',
-        actionLabel: 'Try again',
-        onAction: onRetry,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AppLoadError(
+    error: error,
+    message: 'Your assignments could not be loaded',
+    onRetry: onRetry,
+  );
 }
