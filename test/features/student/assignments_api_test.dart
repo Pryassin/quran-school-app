@@ -13,6 +13,7 @@ import 'package:quran_school_app/core/network/api_client.dart';
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
 import 'package:quran_school_app/features/auth/providers/session_provider.dart';
 import 'package:quran_school_app/features/student/data/student_assignments_repository.dart';
+import 'package:quran_school_app/features/student/presentation/student_assignment_details_screen.dart';
 import 'package:quran_school_app/features/student/providers/homework_draft_provider.dart';
 import 'package:quran_school_app/features/student/providers/student_assignments_provider.dart';
 import 'package:quran_school_app/shared/models/assignment_model.dart';
@@ -123,6 +124,111 @@ void main() {
     ]);
     expect(items.map((item) => item.canSubmit), [true, false, false, false]);
     expect(items.last.grade, 85);
+  });
+
+  test('reads what the student sent, with its formatting', () async {
+    const answer = WrittenAnswer(
+      title: 'Title',
+      text: 'abc',
+      align: TextAlign.left,
+      styles: [
+        AnswerStyle(bold: true, color: Color(0xFF1E7F5C)),
+        AnswerStyle(),
+        AnswerStyle(italic: true),
+      ],
+    );
+    final item = StudentAssignment.fromJson(
+      _assignment(
+        'sent',
+        submission: {
+          'answerTitle': answer.title,
+          'answerText': answer.text,
+          'answerFormat': answer.formatJson,
+          'files': [
+            {
+              'id': 'f1',
+              'fileName': 'work.pdf',
+              'contentType': 'application/pdf',
+              'sizeInBytes': 2048,
+            },
+          ],
+        },
+      ),
+    );
+    final sent = item.submission!;
+    expect(sent.answer.title, 'Title');
+    expect(sent.answer.text, 'abc');
+    expect(sent.answer.styles, answer.styles);
+    expect(sent.answer.align, TextAlign.left);
+    expect(sent.files.single.name, 'work.pdf');
+    expect(sent.files.single.isImage, isFalse);
+  });
+
+  test('keeps the text when its formatting cannot be read', () {
+    for (final format in [
+      null,
+      'broken',
+      '[]',
+      '{"runs":[{"start":0,"end":99}]}',
+    ]) {
+      final answer = WrittenAnswer.fromFormat(
+        title: '',
+        text: 'abc',
+        formatJson: format,
+      );
+      expect(answer.text, 'abc');
+      expect(answer.styles, hasLength(3));
+    }
+  });
+
+  testWidgets('shows the sent homework in the details', (tester) async {
+    await logIn();
+    backend.answers['GET assignments/my'] = (
+      200,
+      [
+        _assignment(
+          'sent',
+          submission: {
+            'answerTitle': 'My title',
+            'answerText': 'My answer',
+            'files': [
+              {
+                'id': 'f1',
+                'fileName': 'work.pdf',
+                'contentType': 'application/pdf',
+                'sizeInBytes': 2048,
+              },
+              {
+                'id': 'f2',
+                'fileName': 'photo.jpg',
+                'contentType': 'image/jpeg',
+                'sizeInBytes': 3,
+              },
+            ],
+          },
+        ),
+      ],
+    );
+    backend.answers['GET files/f2'] = (404, null);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          home: StudentAssignmentDetailsScreen(assignmentId: 'sent'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Your homework:'), findsOneWidget);
+    expect(find.text('My title'), findsOneWidget);
+    expect(find.text('My answer'), findsOneWidget);
+    expect(find.text('work.pdf'), findsOneWidget);
+    expect(find.text('2 KB'), findsOneWidget);
+    // A photo that did not load can be loaded again.
+    expect(backend.count('GET files/f2'), 1);
+    await tester.tap(find.byIcon(Icons.refresh));
+    await tester.pumpAndSettle();
+    expect(backend.count('GET files/f2'), 2);
   });
 
   group('sending homework', () {

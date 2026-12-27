@@ -42,6 +42,20 @@ class AnswerStyle {
     color: color,
   );
 
+  factory AnswerStyle.fromJson(Map<String, dynamic> json) {
+    final color = json['color'];
+    final rgb = color is String
+        ? int.tryParse(color.replaceFirst('#', ''), radix: 16)
+        : null;
+    return AnswerStyle(
+      bold: json['bold'] == true,
+      italic: json['italic'] == true,
+      underline: json['underline'] == true,
+      strike: json['strike'] == true,
+      color: rgb == null ? null : Color(0xFF000000 | rgb),
+    );
+  }
+
   Map<String, Object> toJson() => {
     if (bold) 'bold': true,
     if (italic) 'italic': true,
@@ -85,6 +99,41 @@ class WrittenAnswer {
     this.align = TextAlign.justify,
   });
 
+  /// Reads an answer with the formatting written by [formatJson]. Formatting
+  /// that cannot be read is left out, so the text always shows.
+  factory WrittenAnswer.fromFormat({
+    required String title,
+    required String text,
+    String? formatJson,
+  }) {
+    final styles = List.filled(text.length, const AnswerStyle());
+    var align = TextAlign.justify;
+    try {
+      final format = jsonDecode(formatJson ?? '{}') as Map<String, dynamic>;
+      align = TextAlign.values.asNameMap()[format['align']] ?? align;
+      for (final run in format['runs'] as List<dynamic>? ?? const []) {
+        final json = run as Map<String, dynamic>;
+        styles.fillRange(
+          json['start'] as int,
+          json['end'] as int,
+          AnswerStyle.fromJson(json),
+        );
+      }
+    } on FormatException {
+      // Not JSON.
+    } on TypeError {
+      // Not the expected fields.
+    } on RangeError {
+      // Positions outside the text.
+    }
+    return WrittenAnswer(
+      title: title,
+      text: text,
+      styles: styles,
+      align: align,
+    );
+  }
+
   bool get isEmpty => title.trim().isEmpty && text.trim().isEmpty;
 
   /// The formatting as JSON, for the backend. Only styled parts are listed:
@@ -101,6 +150,14 @@ class WrittenAnswer {
     }
     return jsonEncode({'align': align.name, 'runs': runs});
   }
+}
+
+/// 101000 becomes "99 KB", 1572864 becomes "1.5 MB".
+String formatFileSize(int bytes) {
+  const megabyte = 1024 * 1024;
+  if (bytes < megabyte) return '${(bytes / 1024).ceil()} KB';
+  final size = (bytes / megabyte).toStringAsFixed(1);
+  return '${size.replaceFirst('.0', '')} MB';
 }
 
 /// A PDF chosen from the phone.

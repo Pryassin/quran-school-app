@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 
@@ -40,6 +42,15 @@ class StudentAssignmentsRepository {
       for (final item in response.data!)
         StudentAssignment.fromJson(item as Map<String, dynamic>),
     ];
+  }
+
+  /// Downloads a file that was sent with a homework.
+  Future<Uint8List> getFile(String id) async {
+    final response = await _client.get<List<int>>(
+      'files/$id',
+      options: Options(responseType: ResponseType.bytes),
+    );
+    return Uint8List.fromList(response.data!);
   }
 
   /// Sends the files, then the homework. Files in [uploadedIds] are not sent

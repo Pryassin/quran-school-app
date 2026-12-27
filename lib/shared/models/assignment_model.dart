@@ -1,3 +1,5 @@
+import 'homework_submission.dart';
+
 enum AssignmentStatus { pending, submitted, graded }
 
 /// A file the teacher added to an assignment.
@@ -23,7 +25,8 @@ class StudentAssignment {
   /// Files from the teacher. In the design, but not in the API yet.
   final List<AssignmentAttachment> attachments;
 
-  final bool isSubmitted;
+  /// What the student sent, or null if nothing was sent yet.
+  final HomeworkSubmission? submission;
 
   /// From 0 to 100.
   final double? grade;
@@ -37,7 +40,7 @@ class StudentAssignment {
     required this.teacherName,
     required this.dueDate,
     this.attachments = const [],
-    this.isSubmitted = false,
+    this.submission,
     this.grade,
     this.remarks,
   });
@@ -51,7 +54,9 @@ class StudentAssignment {
       subjectName: json['subjectName'] as String,
       teacherName: json['teacherName'] as String,
       dueDate: DateTime.parse(json['dueDate'] as String),
-      isSubmitted: submission != null,
+      submission: submission == null
+          ? null
+          : HomeworkSubmission.fromJson(submission),
       grade: (submission?['grade'] as num?)?.toDouble(),
       remarks: submission?['remarks'] as String?,
     );
@@ -59,7 +64,9 @@ class StudentAssignment {
 
   AssignmentStatus get status {
     if (grade != null) return AssignmentStatus.graded;
-    return isSubmitted ? AssignmentStatus.submitted : AssignmentStatus.pending;
+    return submission != null
+        ? AssignmentStatus.submitted
+        : AssignmentStatus.pending;
   }
 
   /// The backend compares days in UTC, so this does too.

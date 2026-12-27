@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
@@ -21,3 +23,10 @@ final studentAssignmentsProvider = FutureProvider<List<StudentAssignment>>((
   if (token == null) return const [];
   return ref.watch(studentAssignmentsRepositoryProvider).getAssignments();
 }, retry: (_, _) => null);
+
+/// A sent file by its id. It is dropped from memory when no screen shows it.
+final submittedFileProvider = FutureProvider.autoDispose
+    .family<Uint8List, String>(
+      (ref, id) => ref.watch(studentAssignmentsRepositoryProvider).getFile(id),
+      retry: (_, _) => null,
+    );

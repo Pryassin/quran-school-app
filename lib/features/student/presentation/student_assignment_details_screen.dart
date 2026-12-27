@@ -13,6 +13,7 @@ import 'widgets/assignment_attachments.dart';
 import 'widgets/assignment_details_skeleton.dart';
 import 'widgets/assignment_header.dart';
 import 'widgets/assignments_load_error.dart';
+import 'widgets/submitted_homework.dart';
 
 /// One assignment in full, from the Figma frame "Assignment Details".
 class StudentAssignmentDetailsScreen extends ConsumerWidget {
@@ -119,6 +120,7 @@ class _DetailsCard extends StatelessWidget {
     const radius = BorderRadius.all(Radius.circular(12));
     final grade = assignment.grade;
     final remarks = assignment.remarks;
+    final submission = assignment.submission;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
@@ -140,6 +142,10 @@ class _DetailsCard extends StatelessWidget {
           if (assignment.attachments.isNotEmpty) ...[
             const SizedBox(height: 8),
             AssignmentAttachments(attachments: assignment.attachments),
+          ],
+          if (submission != null && !submission.isEmpty) ...[
+            const SizedBox(height: 24),
+            SubmittedHomework(submission: submission),
           ],
           // Not in Figma; the requirements ask for the grade and remarks.
           if (grade != null) ...[

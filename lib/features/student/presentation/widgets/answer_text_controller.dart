@@ -144,31 +144,35 @@ class AnswerTextController extends TextEditingController {
     required BuildContext context,
     TextStyle? style,
     required bool withComposing,
-  }) {
-    final spans = <TextSpan>[];
-    for (var start = 0; start < text.length;) {
-      var end = start + 1;
-      while (end < text.length && _styles[end] == _styles[start]) {
-        end++;
-      }
-      spans.add(
-        TextSpan(
-          text: text.substring(start, end),
-          style: _toTextStyle(_styles[start]),
-        ),
-      );
-      start = end;
-    }
-    return TextSpan(style: style, children: spans);
-  }
-
-  static TextStyle _toTextStyle(AnswerStyle style) => TextStyle(
-    fontWeight: style.bold ? FontWeight.w700 : null,
-    fontStyle: style.italic ? FontStyle.italic : null,
-    color: style.color,
-    decoration: TextDecoration.combine([
-      if (style.underline) TextDecoration.underline,
-      if (style.strike) TextDecoration.lineThrough,
-    ]),
-  );
+  }) => TextSpan(style: style, children: buildAnswerSpans(text, _styles));
 }
+
+/// Formatted text, for the editor and for homework that was sent. [styles]
+/// has one style per UTF-16 code unit of [text].
+List<TextSpan> buildAnswerSpans(String text, List<AnswerStyle> styles) {
+  final spans = <TextSpan>[];
+  for (var start = 0; start < text.length;) {
+    var end = start + 1;
+    while (end < text.length && styles[end] == styles[start]) {
+      end++;
+    }
+    spans.add(
+      TextSpan(
+        text: text.substring(start, end),
+        style: _toTextStyle(styles[start]),
+      ),
+    );
+    start = end;
+  }
+  return spans;
+}
+
+TextStyle _toTextStyle(AnswerStyle style) => TextStyle(
+  fontWeight: style.bold ? FontWeight.w700 : null,
+  fontStyle: style.italic ? FontStyle.italic : null,
+  color: style.color,
+  decoration: TextDecoration.combine([
+    if (style.underline) TextDecoration.underline,
+    if (style.strike) TextDecoration.lineThrough,
+  ]),
+);

@@ -137,7 +137,7 @@ class _PdfCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  _formatSize(pdf.sizeInBytes),
+                  formatFileSize(pdf.sizeInBytes),
                   style: AppTypography.caption,
                 ),
               ],
@@ -156,13 +156,6 @@ class _PdfCard extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  static String _formatSize(int bytes) {
-    const megabyte = 1024 * 1024;
-    if (bytes < megabyte) return '${(bytes / 1024).ceil()} KB';
-    final size = (bytes / megabyte).toStringAsFixed(1);
-    return '${size.replaceFirst('.0', '')} MB';
   }
 }
 
