@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
+import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
 import 'package:quran_school_app/features/student/presentation/student_edit_profile_screen.dart';
 import 'package:quran_school_app/features/student/presentation/widgets/profile_photo.dart';
 import 'package:quran_school_app/features/student/providers/student_profile_provider.dart';
@@ -143,6 +144,45 @@ void main() {
 
     expect(lastBody(_putPhoto), {'fileId': 'photo'});
     expect(container.read(studentProfileProvider).value?.photoId, 'photo');
+  });
+
+  testWidgets('asks to delete the account, and takes it back', (tester) async {
+    const post = 'POST profile/deletion-request';
+    const delete = 'DELETE profile/deletion-request';
+    backend.answers[post] = (200, null);
+    backend.answers[delete] = (200, null);
+    await openProfile(tester);
+
+    await tester.tapText('Delete Account');
+    await tester.pumpAndSettle();
+    await tester.tapText('Cancel');
+    await tester.pumpAndSettle();
+    expect(backend.count(post), 0);
+
+    backend.answers[_get] = (
+      200,
+      {..._profile, 'deletionRequestedAt': '2026-12-27T10:00:00Z'},
+    );
+    await tester.tapText('Delete Account');
+    await tester.pumpAndSettle();
+    await tester.tapText('Send request');
+    await tester.pumpAndSettle();
+    expect(backend.count(post), 1);
+    expect(find.text('Requested'), findsOneWidget);
+
+    backend.answers[_get] = (200, _profile);
+    await tester.tapText('Delete Account');
+    await tester.pumpAndSettle();
+    await tester.tapText('Cancel request');
+    await tester.pumpAndSettle();
+    expect(backend.count(delete), 1);
+    expect(find.text('Requested'), findsNothing);
+  });
+
+  testWidgets('logs out when the school deleted the account', (tester) async {
+    backend.answers[_get] = (404, {'type': 'User.NotFound'});
+    await openProfile(tester);
+    expect(find.byType(LoginScreen), findsOneWidget);
   });
 
   testWidgets('fits a small phone with large text', (tester) async {

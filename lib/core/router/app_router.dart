@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/providers/session_provider.dart';
 import '../../features/student/presentation/homework_editor_screen.dart';
+import '../../features/student/presentation/homework_pdf_screen.dart';
 import '../../features/student/presentation/homework_preview_screen.dart';
 import '../../features/student/presentation/homework_submission_screen.dart';
 import '../../features/student/presentation/homework_submitted_screen.dart';
@@ -49,6 +50,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/student/homework-submitted',
         builder: (context, state) => const HomeworkSubmittedScreen(),
+      ),
+      GoRoute(
+        path: '/student/homework-pdf/:id',
+        builder: (context, state) =>
+            HomeworkPdfScreen(fileId: state.pathParameters['id']!),
       ),
       // One branch per bottom tab, in the same order as in StudentShell.
       StatefulShellRoute.indexedStack(

@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/network/file_repository.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/app_chevron.dart';
+import '../../../../core/widgets/app_tappable.dart';
 import '../../../../shared/models/homework_draft.dart';
 import '../../../../shared/models/homework_submission.dart';
 import 'answer_text_controller.dart';
 
 /// What the student sent: the written answer, PDFs and photos. Not in Figma.
-// TODO: Open PDFs on tap once the app has a PDF viewer
 class SubmittedHomework extends StatelessWidget {
   final HomeworkSubmission submission;
 
@@ -65,6 +67,7 @@ class SubmittedHomework extends StatelessWidget {
   }
 }
 
+/// Opens the PDF when tapped.
 class _FileRow extends StatelessWidget {
   final SubmittedFile file;
 
@@ -72,31 +75,43 @@ class _FileRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      spacing: 8,
-      children: [
-        SvgPicture.asset('assets/icons/file_pdf.svg', width: 32, height: 32),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
-            children: [
-              Text(
-                file.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.cardBody.copyWith(
-                  color: AppColors.assignmentText,
-                ),
+    return AppTappable(
+      onTap: () => context.push('/student/homework-pdf/${file.id}'),
+      borderRadius: const BorderRadius.all(Radius.circular(8)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          spacing: 8,
+          children: [
+            SvgPicture.asset(
+              'assets/icons/file_pdf.svg',
+              width: 32,
+              height: 32,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 4,
+                children: [
+                  Text(
+                    file.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.cardBody.copyWith(
+                      color: AppColors.assignmentText,
+                    ),
+                  ),
+                  Text(
+                    formatFileSize(file.sizeInBytes),
+                    style: AppTypography.caption,
+                  ),
+                ],
               ),
-              Text(
-                formatFileSize(file.sizeInBytes),
-                style: AppTypography.caption,
-              ),
-            ],
-          ),
+            ),
+            const AppChevron(color: AppColors.primaryGreen),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

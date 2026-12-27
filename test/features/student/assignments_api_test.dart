@@ -7,14 +7,16 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:quran_school_app/app.dart';
+import 'package:quran_school_app/core/router/app_router.dart';
 import 'package:quran_school_app/features/auth/presentation/login_screen.dart';
 import 'package:quran_school_app/features/student/data/student_assignments_repository.dart';
-import 'package:quran_school_app/features/student/presentation/student_assignment_details_screen.dart';
+import 'package:quran_school_app/features/student/presentation/homework_pdf_screen.dart';
 import 'package:quran_school_app/features/student/providers/homework_draft_provider.dart';
 import 'package:quran_school_app/features/student/providers/student_assignments_provider.dart';
 import 'package:quran_school_app/shared/models/assignment_model.dart';
 import 'package:quran_school_app/shared/models/homework_draft.dart';
 
+import '../../support/app_tester.dart';
 import '../../support/fake_backend.dart';
 
 String _day(int offset) => DateTime.now()
@@ -153,14 +155,9 @@ void main() {
       ],
     );
     backend.answers['GET files/f2'] = (404, null);
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: const MaterialApp(
-          home: StudentAssignmentDetailsScreen(assignmentId: 'sent'),
-        ),
-      ),
-    );
+    backend.answers['GET files/f1'] = (500, null);
+    await tester.openApp(container);
+    container.read(appRouterProvider).go('/student/assignments/sent');
     await tester.pumpAndSettle();
     expect(find.text('Your homework:'), findsOneWidget);
     expect(find.text('My title'), findsOneWidget);
@@ -172,6 +169,14 @@ void main() {
     await tester.tap(find.byIcon(Icons.refresh));
     await tester.pumpAndSettle();
     expect(backend.count('GET files/f2'), 2);
+
+    await tester.tapText('work.pdf');
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeworkPdfScreen), findsOneWidget);
+    expect(find.text('Your PDF could not be loaded'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your homework:'), findsOneWidget);
   });
 
   group('sending homework', () {

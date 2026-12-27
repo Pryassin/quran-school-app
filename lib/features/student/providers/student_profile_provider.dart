@@ -1,7 +1,9 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/api_error.dart';
 import '../../../core/network/file_repository.dart';
 import '../../../shared/models/user_profile.dart';
 import '../../auth/providers/session_provider.dart';
@@ -42,7 +44,15 @@ class StudentProfileNotifier extends AsyncNotifier<UserProfile> {
   @override
   Future<UserProfile> build() async {
     if (ref.watch(sessionTokenProvider) == null) return const UserProfile();
-    return ref.watch(studentProfileRepositoryProvider).getProfile();
+    try {
+      return await ref.watch(studentProfileRepositoryProvider).getProfile();
+    } on DioException catch (error) {
+      // The school deleted the account.
+      if (error.code == 'User.NotFound') {
+        await ref.read(sessionProvider.notifier).expire();
+      }
+      rethrow;
+    }
   }
 
   Future<void> updateContact({
@@ -63,6 +73,10 @@ class StudentProfileNotifier extends AsyncNotifier<UserProfile> {
   });
 
   Future<void> removePhoto() => _change(() => _repository.setPhoto(null));
+
+  Future<void> requestDeletion() => _change(_repository.requestDeletion);
+
+  Future<void> cancelDeletion() => _change(_repository.cancelDeletion);
 
   /// Runs [save], then shows the profile as the backend saved it.
   Future<void> _change(Future<void> Function() save) async {

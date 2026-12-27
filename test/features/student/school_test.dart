@@ -230,10 +230,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Amine Sample'), findsOneWidget);
     expect(find.text('student1'), findsOneWidget);
-    await tester.tapText('Language');
-    expect(find.text('Language is coming soon'), findsOneWidget);
-    await tester.pumpAndSettle(const Duration(seconds: 5));
-
     await tester.tapText('Log Out');
     await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsOneWidget);

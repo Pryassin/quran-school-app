@@ -26,4 +26,11 @@ class StudentProfileRepository {
   /// Uses an uploaded image as the photo, or removes the photo.
   Future<void> setPhoto(String? fileId) =>
       _client.put<dynamic>('profile/photo', data: {'fileId': fileId});
+
+  /// Asks the school to delete the account.
+  Future<void> requestDeletion() =>
+      _client.post<dynamic>('profile/deletion-request');
+
+  Future<void> cancelDeletion() =>
+      _client.delete<dynamic>('profile/deletion-request');
 }
