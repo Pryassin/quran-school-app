@@ -35,6 +35,15 @@ class TeacherGroup {
   /// "Class A - Tajweed".
   String get name => '$className - $subjectName';
 
+  /// Whether [other] is the same class with another subject.
+  bool isSameClassAs(TeacherGroup other) {
+    final otherIds = {for (final student in other.students) student.id};
+    return id != other.id &&
+        className == other.className &&
+        students.length == otherIds.length &&
+        students.every((student) => otherIds.contains(student.id));
+  }
+
   factory TeacherGroup.fromJson(Map<String, dynamic> json) => TeacherGroup(
     id: json['id'] as String,
     className: json['className'] as String,

@@ -393,4 +393,12 @@ const french = <String, String>{
   'This photo is too large. The limit is 10 MB.':
       'Cette photo est trop volumineuse. La limite est de 10 Mo.',
   'Average grade {grade}%': 'Moyenne : {grade} %',
+  'Same attendance for your other subjects?':
+      'Mêmes présences pour vos autres matières ?',
+  '{subject} is saved. Choose what else to mark in {group}.':
+      '{subject} est enregistré. Choisissez les autres matières de {group}.',
+  'No, only {subject}': 'Non, seulement {subject}',
+  'Also saved for {subjects}': 'Aussi enregistré pour {subjects}',
+  'Not saved for {subjects}. Open that group to try again.':
+      'Non enregistré pour {subjects}. Ouvrez ce groupe pour réessayer.',
 };

@@ -11,6 +11,7 @@ import '../../../core/widgets/app_calendar_sheet.dart';
 import '../../../core/widgets/app_confirm_dialog.dart';
 import '../../../core/widgets/app_form_error.dart';
 import '../../../core/widgets/app_message_page.dart';
+import '../../../core/widgets/app_messenger.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../core/widgets/app_wide_button.dart';
 import '../../../shared/models/group_attendance.dart';
@@ -19,6 +20,7 @@ import '../../../shared/widgets/attendance_totals.dart';
 import '../../../shared/widgets/card_list_skeleton.dart';
 import '../providers/teacher_attendance_provider.dart';
 import '../providers/teacher_school_provider.dart';
+import 'widgets/copy_attendance_dialog.dart';
 import 'widgets/date_chip.dart';
 import 'widgets/student_attendance_row.dart';
 
@@ -136,13 +138,21 @@ class _AttendanceViewState extends ConsumerState<_AttendanceView> {
       _isSaving = true;
       _error = null;
     });
+    // What is on the screen can change after the first save.
+    final day = _day;
+    final absentIds = {..._absentIds};
+    var others = const <TeacherGroup>[];
     try {
       final isLoaded = await ref.read(markAttendanceProvider)(
         widget.group,
-        _day,
-        _absentIds,
+        day,
+        absentIds,
       );
       if (!mounted) return;
+      if (isLoaded) {
+        others = await ref.read(unmarkedSubjectsProvider)(widget.group, day);
+        if (!mounted) return;
+      }
       setState(() {
         // What was marked before is out of date when loading failed.
         if (isLoaded) {
@@ -160,6 +170,49 @@ class _AttendanceViewState extends ConsumerState<_AttendanceView> {
       );
     } finally {
       if (mounted) setState(() => _isSaving = false);
+    }
+    if (others.isNotEmpty) await _copyTo(others, day, absentIds);
+  }
+
+  /// Offers the same attendance for the [others], and saves it for the chosen
+  /// ones. One that fails does not stop the next one.
+  Future<void> _copyTo(
+    List<TeacherGroup> others,
+    DateTime day,
+    Set<String> absentIds,
+  ) async {
+    final chosen = await showCopyAttendanceDialog(
+      context,
+      marked: widget.group,
+      others: others,
+    );
+    if (chosen.isEmpty || !mounted) return;
+
+    setState(() => _isSaving = true);
+    final mark = ref.read(markAttendanceProvider);
+    final saved = <String>[];
+    final failed = <String>[];
+    for (final group in chosen) {
+      try {
+        await mark(group, day, absentIds);
+        saved.add(group.subjectName);
+      } on DioException {
+        failed.add(group.subjectName);
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _isSaving = false;
+      if (failed.isNotEmpty) {
+        _error = t('Not saved for {subjects}. Open that group to try again.', {
+          'subjects': failed.join(', '),
+        });
+      }
+    });
+    if (saved.isNotEmpty) {
+      ScaffoldMessenger.of(context).showMessage(
+        t('Also saved for {subjects}', {'subjects': saved.join(', ')}),
+      );
     }
   }
 
