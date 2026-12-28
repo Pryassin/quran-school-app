@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/widgets/app_async_screen.dart';
 import '../../../../core/widgets/app_message_page.dart';
 import '../../../../core/widgets/app_state_message.dart';
@@ -29,11 +30,11 @@ class GroupHomeworkView extends ConsumerWidget {
     final provider = groupHomeworkProvider(groupId);
     return AppAsyncScreen(
       value: ref.watch(provider),
-      title: 'Evaluation',
+      title: t('Evaluation'),
       onBack: onBack,
-      skeleton: const SkeletonPage(
-        label: 'Loading the homework',
-        children: [
+      skeleton: SkeletonPage(
+        label: t('Loading the homework'),
+        children: const [
           SkeletonHeader(),
           SizedBox(height: 24),
           SkeletonBone(width: double.infinity, height: 420, radius: 12),
@@ -41,18 +42,18 @@ class GroupHomeworkView extends ConsumerWidget {
           SkeletonBone(width: double.infinity, height: 40, radius: 12),
         ],
       ),
-      errorMessage: 'The homework could not be loaded',
+      errorMessage: t('The homework could not be loaded'),
       onRetry: () => ref.invalidate(provider),
       builder: (items) {
         for (final item in items) {
           if (item.id == homeworkId) return builder(item);
         }
-        return const AppMessagePage(
+        return AppMessagePage(
           message: AppStateMessage(
             imagePath: 'assets/images/state_no_homework.png',
-            imageSize: Size(267.47, 212.86),
-            title: 'Homework not found',
-            message: 'It may have been removed',
+            imageSize: const Size(267.47, 212.86),
+            title: t('Homework not found'),
+            message: t('It may have been removed'),
           ),
         );
       },

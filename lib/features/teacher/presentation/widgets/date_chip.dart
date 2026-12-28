@@ -21,7 +21,7 @@ class DateChip extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.padded,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         foregroundColor: AppColors.primaryGreen,
-        side: const BorderSide(color: AppColors.heroCardBorder),
+        side: BorderSide(color: AppColors.heroCardBorder),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       icon: const Icon(Icons.arrow_drop_down),

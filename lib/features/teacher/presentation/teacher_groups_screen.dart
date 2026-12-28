@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_async_screen.dart';
@@ -21,7 +22,7 @@ import 'widgets/no_groups_page.dart';
 /// The modules and groups of the teacher, from the Figma section "Teacher
 /// modules & groups".
 class TeacherGroupsScreen extends ConsumerWidget {
-  static const _title = 'My Groups';
+  static String get _title => t('My Groups');
 
   const TeacherGroupsScreen({super.key});
 
@@ -36,7 +37,7 @@ class TeacherGroupsScreen extends ConsumerWidget {
       title: _title,
       onBack: goBack,
       skeleton: const GroupSkeleton(),
-      errorMessage: 'Your groups could not be loaded',
+      errorMessage: t('Your groups could not be loaded'),
       onRetry: () => ref.invalidate(teacherGroupsProvider),
       hasHeader: (groups) => groups.isEmpty,
       builder: (groups) => groups.isEmpty
@@ -84,12 +85,12 @@ class _GroupsPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 40),
-          Text('Modules:', style: label),
+          Text(t('Modules:'), style: label),
           const SizedBox(height: 4),
           for (final module in modules)
             Text(module, style: AppTypography.answerTitle),
           const SizedBox(height: 40),
-          Text('Groups:', style: label),
+          Text(t('Groups:'), style: label),
           for (final group in groups)
             Padding(
               padding: const EdgeInsets.only(top: 8),

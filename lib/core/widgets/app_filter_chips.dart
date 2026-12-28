@@ -97,7 +97,7 @@ class _Chip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (isSelected) ...[
-                  const AppCheckIcon(color: AppColors.selectedChipIcon),
+                  AppCheckIcon(color: AppColors.selectedChipIcon),
                   const SizedBox(width: 8),
                 ],
                 Text(

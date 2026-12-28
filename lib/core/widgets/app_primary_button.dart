@@ -19,7 +19,7 @@ class AppPrimaryButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primaryGreen,
+        backgroundColor: AppColors.greenFill,
         foregroundColor: Colors.white,
         elevation: 0,
         // Figma: height 24, horizontal padding 16, corner radius 14.

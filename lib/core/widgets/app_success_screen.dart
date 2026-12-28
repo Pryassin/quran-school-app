@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../l10n/app_language.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 
@@ -49,14 +50,15 @@ class AppSuccessScreen extends StatelessWidget {
                     ),
                     child: SvgPicture.asset(
                       'assets/icons/check_large.svg',
+                      colorFilter: AppColors.greenIconFilter,
                       width: 33,
                       height: 25.5,
                     ),
                   ),
                 ),
                 const SizedBox(height: 22),
-                const Text(
-                  'Well Submitted',
+                Text(
+                  t('Well Submitted'),
                   textAlign: TextAlign.center,
                   style: AppTypography.confirmationTitle,
                 ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/skeleton_bone.dart';
 
@@ -11,7 +12,7 @@ class AssignmentsSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Loading assignments',
+      label: t('Loading assignments'),
       child: const SingleChildScrollView(
         physics: NeverScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -47,7 +48,7 @@ class _SwitchBone extends StatelessWidget {
         color: AppColors.skeletonLight,
         borderRadius: BorderRadius.circular(100),
       ),
-      child: const FractionallySizedBox(
+      child: FractionallySizedBox(
         widthFactor: 0.5,
         heightFactor: 1,
         child: ColoredBox(color: AppColors.skeleton),
@@ -64,7 +65,7 @@ class _CardBone extends StatelessWidget {
     const radius = BorderRadius.all(Radius.circular(12));
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.assignmentCardBg,
         borderRadius: radius,
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/network/file_repository.dart';
 import '../../core/widgets/app_async_screen.dart';
 import '../../core/widgets/app_load_error.dart';
@@ -20,17 +21,17 @@ class NewsScreen extends ConsumerWidget {
 
     return AppAsyncScreen(
       value: ref.watch(newsProvider),
-      title: 'News',
+      title: t('News'),
       onBack: onBack,
-      skeleton: const ArticleSkeleton(label: 'Loading news'),
-      errorMessage: 'The news could not be loaded',
+      skeleton: ArticleSkeleton(label: t('Loading news')),
+      errorMessage: t('The news could not be loaded'),
       onRetry: reload,
       builder: (news) {
         final item = news.where((item) => item.id == newsId).firstOrNull;
         if (item == null) {
           return AppLoadError(
             error: null,
-            message: 'This news is no longer available',
+            message: t('This news is no longer available'),
             onRetry: reload,
           );
         }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_async_screen.dart';
@@ -14,10 +15,10 @@ import '../../../core/widgets/app_state_message.dart';
 import '../../../core/widgets/app_wide_button.dart';
 import '../../../shared/models/group_attendance.dart';
 import '../../../shared/models/teacher_group.dart';
+import '../../../shared/widgets/attendance_totals.dart';
 import '../../../shared/widgets/card_list_skeleton.dart';
 import '../providers/teacher_attendance_provider.dart';
 import '../providers/teacher_school_provider.dart';
-import '../../../shared/widgets/attendance_totals.dart';
 import 'widgets/date_chip.dart';
 import 'widgets/student_attendance_row.dart';
 
@@ -35,13 +36,10 @@ class TeacherAttendanceScreen extends ConsumerWidget {
     return AppAsyncScreen<List<Object>>(
       // The groups have the names of the students.
       value: groups.hasValue ? attendance : groups,
-      title: 'Student Attendance',
+      title: t('Student Attendance'),
       onBack: () => context.go('/teacher/attendance'),
-      skeleton: const CardListSkeleton(
-        label: 'Loading attendance',
-        cardCount: 5,
-      ),
-      errorMessage: 'The attendance could not be loaded',
+      skeleton: CardListSkeleton(label: t('Loading attendance'), cardCount: 5),
+      errorMessage: t('The attendance could not be loaded'),
       onRetry: () {
         ref.invalidate(teacherGroupsProvider);
         ref.invalidate(groupAttendanceProvider(groupId));
@@ -55,12 +53,12 @@ class TeacherAttendanceScreen extends ConsumerWidget {
             );
           }
         }
-        return const AppMessagePage(
+        return AppMessagePage(
           message: AppStateMessage(
             imagePath: 'assets/images/state_no_absence.png',
-            imageSize: Size(205, 264),
-            title: 'No student list',
-            message: 'There are no students in this group yet',
+            imageSize: const Size(205, 264),
+            title: t('No student list'),
+            message: t('There are no students in this group yet'),
           ),
         );
       },
@@ -122,13 +120,15 @@ class _AttendanceViewState extends ConsumerState<_AttendanceView> {
     final absentCount = _absentIds.length;
     final isConfirmed = await showConfirmDialog(
       context,
-      title: 'Are you sure?',
+      title: t('Are you sure?'),
       message: switch (absentCount) {
-        0 => 'If you tap yes, every student will be marked present.',
-        1 => 'If you tap yes, 1 student will be marked absent.',
-        _ => 'If you tap yes, $absentCount students will be marked absent.',
+        0 => t('If you tap yes, every student will be marked present.'),
+        1 => t('If you tap yes, 1 student will be marked absent.'),
+        _ => t('If you tap yes, {count} students will be marked absent.', {
+          'count': absentCount,
+        }),
       },
-      confirmLabel: 'Yes',
+      confirmLabel: t('Yes'),
     );
     if (!isConfirmed || !mounted) return;
 
@@ -148,15 +148,15 @@ class _AttendanceViewState extends ConsumerState<_AttendanceView> {
         if (isLoaded) {
           _isCorrecting = false;
         } else {
-          _error = 'Saved, but the list could not be loaded again.';
+          _error = t('Saved, but the list could not be loaded again.');
         }
       });
     } on DioException catch (error) {
       if (!mounted) return;
       setState(
         () => _error = error.isConnectionProblem
-            ? "Can't connect. Check your internet and try again."
-            : 'Could not save the attendance. Try again.',
+            ? t("Can't connect. Check your internet and try again.")
+            : t('Could not save the attendance. Try again.'),
       );
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -183,8 +183,8 @@ class _AttendanceViewState extends ConsumerState<_AttendanceView> {
                     children: [
                       DateChip(day: _day, onTap: _isSaving ? null : _chooseDay),
                       if (isMarking)
-                        const Text(
-                          'Tap who is absent',
+                        Text(
+                          t('Tap who is absent'),
                           style: AppTypography.listBody,
                         ),
                     ],
@@ -240,13 +240,13 @@ class _AttendanceViewState extends ConsumerState<_AttendanceView> {
               const SizedBox(height: 12),
               if (isMarking)
                 AppWideButton(
-                  label: 'Confirm',
+                  label: t('Confirm'),
                   isLoading: _isSaving,
                   onPressed: _confirm,
                 )
               else
                 AppWideButton(
-                  label: 'Change attendance',
+                  label: t('Change attendance'),
                   onPressed: () => setState(() {
                     _absentIds = marked.absentIds;
                     _isCorrecting = true;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/date_format.dart';
@@ -38,17 +39,17 @@ class TeacherAssignmentScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppAsyncScreen(
       value: ref.watch(teacherAssignmentsProvider),
-      title: 'Assignment Preview',
+      title: t('Assignment Preview'),
       onBack: () => context.pop(),
-      skeleton: const SkeletonPage(
-        label: 'Loading the assignment',
-        children: [
+      skeleton: SkeletonPage(
+        label: t('Loading the assignment'),
+        children: const [
           SkeletonHeader(),
           SizedBox(height: 24),
           SkeletonBone(width: double.infinity, height: 420, radius: 12),
         ],
       ),
-      errorMessage: 'The assignment could not be loaded',
+      errorMessage: t('The assignment could not be loaded'),
       onRetry: () => ref.invalidate(teacherAssignmentsProvider),
       builder: (assignments) {
         for (final assignment in assignments) {
@@ -64,12 +65,12 @@ class TeacherAssignmentScreen extends ConsumerWidget {
             ],
           );
         }
-        return const AppMessagePage(
+        return AppMessagePage(
           message: AppStateMessage(
             imagePath: 'assets/images/state_no_homework.png',
-            imageSize: Size(267.47, 212.86),
-            title: 'Assignment not found',
-            message: 'It may have been removed',
+            imageSize: const Size(267.47, 212.86),
+            title: t('Assignment not found'),
+            message: t('It may have been removed'),
           ),
         );
       },
@@ -98,7 +99,7 @@ class _AssignmentCard extends StatelessWidget {
             date: formatLongDate(assignment.dueDate),
           ),
           HomeworkContent(
-            title: 'Instructions:',
+            title: t('Instructions:'),
             // The title is in the header already.
             answer: WrittenAnswer(
               text: instructions.text,
@@ -137,11 +138,12 @@ class _AssignmentActionsState extends ConsumerState<_AssignmentActions> {
     final messenger = ScaffoldMessenger.of(context);
     final isConfirmed = await showConfirmDialog(
       context,
-      title: 'Delete this homework?',
-      message:
-          'Your students will no longer see it, and what they sent for it is '
-          'deleted too.',
-      confirmLabel: 'Delete',
+      title: t('Delete this homework?'),
+      message: t(
+        'Your students will no longer see it, and what they sent for it is '
+        'deleted too.',
+      ),
+      confirmLabel: t('Delete'),
       isDestructive: true,
     );
     if (!isConfirmed || !mounted) return;
@@ -149,14 +151,14 @@ class _AssignmentActionsState extends ConsumerState<_AssignmentActions> {
     setState(() => _isDeleting = true);
     try {
       await ref.read(deleteAssignmentProvider)(widget.assignment.id);
-      messenger.showMessage('Homework deleted');
+      messenger.showMessage(t('Homework deleted'));
       if (mounted) context.go('/teacher/assignments');
     } on DioException catch (error) {
       if (mounted) setState(() => _isDeleting = false);
       messenger.showMessage(
         error.isConnectionProblem
-            ? "Can't connect. Check your internet and try again."
-            : 'Could not delete this homework. Try again.',
+            ? t("Can't connect. Check your internet and try again.")
+            : t('Could not delete this homework. Try again.'),
       );
     }
   }
@@ -166,10 +168,10 @@ class _AssignmentActionsState extends ConsumerState<_AssignmentActions> {
     return Column(
       spacing: 8,
       children: [
-        AppWideButton(label: 'Edit', onPressed: _isDeleting ? null : _edit),
+        AppWideButton(label: t('Edit'), onPressed: _isDeleting ? null : _edit),
         AppWideButton(
-          label: 'Delete',
-          color: AppColors.error,
+          label: t('Delete'),
+          color: AppColors.errorFill,
           isLoading: _isDeleting,
           onPressed: _delete,
         ),

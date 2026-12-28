@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/skeleton_bone.dart';
 
@@ -11,7 +12,7 @@ class HomeworkSubmissionSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Loading homework',
+      label: t('Loading homework'),
       child: SingleChildScrollView(
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),

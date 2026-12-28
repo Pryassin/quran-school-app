@@ -87,7 +87,7 @@ class _Segment extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (isSelected) ...[
-                  const AppCheckIcon(color: AppColors.selectedText),
+                  AppCheckIcon(color: AppColors.selectedText),
                   const SizedBox(width: 8),
                 ],
                 Flexible(

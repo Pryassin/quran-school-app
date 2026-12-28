@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/app_language.dart';
 import 'app_bottom_nav.dart';
 
 /// Shows the selected tab above the bottom navigation bar with Home,
@@ -46,21 +47,21 @@ class AppTabShell extends StatelessWidget {
           index,
           initialLocation: resetsTabs || index == navigationShell.currentIndex,
         ),
-        items: const [
+        items: [
           AppNavItem(
             icon: 'assets/icons/nav_home.png',
             selectedIcon: 'assets/icons/nav_home_filled.png',
-            label: 'Home',
+            label: t('Home'),
           ),
           AppNavItem(
             icon: 'assets/icons/nav_assignments.png',
             selectedIcon: 'assets/icons/nav_assignments_filled.png',
-            label: 'Assignments',
+            label: t('Assignments'),
           ),
           AppNavItem(
             icon: 'assets/icons/nav_profile.png',
             selectedIcon: 'assets/icons/nav_profile_filled.png',
-            label: 'Profile',
+            label: t('Profile'),
           ),
         ],
       ),

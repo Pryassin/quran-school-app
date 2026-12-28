@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/date_format.dart';
@@ -40,7 +41,7 @@ class AssignmentCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.assignmentCardBg,
           borderRadius: radius,
         ),
@@ -65,7 +66,7 @@ class AssignmentCard extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'Instructions:',
+              t('Instructions:'),
               style: AppTypography.cardMeta.copyWith(
                 color: textColor,
                 fontWeight: FontWeight.w500,
@@ -96,20 +97,20 @@ class AssignmentCard extends StatelessWidget {
   }
 
   Widget _statusBadge() => switch (assignment.status) {
-    AssignmentStatus.graded => const AppBadge(
-      label: 'Graded',
+    AssignmentStatus.graded => AppBadge(
+      label: t('Graded'),
       color: AppColors.selectedBg,
     ),
-    AssignmentStatus.submitted => const AppBadge(
-      label: 'Sent',
+    AssignmentStatus.submitted => AppBadge(
+      label: t('Sent'),
       color: AppColors.pendingBg,
     ),
-    AssignmentStatus.pending when assignment.isPastDue => const AppBadge(
-      label: 'Overdue',
+    AssignmentStatus.pending when assignment.isPastDue => AppBadge(
+      label: t('Overdue'),
       color: AppColors.absentBg,
     ),
-    AssignmentStatus.pending => const AppBadge(
-      label: 'Not sent',
+    AssignmentStatus.pending => AppBadge(
+      label: t('Not sent'),
       color: AppColors.pendingBg,
     ),
   };
@@ -132,11 +133,11 @@ class _SeeMore extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 78, minHeight: 24),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5.5),
       decoration: BoxDecoration(
-        color: AppColors.primaryGreen,
+        color: AppColors.greenFill,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: const Text(
-        'See more',
+      child: Text(
+        t('See more'),
         textAlign: TextAlign.center,
         style: AppTypography.cardAction,
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/widgets/app_async_screen.dart';
 import '../../core/widgets/app_refresh_indicator.dart';
 import '../models/lesson.dart';
@@ -26,10 +27,10 @@ class ScheduleScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppAsyncScreen(
       value: ref.watch(lessonsProvider),
-      title: 'My Schedule',
+      title: t('My Schedule'),
       onBack: onBack,
       skeleton: const ScheduleSkeleton(),
-      errorMessage: 'Your schedule could not be loaded',
+      errorMessage: t('Your schedule could not be loaded'),
       onRetry: () => ref.invalidate(lessonsProvider),
       builder: (lessons) => _Schedule(
         cardsBuilder: (weekday) => cardsBuilder(lessons, weekday),

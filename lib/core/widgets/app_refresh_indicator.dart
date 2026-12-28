@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_language.dart';
 import '../theme/app_colors.dart';
 import 'app_messenger.dart';
 
@@ -30,7 +31,7 @@ class AppRefreshIndicator extends StatelessWidget {
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
-          .showMessage('Could not refresh. Try again.');
+          .showMessage(t('Could not refresh. Try again.'));
     }
   }
 }

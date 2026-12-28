@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_typography.dart';
+import 'app_picture.dart';
 
 /// Illustration with a title and message, for empty and error screens.
 class AppStateMessage extends StatelessWidget {
@@ -30,11 +31,10 @@ class AppStateMessage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Center(
-            child: Image.asset(
+            child: AppPicture(
               imagePath,
               width: imageSize.width,
               height: imageSize.height,
-              filterQuality: FilterQuality.medium,
             ),
           ),
           const SizedBox(height: 14),

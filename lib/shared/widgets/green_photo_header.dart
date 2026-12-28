@@ -34,14 +34,17 @@ class GreenPhotoHeader extends StatelessWidget {
             right: 0,
             child: SvgPicture.asset(
               'assets/images/login_pattern.svg',
+              colorFilter: AppColors.patternFilter,
               excludeFromSemantics: true,
             ),
           ),
           Container(
             height: photoSize / 2 + 1,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.panelBg,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(16),
+              ),
             ),
           ),
           Column(

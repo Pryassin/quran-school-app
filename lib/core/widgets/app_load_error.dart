@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
+import '../l10n/app_language.dart';
 import '../network/api_error.dart';
 import 'app_state_message.dart';
 
@@ -28,11 +29,13 @@ class AppLoadError extends StatelessWidget {
       child: AppStateMessage(
         imagePath: 'assets/images/state_no_internet.png',
         imageSize: const Size(233, 252),
-        title: isOffline ? 'No internet connexion' : 'Something went wrong',
+        title: isOffline
+            ? t('No internet connexion')
+            : t('Something went wrong'),
         message: isOffline
-            ? 'There is no internet connection try again later'
+            ? t('There is no internet connection try again later')
             : message,
-        actionLabel: 'Try again',
+        actionLabel: t('Try again'),
         onAction: onRetry,
       ),
     );

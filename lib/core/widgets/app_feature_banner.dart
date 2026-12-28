@@ -7,9 +7,9 @@ import 'app_primary_button.dart';
 class AppFeatureBanner extends StatelessWidget {
   /// Small line above the title.
   final String? label;
-  final String titlePrefix;
-  final String titleHighlight;
-  final String titleSuffix;
+
+  /// The words between two stars are green.
+  final String title;
   final String subtitle;
 
   /// The longest line of the title and subtitle.
@@ -21,9 +21,7 @@ class AppFeatureBanner extends StatelessWidget {
   const AppFeatureBanner({
     super.key,
     this.label,
-    required this.titlePrefix,
-    required this.titleHighlight,
-    this.titleSuffix = '',
+    required this.title,
     required this.subtitle,
     this.textWidth = 229,
     required this.imagePath,
@@ -39,7 +37,7 @@ class AppFeatureBanner extends StatelessWidget {
       width: double.infinity,
       constraints: const BoxConstraints(minHeight: 140),
       clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.heroCardBg,
         borderRadius: radius,
       ),
@@ -84,12 +82,13 @@ class AppFeatureBanner extends StatelessWidget {
                     TextSpan(
                       style: AppTypography.bannerTitle,
                       children: [
-                        TextSpan(text: titlePrefix),
-                        TextSpan(
-                          text: titleHighlight,
-                          style: const TextStyle(color: AppColors.primaryGreen),
-                        ),
-                        TextSpan(text: titleSuffix),
+                        for (final (index, part) in title.split('*').indexed)
+                          TextSpan(
+                            text: part,
+                            style: index == 1
+                                ? TextStyle(color: AppColors.primaryGreen)
+                                : null,
+                          ),
                       ],
                     ),
                   ),

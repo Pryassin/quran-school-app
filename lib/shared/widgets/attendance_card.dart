@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/date_format.dart';
@@ -55,8 +56,8 @@ class AttendanceCard extends StatelessWidget {
             ),
           ),
           record.isAbsent
-              ? const AppBadge(label: 'Absent', color: AppColors.absentBg)
-              : const AppBadge(label: 'Present', color: AppColors.selectedBg),
+              ? AppBadge(label: t('Absent'), color: AppColors.absentBg)
+              : AppBadge(label: t('Present'), color: AppColors.selectedBg),
         ],
       ),
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/widgets/app_button_page.dart';
 import '../../core/widgets/app_messenger.dart';
 import '../../core/widgets/app_screen_header.dart';
@@ -85,10 +86,10 @@ class _HomeworkPreviewScreenState extends ConsumerState<HomeworkPreviewScreen> {
           child: AbsorbPointer(
             absorbing: _isSubmitting,
             child: widget.layout(
-              AppScreenHeader(title: 'Preview', onBack: () => context.pop()),
+              AppScreenHeader(title: t('Preview'), onBack: () => context.pop()),
               AppButtonPage(
                 button: AppWideButton(
-                  label: 'Submit',
+                  label: t('Submit'),
                   isLoading: _isSubmitting,
                   onPressed: _submit,
                 ),

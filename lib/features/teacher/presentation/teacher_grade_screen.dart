@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
@@ -80,7 +81,7 @@ class _GradeFormState extends ConsumerState<_GradeForm> {
   Future<void> _submit() async {
     final grade = parseGrade(_grade.text);
     if (grade == null) {
-      _showError('Enter a grade from 0 to 100.', grade: true);
+      _showError(t('Enter a grade from 0 to 100.'), grade: true);
       return;
     }
 
@@ -100,8 +101,8 @@ class _GradeFormState extends ConsumerState<_GradeForm> {
       setState(() => _isSaving = false);
       _showError(
         error.isConnectionProblem
-            ? "Can't connect. Check your internet and try again."
-            : 'Could not save your evaluation. Try again.',
+            ? t("Can't connect. Check your internet and try again.")
+            : t('Could not save your evaluation. Try again.'),
       );
     }
   }
@@ -110,21 +111,21 @@ class _GradeFormState extends ConsumerState<_GradeForm> {
   Widget build(BuildContext context) {
     return AppButtonPage(
       button: AppWideButton(
-        label: 'Submit',
+        label: t('Submit'),
         onPressed: _submit,
         isLoading: _isSaving,
       ),
       children: [
-        const Text('Grade & Feedback', style: AppTypography.heading),
+        Text(t('Grade & Feedback'), style: AppTypography.heading),
         const SizedBox(height: 8),
-        const Text(
-          "Please share your thoughts about the student's work",
+        Text(
+          t("Please share your thoughts about the student's work"),
           style: AppTypography.loginSubtitle,
         ),
         const SizedBox(height: 16),
         AppTextField(
-          label: 'Grade',
-          hint: 'Enter a grade from 0 to 100',
+          label: t('Grade'),
+          hint: t('Enter a grade from 0 to 100'),
           color: AppColors.background,
           controller: _grade,
           enabled: !_isSaving,
@@ -135,8 +136,8 @@ class _GradeFormState extends ConsumerState<_GradeForm> {
         ),
         const SizedBox(height: 24),
         AppTextField(
-          label: 'Feedback',
-          hint: 'Enter your comment...',
+          label: t('Feedback'),
+          hint: t('Enter your comment...'),
           lines: 9,
           color: AppColors.feedbackBg,
           controller: _feedback,

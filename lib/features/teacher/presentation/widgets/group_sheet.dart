@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/widgets/app_load_error.dart';
 import '../../../../shared/widgets/photo_card.dart';
 import '../../../../shared/widgets/school_images.dart';
@@ -34,7 +35,7 @@ class GroupSheet extends ConsumerWidget {
       ),
       _ => AppLoadError(
         error: groups.error,
-        message: 'Your groups could not be loaded',
+        message: t('Your groups could not be loaded'),
         onRetry: () => ref.invalidate(teacherGroupsProvider),
       ),
     };

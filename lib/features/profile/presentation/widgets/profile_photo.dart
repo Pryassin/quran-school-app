@@ -4,13 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/network/api_error.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_messenger.dart';
 import '../../../../core/widgets/app_sheet.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/app_user_avatar.dart';
 import '../../../../core/widgets/app_spinner.dart';
+import '../../../../core/widgets/app_user_avatar.dart';
 import '../../providers/profile_provider.dart';
 
 enum _PhotoAction { camera, gallery, remove }
@@ -62,14 +63,17 @@ class _ProfilePhotoState extends ConsumerState<ProfilePhoto> {
   }
 
   static String _messageOf(Exception error) => switch (error) {
-    DioException(isConnectionProblem: true) =>
+    DioException(isConnectionProblem: true) => t(
       "Can't connect. Check your internet and try again.",
-    DioException(code: 'File.TooLarge') =>
+    ),
+    DioException(code: 'File.TooLarge') => t(
       'This photo is too large. The limit is 10 MB.',
-    DioException(code: 'File.InvalidType') =>
+    ),
+    DioException(code: 'File.InvalidType') => t(
       'Only JPG and PNG photos can be used.',
-    DioException() => 'Could not change your photo. Try again.',
-    _ => 'Could not open the photo. Try again.',
+    ),
+    DioException() => t('Could not change your photo. Try again.'),
+    _ => t('Could not open the photo. Try again.'),
   };
 
   @override
@@ -81,7 +85,7 @@ class _ProfilePhotoState extends ConsumerState<ProfilePhoto> {
     return Semantics(
       button: true,
       enabled: canChange,
-      label: 'Change photo',
+      label: t('Change photo'),
       child: GestureDetector(
         onTap: canChange ? () => _change(hasPhoto: photoId != null) : null,
         child: Stack(
@@ -112,7 +116,7 @@ class _CameraBadge extends StatelessWidget {
       height: 20,
       padding: const EdgeInsets.all(4),
       decoration: const BoxDecoration(
-        color: AppColors.primaryGreen,
+        color: AppColors.greenFill,
         shape: BoxShape.circle,
       ),
       child: SvgPicture.asset(
@@ -141,17 +145,22 @@ class _PhotoSheet extends StatelessWidget {
               (
                 _PhotoAction.camera,
                 'camera',
-                'Take a photo',
+                t('Take a photo'),
                 AppColors.assignmentText,
               ),
               (
                 _PhotoAction.gallery,
                 'image',
-                'Choose from gallery',
+                t('Choose from gallery'),
                 AppColors.assignmentText,
               ),
               if (hasPhoto)
-                (_PhotoAction.remove, 'trash', 'Remove photo', AppColors.error),
+                (
+                  _PhotoAction.remove,
+                  'trash',
+                  t('Remove photo'),
+                  AppColors.error,
+                ),
             ])
               ListTile(
                 leading: SvgPicture.asset(

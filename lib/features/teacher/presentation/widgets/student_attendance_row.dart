@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_user_avatar.dart';
@@ -50,21 +51,18 @@ class StudentAttendanceRow extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: PersonTile(
               photo: isSelected
-                  ? const CircleAvatar(
+                  ? CircleAvatar(
                       radius: 26,
-                      backgroundColor: AppColors.error,
-                      child: Icon(Icons.close, color: Colors.white),
+                      backgroundColor: AppColors.errorFill,
+                      child: const Icon(Icons.close, color: Colors.white),
                     )
                   : AppUserAvatar(name: name, photoId: photoId, size: 52),
               name: name,
               detail: detail,
               trailing: isAbsent
-                  ? const AppBadge(label: 'Absent', color: AppColors.absentBg)
+                  ? AppBadge(label: t('Absent'), color: AppColors.absentBg)
                   : isMarked
-                  ? const AppBadge(
-                      label: 'Present',
-                      color: AppColors.selectedBg,
-                    )
+                  ? AppBadge(label: t('Present'), color: AppColors.selectedBg)
                   : null,
             ),
           ),

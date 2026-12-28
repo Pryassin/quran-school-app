@@ -6,13 +6,13 @@ import '../../core/widgets/app_refresh_indicator.dart';
 /// Page with a green top that scrolls with the content, so there is room for
 /// it on small screens. Can be pulled down to refresh.
 class GreenHeaderPage extends StatelessWidget {
-  final Color background;
+  final Color? background;
   final Future<void> Function() onRefresh;
   final List<Widget> children;
 
   const GreenHeaderPage({
     super.key,
-    this.background = AppColors.background,
+    this.background,
     required this.onRefresh,
     required this.children,
   });
@@ -25,7 +25,7 @@ class GreenHeaderPage extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: ColoredBox(
-          color: background,
+          color: background ?? AppColors.background,
           child: AppRefreshIndicator(
             onRefresh: onRefresh,
             child: ListView(

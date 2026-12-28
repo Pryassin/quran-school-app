@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/network/file_repository.dart';
 import '../../core/widgets/app_async_screen.dart';
 import '../../core/widgets/skeleton_bone.dart';
@@ -16,17 +17,17 @@ class PhotoScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppAsyncScreen(
       value: ref.watch(fileProvider(fileId)),
-      title: 'Photo',
+      title: t('Photo'),
       onBack: () => context.pop(),
-      skeleton: const SkeletonPage(
-        label: 'Loading the photo',
-        children: [
+      skeleton: SkeletonPage(
+        label: t('Loading the photo'),
+        children: const [
           SkeletonHeader(),
           SizedBox(height: 24),
           SkeletonBone(width: double.infinity, height: 480),
         ],
       ),
-      errorMessage: 'This photo could not be loaded',
+      errorMessage: t('This photo could not be loaded'),
       onRetry: () => ref.invalidate(fileProvider(fileId)),
       builder: (bytes) => InteractiveViewer(
         maxScale: 5,
@@ -34,7 +35,7 @@ class PhotoScreen extends ConsumerWidget {
           child: Image.memory(
             bytes,
             fit: BoxFit.contain,
-            semanticLabel: 'Homework photo',
+            semanticLabel: t('Homework photo'),
             errorBuilder: (_, _, _) => const SizedBox.expand(),
           ),
         ),

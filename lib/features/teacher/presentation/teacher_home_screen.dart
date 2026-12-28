@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_brand_header.dart';
 import '../../../core/widgets/app_feature_banner.dart';
@@ -31,22 +32,27 @@ class TeacherHomeScreen extends ConsumerWidget {
                 const AppBrandHeader(),
                 const SizedBox(height: 24),
                 const _HomeworkBanner(),
-                for (final (title, page, color, image) in const [
+                for (final (title, page, color, image) in [
                   (
-                    'Your\nHomeworks',
+                    t('Your\nHomeworks'),
                     'homework',
                     AppColors.menuCoral,
                     'tile_progress',
                   ),
                   (
-                    'Your\nAttendance',
+                    t('Your\nAttendance'),
                     'attendance',
                     AppColors.menuPurple,
                     'tile_attendance',
                   ),
-                  ('Your\nGroups', 'groups', AppColors.menuBlue, 'tile_group'),
                   (
-                    'Your\nSchedule',
+                    t('Your\nGroups'),
+                    'groups',
+                    AppColors.menuBlue,
+                    'tile_group',
+                  ),
+                  (
+                    t('Your\nSchedule'),
                     'schedule',
                     AppColors.menuMint,
                     'tile_schedule',
@@ -81,7 +87,7 @@ class _HomeworkBanner extends ConsumerWidget {
       return groups.isLoading
           ? const SkeletonBone(width: double.infinity, height: 164, radius: 22)
           : AppInlineNote(
-              'Your homeworks could not be loaded',
+              t('Your homeworks could not be loaded'),
               onRetry: () => ref.invalidate(teacherGroupsProvider),
             );
     }
@@ -90,16 +96,19 @@ class _HomeworkBanner extends ConsumerWidget {
       (sum, group) => sum + group.homeworkToGrade,
     );
     return AppFeatureBanner(
-      label: 'For you',
-      titlePrefix: count == 0 ? 'No new ' : '$count new ',
-      titleHighlight: count == 1 ? 'Homework' : 'Homeworks',
+      label: t('For you'),
+      title: switch (count) {
+        0 => t('No new *Homeworks*'),
+        1 => t('1 new *Homework*'),
+        _ => t('{count} new *Homeworks*', {'count': count}),
+      },
       subtitle: switch (count) {
-        0 => 'You have no homework to grade at this moment',
-        1 => 'You have 1 homework waiting for you',
-        _ => 'You have $count homeworks waiting for you',
+        0 => t('You have no homework to grade at this moment'),
+        1 => t('You have 1 homework waiting for you'),
+        _ => t('You have {count} homeworks waiting for you', {'count': count}),
       },
       imagePath: 'assets/images/banner_enrollments.jpg',
-      actionLabel: 'Check Now',
+      actionLabel: t('Check Now'),
       onAction: () => context.go('/teacher/homework'),
     );
   }

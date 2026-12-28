@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_screen_header.dart';
@@ -31,18 +32,22 @@ class ProgressHeader extends StatelessWidget {
     final (headline, message) = switch (average) {
       null => (
         name == null
-            ? 'Ready to start the journey'
-            : '$name is ready to start the journey',
-        'Every great scholar started with a single lesson',
+            ? t('Ready to start the journey')
+            : t('{name} is ready to start the journey', {'name': name}),
+        t('Every great scholar started with a single lesson'),
       ),
       // Not in Figma, which only shows a high average.
       < 50 => (
-        name == null ? 'Keep Going' : 'Keep encouraging $name',
-        'Small steps lead to meaningful progress',
+        name == null
+            ? t('Keep Going')
+            : t('Keep encouraging {name}', {'name': name}),
+        t('Small steps lead to meaningful progress'),
       ),
       _ => (
-        name == null ? "You're Doing Great" : '$name is Doing Great',
-        'Small steps lead to meaningful progress',
+        name == null
+            ? t("You're Doing Great")
+            : t('{name} is Doing Great', {'name': name}),
+        t('Small steps lead to meaningful progress'),
       ),
     };
 
@@ -109,7 +114,9 @@ class _AverageRing extends StatelessWidget {
           Center(
             child: Text(
               '${average.round()}%',
-              semanticsLabel: 'Average grade ${average.round()}%',
+              semanticsLabel: t('Average grade {grade}%', {
+                'grade': average.round(),
+              }),
               textScaler: TextScaler.noScaling,
               style: AppTypography.answerTitle,
             ),

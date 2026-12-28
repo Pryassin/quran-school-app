@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_user_avatar.dart';
 import '../../../core/widgets/app_load_error.dart';
-import '../providers/student_school_provider.dart';
+import '../../../core/widgets/app_user_avatar.dart';
 import '../../../shared/widgets/article_view.dart';
 import '../../../shared/widgets/school_images.dart';
+import '../providers/student_school_provider.dart';
 
 /// Course details, from the Figma section "Enrollment".
 class StudentCourseDetailsScreen extends ConsumerWidget {
@@ -23,10 +24,10 @@ class StudentCourseDetailsScreen extends ConsumerWidget {
 
     return AppAsyncScreen(
       value: ref.watch(studentClassesProvider),
-      title: 'Course details',
+      title: t('Course details'),
       onBack: () => context.go('/student/enrollments'),
-      skeleton: const ArticleSkeleton(label: 'Loading course'),
-      errorMessage: 'The course could not be loaded',
+      skeleton: ArticleSkeleton(label: t('Loading course')),
+      errorMessage: t('The course could not be loaded'),
       onRetry: reload,
       builder: (classes) {
         final course = classes
@@ -36,7 +37,7 @@ class StudentCourseDetailsScreen extends ConsumerWidget {
         if (course == null) {
           return AppLoadError(
             error: null,
-            message: 'You are no longer enrolled in this course',
+            message: t('You are no longer enrolled in this course'),
             onRetry: reload,
           );
         }

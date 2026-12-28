@@ -78,11 +78,17 @@ class AppBottomNav extends StatelessWidget {
       destinations: items
           .map(
             (item) => NavigationDestination(
-              icon: Image.asset(item.icon, width: 24, height: 24),
+              icon: Image.asset(
+                item.icon,
+                width: 24,
+                height: 24,
+                color: AppColors.textMuted,
+              ),
               selectedIcon: Image.asset(
                 item.selectedIcon,
                 width: 24,
                 height: 24,
+                color: AppColors.navSelected,
               ),
               label: item.label,
             ),
@@ -129,7 +135,7 @@ class _NavSkeleton extends StatelessWidget {
                         child: Container(
                           width: 30,
                           height: 30,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: AppColors.skeleton,
                             shape: BoxShape.circle,
                           ),

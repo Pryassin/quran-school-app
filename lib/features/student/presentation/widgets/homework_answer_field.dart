@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../shared/models/homework_draft.dart';
@@ -18,7 +19,7 @@ class HomeworkAnswerField extends StatelessWidget {
       spacing: 16,
       children: [
         Text(
-          'Use this section to provide your written submission',
+          t('Use this section to provide your written submission'),
           style: AppTypography.sectionTitle.copyWith(
             color: AppColors.assignmentText,
           ),
@@ -34,4 +35,4 @@ class HomeworkAnswerField extends StatelessWidget {
 
 /// Null when the homework can be sent.
 String? findHomeworkProblem(HomeworkDraft draft) =>
-    draft.isEmpty ? 'Add an answer, a photo or a PDF first.' : null;
+    draft.isEmpty ? t('Add an answer, a photo or a PDF first.') : null;

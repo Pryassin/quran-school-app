@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_language.dart';
+
 /// Turning three-quarter ring that fades from gray to white, as on the
 /// Submit button in Figma: 24 px with a 1.6 px line.
 class AppSpinner extends StatefulWidget {
@@ -27,7 +29,7 @@ class _AppSpinnerState extends State<AppSpinner>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Loading',
+      label: t('Loading'),
       child: RotationTransition(
         turns: _controller,
         child: const CustomPaint(

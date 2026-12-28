@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/skeleton_bone.dart';
 
@@ -9,9 +10,9 @@ class ProgressSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SkeletonPage(
-      label: 'Loading progress',
-      children: [
+    return SkeletonPage(
+      label: t('Loading progress'),
+      children: const [
         SkeletonHeader(),
         SizedBox(height: 28),
         Row(

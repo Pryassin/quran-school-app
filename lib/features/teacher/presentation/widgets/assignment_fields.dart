@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/date_format.dart';
 import '../../../../core/widgets/app_calendar_sheet.dart';
@@ -21,9 +22,9 @@ String assignmentFormPath(String draftId) => draftId == newAssignmentId
 
 /// Says what is still missing. Null when the assignment can be sent.
 String? findAssignmentProblem(HomeworkDraft draft) {
-  if (draft.groupId == null) return 'Select a group first.';
-  if (draft.dueDate == null) return 'Select a date first.';
-  if (draft.answer.title.trim().isEmpty) return 'Write a title first.';
+  if (draft.groupId == null) return t('Select a group first.');
+  if (draft.dueDate == null) return t('Select a date first.');
+  if (draft.answer.title.trim().isEmpty) return t('Write a title first.');
   return null;
 }
 
@@ -44,8 +45,8 @@ class AssignmentFields extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppSelectField(
-          label: 'Select a group',
-          hint: 'Group',
+          label: t('Select a group'),
+          hint: t('Group'),
           value: _nameOf(groups, draft.groupId),
           // An assignment stays with its group.
           onTap: draftId == newAssignmentId
@@ -60,8 +61,8 @@ class AssignmentFields extends ConsumerWidget {
         ),
         const SizedBox(height: 24),
         AppSelectField(
-          label: 'Select a date',
-          hint: 'Date',
+          label: t('Select a date'),
+          hint: t('Date'),
           value: dueDate == null ? null : formatDate(dueDate),
           onTap: () async {
             final day = await _askDueDate(context, dueDate);
@@ -69,14 +70,14 @@ class AssignmentFields extends ConsumerWidget {
           },
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Select a title and instructions',
+        Text(
+          t('Select a title and instructions'),
           style: AppTypography.listBody,
         ),
         const SizedBox(height: 8),
         WrittenTextCard(
           draftId: draftId,
-          hint: 'Instructions',
+          hint: t('Instructions'),
           editorPath: '${assignmentFormPath(draftId)}/write',
         ),
       ],

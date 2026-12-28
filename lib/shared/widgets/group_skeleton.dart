@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/widgets/skeleton_bone.dart';
 
 /// Loading state of My Groups, from the Figma frame "Groups Loading".
@@ -9,7 +10,7 @@ class GroupSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SkeletonPage(
-      label: 'Loading groups',
+      label: t('Loading groups'),
       children: [
         const SkeletonHeader(),
         const SizedBox(height: 40),

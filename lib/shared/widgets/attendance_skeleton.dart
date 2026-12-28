@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/skeleton_bone.dart';
 
@@ -11,21 +12,21 @@ class AttendanceSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Loading attendance',
-      child: const SingleChildScrollView(
-        physics: NeverScrollableScrollPhysics(),
+      label: t('Loading attendance'),
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
+            const Padding(
               padding: EdgeInsets.fromLTRB(16, 16, 16, 28),
               child: SkeletonHeader(),
             ),
-            _CardBone(),
-            _MonthBone(),
-            _CardBone(),
-            _MonthBone(),
-            _CardBone(),
+            const _CardBone(),
+            const _MonthBone(),
+            const _CardBone(),
+            const _MonthBone(),
+            const _CardBone(),
             _CardBone(color: AppColors.background),
           ],
         ),
@@ -50,16 +51,16 @@ class _MonthBone extends StatelessWidget {
 }
 
 class _CardBone extends StatelessWidget {
-  final Color color;
+  final Color? color;
 
-  const _CardBone({this.color = AppColors.skeletonCard});
+  const _CardBone({this.color});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 96,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      color: color,
+      color: color ?? AppColors.skeletonCard,
       child: const Row(
         children: [
           SkeletonBone(width: 52, height: 52, radius: 26),

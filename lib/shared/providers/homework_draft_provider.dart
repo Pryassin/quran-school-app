@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/network/file_repository.dart';
+import '../../features/auth/providers/session_provider.dart';
 import '../models/homework_draft.dart';
 import '../models/homework_exception.dart';
 import '../models/submitted_file.dart';
-import '../../features/auth/providers/session_provider.dart';
 
 /// Opens the phone's photo and file pickers.
 class HomeworkPicker {

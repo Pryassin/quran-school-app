@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 
@@ -19,13 +20,13 @@ class AttendanceTotals extends StatelessWidget {
     return Row(
       spacing: 12,
       children: [
-        _Box(label: 'Total', count: total, color: AppColors.absenceCardBg),
+        _Box(label: t('Total'), count: total, color: AppColors.absenceCardBg),
         _Box(
-          label: 'Present',
+          label: t('Present'),
           count: total - absent,
           color: AppColors.selectedBg,
         ),
-        _Box(label: 'Absent', count: absent, color: AppColors.absentBg),
+        _Box(label: t('Absent'), count: absent, color: AppColors.absentBg),
       ],
     );
   }

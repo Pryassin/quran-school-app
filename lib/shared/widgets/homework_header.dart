@@ -11,7 +11,7 @@ class HomeworkHeader extends StatelessWidget {
   final String? photoId;
   final String title;
   final String date;
-  final Color textColor;
+  final Color? textColor;
 
   /// Covers the photo with gray, for submitted assignments in the list.
   final bool isFaded;
@@ -25,13 +25,14 @@ class HomeworkHeader extends StatelessWidget {
     required this.photoId,
     required this.title,
     required this.date,
-    this.textColor = AppColors.assignmentText,
+    this.textColor,
     this.isFaded = false,
     this.trailing,
   });
 
   @override
   Widget build(BuildContext context) {
+    final textColor = this.textColor ?? AppColors.assignmentText;
     final metaStyle = AppTypography.cardMeta.copyWith(color: textColor);
     return Row(
       children: [

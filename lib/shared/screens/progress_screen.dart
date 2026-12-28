@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/widgets/app_async_screen.dart';
+import '../../core/widgets/app_filter_chips.dart';
 import '../../core/widgets/app_state_message.dart';
 import '../models/assignment_model.dart';
-import '../../core/widgets/app_filter_chips.dart';
 import '../widgets/grade_card.dart';
 import '../widgets/green_header_page.dart';
 import '../widgets/progress_header.dart';
@@ -105,7 +106,7 @@ class _GradesState extends State<_Grades> {
             child: AppStateMessage(
               imagePath: 'assets/images/state_no_grades.png',
               imageSize: const Size(159, 188),
-              title: 'There is no grades yet!',
+              title: t('There is no grades yet!'),
               message: widget.emptyMessage,
             ),
           )

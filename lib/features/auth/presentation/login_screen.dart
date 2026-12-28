@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -26,7 +27,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   bool _isLoading = false;
   late String? _error = ref.read(sessionProvider.notifier).hasExpired
-      ? 'Your session ended. Log in again.'
+      ? t('Your session ended. Log in again.')
       : null;
   bool _isUsernameWrong = false;
   bool _isPasswordWrong = false;
@@ -60,12 +61,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final username = _username.text.trim();
     final password = _password.text;
     if (username.isEmpty) {
-      _showError('Enter your username.', username: true);
+      _showError(t('Enter your username.'), username: true);
       _usernameFocus.requestFocus();
       return;
     }
     if (password.isEmpty) {
-      _showError('Enter your password.', password: true);
+      _showError(t('Enter your password.'), password: true);
       _passwordFocus.requestFocus();
       return;
     }
@@ -91,11 +92,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   static String _messageOf(LoginFailure failure) => switch (failure) {
-    LoginFailure.wrongCredentials => 'Wrong username or password. Try again.',
-    LoginFailure.noConnection =>
+    LoginFailure.wrongCredentials => t(
+      'Wrong username or password. Try again.',
+    ),
+    LoginFailure.noConnection => t(
       "Can't connect. Check your internet and try again.",
-    LoginFailure.tooManyTries => 'Too many tries. Wait a moment and try again.',
-    LoginFailure.unknown => 'Something went wrong. Try again.',
+    ),
+    LoginFailure.tooManyTries => t(
+      'Too many tries. Wait a moment and try again.',
+    ),
+    LoginFailure.unknown => t('Something went wrong. Try again.'),
   };
 
   @override
@@ -112,6 +118,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               right: 0,
               child: SvgPicture.asset(
                 'assets/images/login_pattern.svg',
+                colorFilter: AppColors.patternFilter,
                 excludeFromSemantics: true,
               ),
             ),
@@ -125,8 +132,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       const _LoginHeader(),
                       const SizedBox(height: 32),
                       AppTextField(
-                        label: 'Username',
-                        hint: 'Enter your username',
+                        label: t('Username'),
+                        hint: t('Enter your username'),
                         icon: 'assets/icons/user.svg',
                         controller: _username,
                         focusNode: _usernameFocus,
@@ -138,8 +145,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       const SizedBox(height: 16),
                       AppTextField(
-                        label: 'Password',
-                        hint: 'Enter your password',
+                        label: t('Password'),
+                        hint: t('Enter your password'),
                         icon: 'assets/icons/lock.svg',
                         controller: _password,
                         focusNode: _passwordFocus,
@@ -158,13 +165,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       // The button's touch area adds 4 px above and below.
                       const SizedBox(height: 20),
                       AppWideButton(
-                        label: 'Log in',
+                        label: t('Log in'),
                         onPressed: _login,
                         isLoading: _isLoading,
                       ),
                       const SizedBox(height: 16),
-                      const Text(
-                        'Forgot your password? Ask your school.',
+                      Text(
+                        t('Forgot your password? Ask your school.'),
                         textAlign: TextAlign.center,
                         style: AppTypography.loginNote,
                       ),
@@ -194,9 +201,9 @@ class _LoginHeader extends StatelessWidget {
           excludeFromSemantics: true,
         ),
         const SizedBox(height: 26),
-        const Text.rich(
+        Text.rich(
           TextSpan(
-            text: 'Welcome to\n',
+            text: t('Welcome to\n'),
             children: [
               TextSpan(
                 text: 'The Companions School',
@@ -208,8 +215,8 @@ class _LoginHeader extends StatelessWidget {
           style: AppTypography.loginTitle,
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Log in to follow your classes and homework',
+        Text(
+          t('Log in to follow your classes and homework'),
           textAlign: TextAlign.center,
           style: AppTypography.loginSubtitle,
         ),
@@ -231,6 +238,7 @@ class _ErrorLine extends StatelessWidget {
         children: [
           SvgPicture.asset(
             'assets/icons/error_circle.svg',
+            colorFilter: AppColors.errorIconFilter,
             width: 16,
             height: 16,
             excludeFromSemantics: true,

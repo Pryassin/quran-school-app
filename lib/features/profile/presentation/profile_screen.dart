@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
@@ -11,10 +12,10 @@ import 'widgets/delete_account_row.dart';
 import 'widgets/personal_info_card.dart';
 import 'widgets/profile_photo.dart';
 import 'widgets/profile_row.dart';
+import 'widgets/settings_rows.dart';
 
 /// Profile tab, from the Figma section "Profile".
-// TODO: Add the Language, Preference and Password rows of the design
-// once they work
+// TODO: Add the Password row of the design
 class ProfileScreen extends ConsumerWidget {
   /// Above the personal information.
   final List<Widget> details;
@@ -49,6 +50,7 @@ class ProfileScreen extends ConsumerWidget {
                   height: 240,
                   child: SvgPicture.asset(
                     'assets/images/login_pattern.svg',
+                    colorFilter: AppColors.patternFilter,
                     fit: BoxFit.cover,
                     alignment: Alignment.topRight,
                     clipBehavior: Clip.hardEdge,
@@ -71,22 +73,29 @@ class ProfileScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       ...details,
-                      const Text(
-                        'Personal information',
+                      Text(
+                        t('Personal information'),
                         style: AppTypography.field,
                       ),
                       const PersonalInfoCard(),
                       const SizedBox(height: 4),
-                      const Text('Other', style: AppTypography.field),
+                      Text(t('Other'), style: AppTypography.field),
                       ProfileRow(
                         icon: 'user',
-                        label: '${session?.role ?? 'User'} ID',
+                        label: switch (session?.role) {
+                          'Student' => t('Student ID'),
+                          'Teacher' => t('Teacher ID'),
+                          'Parent' => t('Parent ID'),
+                          _ => t('User ID'),
+                        },
                         value: session?.username ?? '',
                       ),
+                      const LanguageRow(),
+                      const DarkModeRow(),
                       const DeleteAccountRow(),
                       ProfileRow(
                         icon: 'logout',
-                        label: 'Log Out',
+                        label: t('Log Out'),
                         color: AppColors.error,
                         onTap: () =>
                             ref.read(sessionProvider.notifier).logout(),

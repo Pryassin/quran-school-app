@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../l10n/app_language.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 
@@ -13,7 +14,9 @@ class AppTextField extends StatefulWidget {
 
   /// More than one makes a taller field for a longer text.
   final int lines;
-  final Color color;
+
+  /// The color of a card by default.
+  final Color? color;
   final TextEditingController controller;
   final FocusNode? focusNode;
   final bool enabled;
@@ -36,7 +39,7 @@ class AppTextField extends StatefulWidget {
     required this.hint,
     this.icon,
     this.lines = 1,
-    this.color = AppColors.assignmentCardBg,
+    this.color,
     required this.controller,
     required this.onChanged,
     this.focusNode,
@@ -104,7 +107,7 @@ class _AppTextFieldState extends State<AppTextField> {
                   color: AppColors.fieldHint,
                 ),
                 filled: true,
-                fillColor: widget.color,
+                fillColor: widget.color ?? AppColors.assignmentCardBg,
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: icon == null ? 16 : 0,
                   vertical: isLong ? 16 : 19,
@@ -113,7 +116,12 @@ class _AppTextFieldState extends State<AppTextField> {
                     ? null
                     : Padding(
                         padding: const EdgeInsets.only(left: 16, right: 12),
-                        child: SvgPicture.asset(icon, width: 24, height: 24),
+                        child: SvgPicture.asset(
+                          icon,
+                          width: 24,
+                          height: 24,
+                          colorFilter: AppColors.iconFilter,
+                        ),
                       ),
                 prefixIconConstraints: const BoxConstraints(minHeight: 24),
                 suffixIcon: widget.isPassword ? _buildVisibilityButton() : null,
@@ -132,11 +140,12 @@ class _AppTextFieldState extends State<AppTextField> {
 
   Widget _buildVisibilityButton() => IconButton(
     onPressed: () => setState(() => _isHidden = !_isHidden),
-    tooltip: _isHidden ? 'Show password' : 'Hide password',
+    tooltip: _isHidden ? t('Show password') : t('Hide password'),
     icon: SvgPicture.asset(
       _isHidden ? 'assets/icons/eye.svg' : 'assets/icons/eye_off.svg',
       width: 24,
       height: 24,
+      colorFilter: AppColors.iconFilter,
     ),
   );
 

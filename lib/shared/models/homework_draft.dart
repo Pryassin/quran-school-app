@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/painting.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 
+import '../../core/l10n/app_language.dart';
 import 'submitted_file.dart';
 
 /// Formatting of one character of a written answer.
@@ -157,9 +158,9 @@ class WrittenAnswer {
 /// 101000 becomes "99 KB", 1572864 becomes "1.5 MB".
 String formatFileSize(int bytes) {
   const megabyte = 1024 * 1024;
-  if (bytes < megabyte) return '${(bytes / 1024).ceil()} KB';
+  if (bytes < megabyte) return t('{size} KB', {'size': (bytes / 1024).ceil()});
   final size = (bytes / megabyte).toStringAsFixed(1);
-  return '${size.replaceFirst('.0', '')} MB';
+  return t('{size} MB', {'size': size.replaceFirst('.0', '')});
 }
 
 /// A PDF chosen from the phone.

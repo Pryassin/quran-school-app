@@ -46,7 +46,7 @@ class AppSelectField extends StatelessWidget {
                 ),
               ),
               if (onTap != null)
-                const RotatedBox(
+                RotatedBox(
                   quarterTurns: 1,
                   child: AppChevron(color: AppColors.primaryGreen),
                 ),

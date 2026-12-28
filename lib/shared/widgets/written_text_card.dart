@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_card.dart';
@@ -14,7 +15,7 @@ class WrittenTextCard extends ConsumerWidget {
   final String draftId;
 
   /// Shown while there is no text.
-  final String hint;
+  final String? hint;
 
   /// The path of the text editor.
   final String editorPath;
@@ -22,7 +23,7 @@ class WrittenTextCard extends ConsumerWidget {
   const WrittenTextCard({
     super.key,
     required this.draftId,
-    this.hint = 'Answer',
+    this.hint,
     required this.editorPath,
   });
 
@@ -42,13 +43,13 @@ class WrittenTextCard extends ConsumerWidget {
               spacing: 4,
               children: [
                 Text(
-                  title.isEmpty ? 'Title' : title,
+                  title.isEmpty ? t('Title') : title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.answerTitle,
                 ),
                 Text(
-                  text.isEmpty ? hint : text,
+                  text.isEmpty ? hint ?? t('Answer') : text,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.cardBody.copyWith(
@@ -64,9 +65,10 @@ class WrittenTextCard extends ConsumerWidget {
           const SizedBox(width: 16),
           SvgPicture.asset(
             'assets/icons/edit.svg',
+            colorFilter: AppColors.greenIconFilter,
             width: 24,
             height: 24,
-            semanticsLabel: 'Edit',
+            semanticsLabel: t('Edit'),
           ),
         ],
       ),

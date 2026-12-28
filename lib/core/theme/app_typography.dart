@@ -12,7 +12,7 @@ abstract final class AppTypography {
   // Material's default spacing, which the design does not have.
 
   // News header: Rubik Medium 16, #000000.
-  static const sectionTitle = TextStyle(
+  static TextStyle get sectionTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 16,
     letterSpacing: 0,
@@ -23,7 +23,7 @@ abstract final class AppTypography {
 
   // Banner title: Rubik Semi Bold 20, line height 128.3%.
   // Base color black; the highlighted word uses primaryGreen.
-  static const bannerTitle = TextStyle(
+  static TextStyle get bannerTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 20,
     letterSpacing: 0,
@@ -33,7 +33,7 @@ abstract final class AppTypography {
   );
 
   // Tile title: Rubik Semi Bold 18, line height 28, #041330.
-  static const tileTitle = TextStyle(
+  static TextStyle get tileTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 18,
     letterSpacing: 0,
@@ -43,7 +43,7 @@ abstract final class AppTypography {
   );
 
   // Banner subtitle: Rubik Regular 12, line height 128.3%, #000000.
-  static const bodyMuted = TextStyle(
+  static TextStyle get bodyMuted => TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     letterSpacing: 0,
@@ -52,7 +52,7 @@ abstract final class AppTypography {
   );
 
   // Button label: Inter Semi Bold 10, line height 128.3%.
-  static const buttonLabel = TextStyle(
+  static TextStyle get buttonLabel => const TextStyle(
     fontFamily: 'Inter',
     fontSize: 10,
     letterSpacing: 0,
@@ -61,7 +61,7 @@ abstract final class AppTypography {
   );
 
   // School name next to the logo: Rubik Semi Bold 14.
-  static const brandTitle = TextStyle(
+  static TextStyle get brandTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0,
@@ -71,7 +71,7 @@ abstract final class AppTypography {
   );
 
   // Line under the school name: Rubik Regular 8.
-  static const brandSubtitle = TextStyle(
+  static TextStyle get brandSubtitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 8,
     letterSpacing: 0,
@@ -80,7 +80,7 @@ abstract final class AppTypography {
   );
 
   // News card caption: Rubik Medium 13.
-  static const newsTitle = TextStyle(
+  static TextStyle get newsTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 13,
     letterSpacing: 0,
@@ -90,7 +90,7 @@ abstract final class AppTypography {
   );
 
   // Screen title in the header: Rubik Regular 18, #000000.
-  static const screenTitle = TextStyle(
+  static TextStyle get screenTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 18,
     letterSpacing: 0,
@@ -99,7 +99,7 @@ abstract final class AppTypography {
   );
 
   // Segments and filter chips: Material label large, Roboto Medium 14/20.
-  static const controlLabel = TextStyle(
+  static TextStyle get controlLabel => const TextStyle(
     fontFamily: 'Roboto',
     fontSize: 14,
     letterSpacing: 0.1,
@@ -108,7 +108,7 @@ abstract final class AppTypography {
   );
 
   // Assignment card title: Rubik Medium 18.
-  static const cardTitle = TextStyle(
+  static TextStyle get cardTitle => const TextStyle(
     fontFamily: fontFamily,
     fontSize: 18,
     letterSpacing: 0,
@@ -117,7 +117,7 @@ abstract final class AppTypography {
   );
 
   // Teacher, date and "Instructions:" on the assignment card: Rubik 14.
-  static const cardMeta = TextStyle(
+  static TextStyle get cardMeta => const TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0,
@@ -125,7 +125,7 @@ abstract final class AppTypography {
   );
 
   // Instructions on the assignment card: Rubik Regular 14, line height 19.
-  static const cardBody = TextStyle(
+  static TextStyle get cardBody => const TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0,
@@ -133,7 +133,7 @@ abstract final class AppTypography {
   );
 
   // "See more" on the assignment card: Rubik Medium 10.
-  static const cardAction = TextStyle(
+  static TextStyle get cardAction => const TextStyle(
     fontFamily: fontFamily,
     fontSize: 10,
     letterSpacing: 0,
@@ -143,7 +143,7 @@ abstract final class AppTypography {
   );
 
   // Full-width button: Rubik Medium 14, line height 20.
-  static const wideButtonLabel = TextStyle(
+  static TextStyle get wideButtonLabel => const TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0.1,
@@ -153,7 +153,7 @@ abstract final class AppTypography {
   );
 
   // File tiles on the assignment details: Rubik Regular 9.
-  static const attachment = TextStyle(
+  static TextStyle get attachment => TextStyle(
     fontFamily: fontFamily,
     fontSize: 9,
     letterSpacing: 0,
@@ -162,7 +162,7 @@ abstract final class AppTypography {
   );
 
   // Title on the written answer card: Rubik Medium 16, line height 24.
-  static const answerTitle = TextStyle(
+  static TextStyle get answerTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 16,
     letterSpacing: 0.15,
@@ -172,7 +172,7 @@ abstract final class AppTypography {
   );
 
   // "Upload IMG", "Upload PDF" and "Add": Rubik Regular 11, line height 24.
-  static const uploadLabel = TextStyle(
+  static TextStyle get uploadLabel => TextStyle(
     fontFamily: fontFamily,
     fontSize: 11,
     letterSpacing: 0.15,
@@ -181,7 +181,7 @@ abstract final class AppTypography {
   );
 
   // Black upload button and file size: Rubik Regular 10.
-  static const caption = TextStyle(
+  static TextStyle get caption => TextStyle(
     fontFamily: fontFamily,
     fontSize: 10,
     letterSpacing: 0,
@@ -190,7 +190,7 @@ abstract final class AppTypography {
   );
 
   // Second line of a list card: Rubik Regular 14, line height 20.
-  static const listBody = TextStyle(
+  static TextStyle get listBody => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0.25,
@@ -199,7 +199,7 @@ abstract final class AppTypography {
   );
 
   // "Absent" badge: Rubik Regular 9.
-  static const badge = TextStyle(
+  static TextStyle get badge => TextStyle(
     fontFamily: fontFamily,
     fontSize: 9,
     letterSpacing: 0,
@@ -208,7 +208,7 @@ abstract final class AppTypography {
   );
 
   // "You're Doing Great", group and course names: Rubik Medium 20.
-  static const heading = TextStyle(
+  static TextStyle get heading => TextStyle(
     fontFamily: fontFamily,
     fontSize: 20,
     letterSpacing: 0,
@@ -218,7 +218,7 @@ abstract final class AppTypography {
   );
 
   // Text of a course or news page: Rubik Regular 14, line height 20.
-  static const article = TextStyle(
+  static TextStyle get article => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0,
@@ -227,7 +227,7 @@ abstract final class AppTypography {
   );
 
   // Text editor title: Rubik Semi Bold 22, letter spacing 4%.
-  static const editorTitle = TextStyle(
+  static TextStyle get editorTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 22,
     letterSpacing: 0.88,
@@ -237,16 +237,16 @@ abstract final class AppTypography {
   );
 
   // Text editor body: Rubik Regular 14, line height 24, #121212 at 82%.
-  static const editorBody = TextStyle(
+  static TextStyle get editorBody => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0,
-    color: Color(0xD1121212),
+    color: AppColors.editorText,
     height: 24 / 14,
   );
 
   // "Well Submitted": Rubik Semi Bold 24, letter spacing 4%.
-  static const confirmationTitle = TextStyle(
+  static TextStyle get confirmationTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 24,
     letterSpacing: 0.96,
@@ -256,7 +256,7 @@ abstract final class AppTypography {
   );
 
   // Empty and error screens: letter spacing 4%.
-  static const stateTitle = TextStyle(
+  static TextStyle get stateTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 18,
     letterSpacing: 0.72,
@@ -264,7 +264,7 @@ abstract final class AppTypography {
     color: AppColors.navSelected,
     height: 28 / 18,
   );
-  static const stateMessage = TextStyle(
+  static TextStyle get stateMessage => TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     letterSpacing: 0.48,
@@ -273,7 +273,7 @@ abstract final class AppTypography {
   );
 
   // "Try again": Rubik Bold 12.
-  static const stateAction = TextStyle(
+  static TextStyle get stateAction => TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     letterSpacing: 0.48,
@@ -283,7 +283,7 @@ abstract final class AppTypography {
   );
 
   // "Welcome to The Companions School" on the login screen: Rubik Semi Bold 22.
-  static const loginTitle = TextStyle(
+  static TextStyle get loginTitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 22,
     letterSpacing: 0,
@@ -293,7 +293,7 @@ abstract final class AppTypography {
   );
 
   // Line under the login title: Rubik Regular 14.
-  static const loginSubtitle = TextStyle(
+  static TextStyle get loginSubtitle => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0,
@@ -302,7 +302,7 @@ abstract final class AppTypography {
   );
 
   // Label and text of a form field: Rubik Regular 14, as on Profile.
-  static const field = TextStyle(
+  static TextStyle get field => TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     letterSpacing: 0.5,
@@ -311,7 +311,7 @@ abstract final class AppTypography {
   );
 
   // Error and help lines on the login screen: Rubik Regular 12.
-  static const loginNote = TextStyle(
+  static TextStyle get loginNote => TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     letterSpacing: 0,

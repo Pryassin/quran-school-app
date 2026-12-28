@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_tappable.dart';
@@ -25,11 +26,11 @@ class PhotoUploadBox extends ConsumerWidget {
         draft.sentFiles.where((file) => file.isImage).length;
     return _UploadBox(
       label: switch (count) {
-        0 => 'Upload IMG',
-        1 => '1 image added',
-        _ => '$count images added',
+        0 => t('Upload IMG'),
+        1 => t('1 image added'),
+        _ => t('{count} images added', {'count': count}),
       },
-      buttonLabel: 'Choose image',
+      buttonLabel: t('Choose image'),
       onTap: () => pickSafely(context, notifier.addPhotos),
     );
   }
@@ -46,8 +47,8 @@ class PdfUploadBox extends ConsumerWidget {
     final draft = ref.watch(homeworkDraftProvider(draftId));
     final notifier = ref.read(homeworkDraftProvider(draftId).notifier);
     return _UploadBox(
-      label: draft.pdf?.name ?? _sentPdf(draft) ?? 'Upload PDF',
-      buttonLabel: 'Choose a file',
+      label: draft.pdf?.name ?? _sentPdf(draft) ?? t('Upload PDF'),
+      buttonLabel: t('Choose a file'),
       onTap: () => pickSafely(context, notifier.choosePdf),
     );
   }
@@ -84,6 +85,7 @@ class _UploadBox extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 'assets/icons/document_upload.svg',
+                colorFilter: AppColors.iconFilter,
                 width: 24,
                 height: 24,
               ),
@@ -100,7 +102,7 @@ class _UploadBox extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: 24),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.navSelected,
+                  color: AppColors.darkFill,
                   borderRadius: BorderRadius.circular(5),
                 ),
                 child: Text(

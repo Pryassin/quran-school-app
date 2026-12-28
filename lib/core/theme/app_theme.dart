@@ -4,12 +4,13 @@ import 'app_colors.dart';
 import 'app_typography.dart';
 
 abstract final class AppTheme {
-  static ThemeData get light => ThemeData(
+  static ThemeData get current => ThemeData(
     useMaterial3: true,
     fontFamily: AppTypography.fontFamily,
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.primaryGreen,
+      seedColor: AppColors.greenFill,
+      brightness: AppColors.isDark ? Brightness.dark : Brightness.light,
       surface: AppColors.background,
     ),
     navigationBarTheme: NavigationBarThemeData(

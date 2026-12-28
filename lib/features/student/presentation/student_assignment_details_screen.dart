@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../shared/screens/assignment_details_screen.dart';
 import '../providers/student_assignments_provider.dart';
 
@@ -13,8 +14,8 @@ class StudentAssignmentDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) => AssignmentDetailsScreen(
     provider: studentAssignmentsProvider,
     assignmentId: assignmentId,
-    errorMessage: 'Your assignments could not be loaded',
-    homeworkTitle: 'Your homework:',
+    errorMessage: t('Your assignments could not be loaded'),
+    homeworkTitle: t('Your homework:'),
     listPath: '/student/assignments',
     canSubmit: true,
   );

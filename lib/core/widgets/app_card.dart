@@ -6,7 +6,9 @@ import 'app_tappable.dart';
 /// Bordered surface. Its corner radius is 12 on most Figma screens.
 class AppCard extends StatelessWidget {
   final EdgeInsets padding;
-  final Color color;
+
+  /// The usual card color by default.
+  final Color? color;
   final double radius;
   final VoidCallback? onTap;
   final Widget child;
@@ -15,7 +17,7 @@ class AppCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.color = AppColors.assignmentCardBg,
+    this.color,
     this.radius = 12,
     this.onTap,
   });
@@ -27,7 +29,10 @@ class AppCard extends StatelessWidget {
     final card = Container(
       width: double.infinity,
       padding: padding,
-      decoration: BoxDecoration(color: color, borderRadius: borderRadius),
+      decoration: BoxDecoration(
+        color: color ?? AppColors.assignmentCardBg,
+        borderRadius: borderRadius,
+      ),
       // In front, so the border does not add to the padding.
       foregroundDecoration: BoxDecoration(
         borderRadius: borderRadius,

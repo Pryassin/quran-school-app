@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../models/homework_draft.dart';
 
 /// Text field controller that keeps a style for every character.
@@ -170,7 +171,10 @@ List<TextSpan> buildAnswerSpans(String text, List<AnswerStyle> styles) {
 TextStyle _toTextStyle(AnswerStyle style) => TextStyle(
   fontWeight: style.bold ? FontWeight.w700 : null,
   fontStyle: style.italic ? FontStyle.italic : null,
-  color: style.color,
+  color: switch (style.color) {
+    null => null,
+    final color => AppColors.readable(color),
+  },
   decoration: TextDecoration.combine([
     if (style.underline) TextDecoration.underline,
     if (style.strike) TextDecoration.lineThrough,

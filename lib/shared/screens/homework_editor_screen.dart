@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_screen_header.dart';
@@ -17,13 +18,9 @@ class HomeworkEditorScreen extends ConsumerStatefulWidget {
   final String draftId;
 
   /// Shown while there is no text.
-  final String hint;
+  final String? hint;
 
-  const HomeworkEditorScreen({
-    super.key,
-    required this.draftId,
-    this.hint = 'Answer',
-  });
+  const HomeworkEditorScreen({super.key, required this.draftId, this.hint});
 
   @override
   ConsumerState<HomeworkEditorScreen> createState() =>
@@ -87,7 +84,10 @@ class _HomeworkEditorScreenState extends ConsumerState<HomeworkEditorScreen> {
                   cursorColor: AppColors.navSelected,
                   textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.next,
-                  decoration: _decoration('Title', AppTypography.editorTitle),
+                  decoration: _decoration(
+                    t('Title'),
+                    AppTypography.editorTitle,
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
@@ -107,8 +107,11 @@ class _HomeworkEditorScreenState extends ConsumerState<HomeworkEditorScreen> {
                   cursorColor: AppColors.navSelected,
                   textCapitalization: TextCapitalization.sentences,
                   keyboardType: TextInputType.multiline,
-                  decoration: _decoration(widget.hint, AppTypography.editorBody)
-                      .copyWith(
+                  decoration:
+                      _decoration(
+                        widget.hint ?? t('Answer'),
+                        AppTypography.editorBody,
+                      ).copyWith(
                         // The field keeps 3 px free for the cursor, so 13 + 3 = 16.
                         contentPadding: const EdgeInsets.only(
                           left: 16,

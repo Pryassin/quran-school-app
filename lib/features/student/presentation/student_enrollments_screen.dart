@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_message_page.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../shared/models/school_class.dart';
-import '../providers/student_school_provider.dart';
 import '../../../shared/widgets/card_list_skeleton.dart';
 import '../../../shared/widgets/photo_card.dart';
 import '../../../shared/widgets/school_images.dart';
+import '../providers/student_school_provider.dart';
 
 /// My enrollments, from the Figma section "Enrollment": the courses of every
 /// class the student is in.
@@ -21,22 +22,22 @@ class StudentEnrollmentsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppAsyncScreen(
       value: ref.watch(studentClassesProvider),
-      title: 'My enrollments',
+      title: t('My enrollments'),
       onBack: () => context.go('/student'),
-      skeleton: const CardListSkeleton(label: 'Loading enrollments'),
-      errorMessage: 'Your enrollments could not be loaded',
+      skeleton: CardListSkeleton(label: t('Loading enrollments')),
+      errorMessage: t('Your enrollments could not be loaded'),
       onRetry: () => ref.invalidate(studentClassesProvider),
       builder: (classes) {
         final courses = [for (final item in classes) ...item.courses];
         return AppRefreshIndicator(
           onRefresh: () => ref.refresh(studentClassesProvider.future),
           child: courses.isEmpty
-              ? const AppMessagePage(
+              ? AppMessagePage(
                   message: AppStateMessage(
                     imagePath: 'assets/images/state_no_homework.png',
-                    imageSize: Size(267.47, 212.86),
-                    title: 'No enrolled courses',
-                    message: 'You are not enrolled in any course yet',
+                    imageSize: const Size(267.47, 212.86),
+                    title: t('No enrolled courses'),
+                    message: t('You are not enrolled in any course yet'),
                   ),
                 )
               : ListView.separated(

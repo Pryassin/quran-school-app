@@ -9,7 +9,9 @@ import 'app_spinner.dart';
 class AppWideButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
-  final Color color;
+
+  /// Green by default.
+  final Color? color;
 
   /// Fades the button, shows a spinner and ignores taps.
   final bool isLoading;
@@ -18,12 +20,13 @@ class AppWideButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = AppColors.primaryGreen,
+    this.color,
     this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.greenFill;
     final text = Text(
       label,
       style: isLoading

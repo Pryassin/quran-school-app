@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_inline_note.dart';
 import '../../../../core/widgets/app_user_avatar.dart';
@@ -18,7 +19,7 @@ class ChildrenCard extends ConsumerWidget {
     return AppCard(
       child: switch (ref.watch(childrenProvider)) {
         AsyncValue(value: final children?) when children.isEmpty =>
-          const AppInlineNote(NoChildrenMessage.text),
+          AppInlineNote(NoChildrenMessage.text),
         AsyncValue(value: final children?) => Column(
           spacing: 16,
           children: [
@@ -31,7 +32,7 @@ class ChildrenCard extends ConsumerWidget {
                   size: 40,
                 ),
                 name: child.fullName,
-                detail: 'Student',
+                detail: t('Student'),
               ),
           ],
         ),
@@ -40,7 +41,7 @@ class ChildrenCard extends ConsumerWidget {
           child: SkeletonBone(width: 160, height: 40),
         ),
         _ => AppInlineNote(
-          'Your children could not be loaded',
+          t('Your children could not be loaded'),
           onRetry: () => ref.invalidate(childrenProvider),
         ),
       },

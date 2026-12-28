@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/network/file_repository.dart';
 import '../../core/widgets/app_inline_note.dart';
 import '../../core/widgets/app_news_card.dart';
@@ -23,9 +24,9 @@ class HomeNews extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final news = ref.watch(newsProvider);
     return switch (news) {
-      AsyncValue(value: final items?) when items.isEmpty => const Padding(
+      AsyncValue(value: final items?) when items.isEmpty => Padding(
         padding: _padding,
-        child: AppInlineNote('There is no news at this moment'),
+        child: AppInlineNote(t('There is no news at this moment')),
       ),
       AsyncValue(value: final items?) => _Row(
         children: [
@@ -41,7 +42,7 @@ class HomeNews extends ConsumerWidget {
       _ => Padding(
         padding: _padding,
         child: AppInlineNote(
-          'The news could not be loaded',
+          t('The news could not be loaded'),
           onRetry: () => ref.invalidate(newsProvider),
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/network/api_error.dart';
 import '../../../../core/widgets/app_confirm_dialog.dart';
 import '../../../../core/widgets/app_messenger.dart';
@@ -24,24 +25,27 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
 
   Future<void> _open({required bool isRequested}) async {
     final role = ref.read(sessionProvider).value?.role;
-    final lost = role == UserSession.parentRole
-        ? 'follow your children'
-        : 'see your classes and homework';
     final isConfirmed = isRequested
         ? await showConfirmDialog(
             context,
-            title: 'Deletion requested',
-            message: 'Your school has not answered yet.',
-            confirmLabel: 'Cancel request',
-            cancelLabel: 'Close',
+            title: t('Deletion requested'),
+            message: t('Your school has not answered yet.'),
+            confirmLabel: t('Cancel request'),
+            cancelLabel: t('Close'),
           )
         : await showConfirmDialog(
             context,
-            title: 'Delete your account?',
-            message:
-                'Your school has to accept first. After that you cannot log '
-                'in or $lost anymore.',
-            confirmLabel: 'Send request',
+            title: t('Delete your account?'),
+            message: role == UserSession.parentRole
+                ? t(
+                    'Your school has to accept first. After that you cannot '
+                    'log in or follow your children anymore.',
+                  )
+                : t(
+                    'Your school has to accept first. After that you cannot '
+                    'log in or see your classes and homework anymore.',
+                  ),
+            confirmLabel: t('Send request'),
             isDestructive: true,
           );
     if (!isConfirmed || !mounted) return;
@@ -56,8 +60,8 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
     } on DioException catch (error) {
       messenger.showMessage(
         error.isConnectionProblem
-            ? "Can't connect. Check your internet and try again."
-            : 'Could not send your request. Try again.',
+            ? t("Can't connect. Check your internet and try again.")
+            : t('Could not send your request. Try again.'),
       );
     } finally {
       if (mounted) setState(() => _isSending = false);
@@ -70,8 +74,8 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
     final isRequested = profile?.isDeletionRequested ?? false;
     return ProfileRow(
       icon: 'trash',
-      label: 'Delete Account',
-      value: isRequested ? 'Requested' : null,
+      label: t('Delete Account'),
+      value: isRequested ? t('Requested') : null,
       onTap: profile == null || _isSending
           ? null
           : () => _open(isRequested: isRequested),

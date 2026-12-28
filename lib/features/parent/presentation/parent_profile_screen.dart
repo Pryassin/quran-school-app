@@ -5,6 +5,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../providers/parent_provider.dart';
 import 'widgets/children_card.dart';
+import '../../../core/l10n/app_language.dart';
 
 /// Profile tab of a parent, with their children.
 class ParentProfileScreen extends ConsumerWidget {
@@ -12,10 +13,10 @@ class ParentProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ProfileScreen(
-    details: const [
-      Text('My Children', style: AppTypography.field),
-      ChildrenCard(),
-      SizedBox(height: 4),
+    details: [
+      Text(t('My Children'), style: AppTypography.field),
+      const ChildrenCard(),
+      const SizedBox(height: 4),
     ],
     onRefresh: () => ref.refresh(childrenProvider.future),
   );

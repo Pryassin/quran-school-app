@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/widgets/app_state_message.dart';
 import '../../../../shared/models/assignment_model.dart';
-import '../../providers/student_assignments_provider.dart';
 import '../../../../shared/widgets/assignments_load_error.dart';
+import '../../providers/student_assignments_provider.dart';
 import 'homework_submission_skeleton.dart';
 
 /// Shows [child] only when homework can be sent for the assignment, and the
@@ -49,11 +50,11 @@ class PendingAssignmentView extends ConsumerWidget {
       if (item.id != assignmentId) continue;
       if (item.canSubmit) return child;
       if (item.status == AssignmentStatus.pending) {
-        return const _NotAvailable(message: 'The deadline has passed');
+        return _NotAvailable(message: t('The deadline has passed'));
       }
     }
-    return const _NotAvailable(
-      message: 'This homework was already sent or removed',
+    return _NotAvailable(
+      message: t('This homework was already sent or removed'),
     );
   }
 }
@@ -70,7 +71,7 @@ class _NotAvailable extends StatelessWidget {
       child: AppStateMessage(
         imagePath: 'assets/images/state_no_homework.png',
         imageSize: const Size(267.47, 212.86),
-        title: 'Nothing to submit',
+        title: t('Nothing to submit'),
         message: message,
       ),
     );

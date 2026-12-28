@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/utils/date_format.dart';
 import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_filter_chips.dart';
@@ -25,10 +26,10 @@ class TeacherHomeworkListScreen extends ConsumerWidget {
     final provider = groupHomeworkProvider(groupId);
     return AppAsyncScreen(
       value: ref.watch(provider),
-      title: 'My Homeworks',
+      title: t('My Homeworks'),
       onBack: () => context.go('/teacher/homework'),
       skeleton: const HomeworkListSkeleton(),
-      errorMessage: 'The homeworks could not be loaded',
+      errorMessage: t('The homeworks could not be loaded'),
       onRetry: () => ref.invalidate(provider),
       builder: (items) => _HomeworkList(
         items: items,
@@ -95,8 +96,8 @@ class _HomeworkListState extends State<_HomeworkList> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AppSegmentedSwitch(
-          firstLabel: 'Pending',
-          secondLabel: 'Corrected',
+          firstLabel: t('Pending'),
+          secondLabel: t('Corrected'),
           isSecond: _showCorrected,
           onChanged: (value) => setState(() => _showCorrected = value),
         ),
@@ -114,10 +115,10 @@ class _HomeworkListState extends State<_HomeworkList> {
                     message: AppStateMessage(
                       imagePath: 'assets/images/state_no_homework.png',
                       imageSize: const Size(267.47, 212.86),
-                      title: 'No homeworks yet',
+                      title: t('No homeworks yet'),
                       message: _showCorrected
-                          ? 'There are no corrected homeworks here'
-                          : 'There are no homeworks to correct here',
+                          ? t('There are no corrected homeworks here')
+                          : t('There are no homeworks to correct here'),
                     ),
                   )
                 : ListView.separated(

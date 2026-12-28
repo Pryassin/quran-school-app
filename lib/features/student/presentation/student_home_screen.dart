@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_action_tile.dart';
 import '../../../core/widgets/app_brand_header.dart';
@@ -34,11 +35,12 @@ class StudentHomeScreen extends ConsumerWidget {
                       const AppBrandHeader(),
                       const SizedBox(height: 24),
                       AppFeatureBanner(
-                        titlePrefix: 'See your ',
-                        titleHighlight: 'Enrollments',
-                        subtitle: 'View your enrolled courses and continue learning journey',
+                        title: t('See your *Enrollments*'),
+                        subtitle: t(
+                          'View your enrolled courses and continue learning journey',
+                        ),
                         imagePath: 'assets/images/banner_enrollments.jpg',
-                        actionLabel: 'See Now',
+                        actionLabel: t('See Now'),
                         onAction: () => context.go('/student/enrollments'),
                       ),
                       // Figma: 16 px between the banner and the tiles.
@@ -56,7 +58,7 @@ class StudentHomeScreen extends ConsumerWidget {
                         ),
                         children: [
                           AppActionTile(
-                            title: 'Your\nProgress',
+                            title: t('Your\nProgress'),
                             backgroundColor: AppColors.cardCoral,
                             assetPath: 'assets/images/tile_progress.png',
                             iconWidth: 81,
@@ -65,7 +67,7 @@ class StudentHomeScreen extends ConsumerWidget {
                             onTap: () => context.go('/student/progress'),
                           ),
                           AppActionTile(
-                            title: 'Your\nAttendance',
+                            title: t('Your\nAttendance'),
                             backgroundColor: AppColors.cardPurple,
                             assetPath: 'assets/images/tile_attendance.png',
                             iconWidth: 74,
@@ -74,7 +76,7 @@ class StudentHomeScreen extends ConsumerWidget {
                             onTap: () => context.go('/student/attendance'),
                           ),
                           AppActionTile(
-                            title: 'Your\nGroup',
+                            title: t('Your\nGroup'),
                             backgroundColor: AppColors.cardBlue,
                             assetPath: 'assets/images/tile_group.png',
                             iconWidth: 83,
@@ -83,7 +85,7 @@ class StudentHomeScreen extends ConsumerWidget {
                             onTap: () => context.go('/student/group'),
                           ),
                           AppActionTile(
-                            title: 'See\nSchedule',
+                            title: t('See\nSchedule'),
                             backgroundColor: AppColors.cardMint,
                             assetPath: 'assets/images/tile_schedule.png',
                             iconWidth: 79,
@@ -96,7 +98,7 @@ class StudentHomeScreen extends ConsumerWidget {
                       // Figma: 24 px between the tiles and the News header.
                       const SizedBox(height: 24),
 
-                      const AppSectionHeader(title: 'News'),
+                      AppSectionHeader(title: t('News')),
                     ],
                   ),
                 ),

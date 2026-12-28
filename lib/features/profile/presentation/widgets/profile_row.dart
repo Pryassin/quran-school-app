@@ -12,7 +12,7 @@ class ProfileRow extends StatelessWidget {
   final String icon;
   final String label;
   final String? value;
-  final Color color;
+  final Color? color;
   final VoidCallback? onTap;
 
   const ProfileRow({
@@ -20,13 +20,14 @@ class ProfileRow extends StatelessWidget {
     required this.icon,
     required this.label,
     this.value,
-    this.color = AppColors.assignmentText,
+    this.color,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final value = this.value;
+    final color = this.color ?? AppColors.assignmentText;
     return AppCard(
       onTap: onTap,
       child: Row(
@@ -52,7 +53,7 @@ class ProfileRow extends StatelessWidget {
                 style: AppTypography.field.copyWith(color: AppColors.textMuted),
               ),
             ),
-          if (onTap != null) const AppChevron(color: AppColors.primaryGreen),
+          if (onTap != null) AppChevron(color: AppColors.primaryGreen),
         ],
       ),
     );

@@ -22,7 +22,7 @@ class AppActionTile extends StatelessWidget {
   /// Tile height for the current text size: 198 at the default size, and
   /// taller with larger system text so the two-line title stays inside.
   static double heightOf(BuildContext context) {
-    const style = AppTypography.tileTitle;
+    final style = AppTypography.tileTitle;
     final lineHeight =
         MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
     return math.max(198, _titleTop + 2 * lineHeight + _titleBottomGap);

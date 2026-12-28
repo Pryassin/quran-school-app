@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/skeleton_bone.dart';
 
@@ -10,7 +11,7 @@ class ScheduleSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SkeletonPage(
-      label: 'Loading schedule',
+      label: t('Loading schedule'),
       children: [
         const SkeletonHeader(),
         const SizedBox(height: 40),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_tappable.dart';
 import 'answer_text_controller.dart';
@@ -26,7 +27,7 @@ class AnswerToolbar extends StatefulWidget {
 class _AnswerToolbarState extends State<AnswerToolbar> {
   static const _colors = <String, Color?>{
     'Black': null,
-    'Green': AppColors.primaryGreen,
+    'Green': AppColors.greenFill,
     'Red': Color(0xFFC62828),
     'Blue': Color(0xFF1565C0),
     'Orange': Color(0xFFB45309),
@@ -71,19 +72,19 @@ class _AnswerToolbarState extends State<AnswerToolbar> {
     final style = controller.currentStyle;
     return [
       _button(
-        'Italic',
+        t('Italic'),
         _svg('format_italic', style.italic),
         () => controller.applyStyle((s) => s.copyWith(italic: !style.italic)),
         isSelected: style.italic,
       ),
       _button(
-        'Bold',
+        t('Bold'),
         _png('format_bold', style.bold),
         () => controller.applyStyle((s) => s.copyWith(bold: !style.bold)),
         isSelected: style.bold,
       ),
       _button(
-        'Underline',
+        t('Underline'),
         _png('format_underline', style.underline),
         () => controller.applyStyle(
           (s) => s.copyWith(underline: !style.underline),
@@ -91,21 +92,21 @@ class _AnswerToolbarState extends State<AnswerToolbar> {
         isSelected: style.underline,
       ),
       _button(
-        'Strikethrough',
+        t('Strikethrough'),
         _png('format_strike', style.strike),
         () => controller.applyStyle((s) => s.copyWith(strike: !style.strike)),
         isSelected: style.strike,
       ),
       _button(
-        'Text color',
+        t('Text color'),
         _swatch(style.color),
         () => setState(() => _showColors = true),
       ),
-      _alignButton('Align left', 'format_align_left', TextAlign.left),
-      _alignButton('Align center', 'format_align_center', TextAlign.center),
-      _alignButton('Align right', 'format_align_right', TextAlign.right),
+      _alignButton(t('Align left'), 'format_align_left', TextAlign.left),
+      _alignButton(t('Align center'), 'format_align_center', TextAlign.center),
+      _alignButton(t('Align right'), 'format_align_right', TextAlign.right),
       _button(
-        'Bullet list',
+        t('Bullet list'),
         _svg('format_list', false),
         controller.toggleBullets,
       ),
@@ -114,7 +115,7 @@ class _AnswerToolbarState extends State<AnswerToolbar> {
 
   List<Widget> _colorButtons() => [
     for (final MapEntry(key: name, value: color) in _colors.entries)
-      _button(name, _swatch(color), () {
+      _button(t(name), _swatch(color), () {
         widget.controller.applyStyle((s) => s.withColor(color));
         setState(() => _showColors = false);
       }, isSelected: widget.controller.currentStyle.color == color),
@@ -151,7 +152,7 @@ class _AnswerToolbarState extends State<AnswerToolbar> {
   }
 
   static Color _iconColor(bool isSelected) =>
-      isSelected ? AppColors.primaryGreen : Colors.black;
+      isSelected ? AppColors.primaryGreen : AppColors.textBlack;
 
   static Widget _svg(String name, bool isSelected) => SvgPicture.asset(
     'assets/icons/$name.svg',
@@ -171,9 +172,9 @@ class _AnswerToolbarState extends State<AnswerToolbar> {
     width: 12,
     height: 12,
     decoration: BoxDecoration(
-      color: color ?? Colors.black,
+      color: color == null ? AppColors.textBlack : AppColors.readable(color),
       borderRadius: BorderRadius.circular(1),
-      border: Border.all(color: Colors.white),
+      border: Border.all(color: AppColors.background),
     ),
   );
 }

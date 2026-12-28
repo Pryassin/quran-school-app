@@ -37,7 +37,7 @@ class HomeMenuCard extends StatelessWidget {
             filterQuality: FilterQuality.medium,
           ),
           Expanded(child: Text(title, style: AppTypography.tileTitle)),
-          const AppChevron(color: AppColors.primaryGreen),
+          AppChevron(color: AppColors.primaryGreen),
         ],
       ),
     );

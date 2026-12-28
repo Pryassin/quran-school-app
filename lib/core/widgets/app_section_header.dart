@@ -14,7 +14,7 @@ class AppSectionHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(child: Text(title, style: AppTypography.sectionTitle)),
-        if (trailing != null) trailing!,
+        ?trailing,
       ],
     );
   }

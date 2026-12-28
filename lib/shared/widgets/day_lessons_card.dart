@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_card.dart';
+import '../../core/widgets/app_picture.dart';
 import '../../core/widgets/app_user_avatar.dart';
 import '../models/lesson.dart';
-import 'school_images.dart';
 import 'person_tile.dart';
+import 'school_images.dart';
 
 /// The lessons of one day below a [title], or "No classes".
 class DayLessonsCard extends StatelessWidget {
@@ -44,17 +46,13 @@ class DayLessonsCard extends StatelessWidget {
                 if (lessons.isNotEmpty)
                   Text(
                     lessons.length == 1
-                        ? '1 Class'
-                        : '${lessons.length} Classes',
+                        ? t('1 Class')
+                        : t('{count} Classes', {'count': lessons.length}),
                     style: AppTypography.caption,
                   ),
               ],
             ),
-            const Divider(
-              height: 25,
-              thickness: 1,
-              color: AppColors.heroCardBorder,
-            ),
+            Divider(height: 25, thickness: 1, color: AppColors.heroCardBorder),
           ],
           if (lessons.isEmpty)
             const _NoLessons()
@@ -97,7 +95,10 @@ class LessonTile extends StatelessWidget {
         isCompact: true,
         trailing: Text(
           '${lesson.startTime}\n${lesson.endTime}',
-          semanticsLabel: 'From ${lesson.startTime} to ${lesson.endTime}',
+          semanticsLabel: t('From {start} to {end}', {
+            'start': lesson.startTime,
+            'end': lesson.endTime,
+          }),
           style: AppTypography.bodyMuted,
         ),
       ),
@@ -115,14 +116,13 @@ class _NoLessons extends StatelessWidget {
       child: Column(
         spacing: 8,
         children: [
-          Image.asset(
+          const AppPicture(
             'assets/images/state_no_classes.png',
             width: 124,
             height: 103,
-            filterQuality: FilterQuality.medium,
           ),
           Text(
-            'No classes',
+            t('No classes'),
             style: AppTypography.cardMeta.copyWith(
               color: AppColors.cardText,
               fontWeight: FontWeight.w500,

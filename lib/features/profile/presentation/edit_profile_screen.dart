@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/widgets/app_form_error.dart';
 import '../../../core/widgets/app_screen_header.dart';
@@ -56,7 +57,7 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
     if (_isSaving) return;
     final email = _email.text.trim();
     if (email.isNotEmpty && !_emailPattern.hasMatch(email)) {
-      _showError('Enter a valid email, or leave it empty.', email: true);
+      _showError(t('Enter a valid email, or leave it empty.'), email: true);
       return;
     }
 
@@ -76,8 +77,8 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
       if (!mounted) return;
       _showError(
         error.isConnectionProblem
-            ? "Can't connect. Check your internet and try again."
-            : 'Could not save your information. Try again.',
+            ? t("Can't connect. Check your internet and try again.")
+            : t('Could not save your information. Try again.'),
       );
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -93,7 +94,7 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AppScreenHeader(
-              title: 'Personal information',
+              title: t('Personal information'),
               onBack: () => context.pop(),
             ),
             Expanded(
@@ -104,8 +105,8 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   spacing: 16,
                   children: [
                     AppTextField(
-                      label: 'Email',
-                      hint: 'Enter your email',
+                      label: t('Email'),
+                      hint: t('Enter your email'),
                       icon: 'assets/icons/email.svg',
                       controller: _email,
                       enabled: !_isSaving,
@@ -116,8 +117,8 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       onChanged: _onChanged,
                     ),
                     AppTextField(
-                      label: 'Phone',
-                      hint: 'Enter your phone number',
+                      label: t('Phone'),
+                      hint: t('Enter your phone number'),
                       icon: 'assets/icons/phone.svg',
                       controller: _phone,
                       enabled: !_isSaving,
@@ -127,8 +128,8 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       onChanged: _onChanged,
                     ),
                     AppTextField(
-                      label: 'Address',
-                      hint: 'Enter your address',
+                      label: t('Address'),
+                      hint: t('Enter your address'),
                       icon: 'assets/icons/home.svg',
                       controller: _address,
                       enabled: !_isSaving,
@@ -141,7 +142,7 @@ class _StudentEditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     ),
                     AppFormError(_error),
                     AppWideButton(
-                      label: 'Save',
+                      label: t('Save'),
                       onPressed: _save,
                       isLoading: _isSaving,
                     ),

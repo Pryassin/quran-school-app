@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/providers/session_provider.dart';
+import '../l10n/app_language.dart';
 
 /// Temporary page for a destination that is not built yet.
 class ComingSoonScreen extends ConsumerWidget {
@@ -22,11 +23,11 @@ class ComingSoonScreen extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Coming soon'),
+            Text(t('Coming soon')),
             if (showLogout)
               TextButton(
                 onPressed: () => ref.read(sessionProvider.notifier).logout(),
-                child: const Text('Log out'),
+                child: Text(t('Log out')),
               ),
           ],
         ),

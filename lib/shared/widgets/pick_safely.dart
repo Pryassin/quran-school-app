@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/widgets/app_messenger.dart';
 import '../models/homework_exception.dart';
 
@@ -15,7 +16,7 @@ Future<void> pickSafely(
     messenger.showMessage(
       error is HomeworkException
           ? error.message
-          : 'Could not open the file. Try again.',
+          : t('Could not open the file. Try again.'),
     );
   }
 }

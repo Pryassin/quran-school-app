@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/network/api_error.dart';
 
 enum HomeworkFailure {
@@ -33,15 +34,19 @@ class HomeworkException implements Exception {
 
   /// What the person reads.
   String get message => switch (failure) {
-    HomeworkFailure.noConnection =>
+    HomeworkFailure.noConnection => t(
       "Can't connect. Check your internet and try again.",
-    HomeworkFailure.alreadySent => 'This homework was already sent.',
-    HomeworkFailure.pastDue => 'The deadline has passed.',
-    HomeworkFailure.fileTooLarge =>
+    ),
+    HomeworkFailure.alreadySent => t('This homework was already sent.'),
+    HomeworkFailure.pastDue => t('The deadline has passed.'),
+    HomeworkFailure.fileTooLarge => t(
       'This file is too large. The limit is 10 MB.',
-    HomeworkFailure.wrongFileType => 'Only PDF, JPG and PNG files can be sent.',
-    HomeworkFailure.tooManyFiles => 'You can send up to 20 files.',
-    HomeworkFailure.unknown => 'Could not send your homework. Try again.',
+    ),
+    HomeworkFailure.wrongFileType => t(
+      'Only PDF, JPG and PNG files can be sent.',
+    ),
+    HomeworkFailure.tooManyFiles => t('You can send up to 20 files.'),
+    HomeworkFailure.unknown => t('Could not send your homework. Try again.'),
   };
 
   @override

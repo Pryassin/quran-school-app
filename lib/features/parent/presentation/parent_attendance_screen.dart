@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_message_page.dart';
 import '../../../core/widgets/app_refresh_indicator.dart';
@@ -21,17 +22,17 @@ class ParentAttendanceScreen extends ConsumerWidget {
     void goBack() => context.go('/parent');
 
     return SelectedChildView(
-      title: 'Attendance',
+      title: t('Attendance'),
       onBack: goBack,
       skeleton: const AttendanceSkeleton(),
       builder: (child) {
         final provider = childAttendanceProvider(child.id);
         return AppAsyncScreen(
           value: ref.watch(provider),
-          title: "${child.firstName}'s Attendance",
+          title: t("{name}'s Attendance", {'name': child.firstName}),
           onBack: goBack,
           skeleton: const AttendanceSkeleton(),
-          errorMessage: 'The attendance could not be loaded',
+          errorMessage: t('The attendance could not be loaded'),
           onRetry: () => ref.invalidate(provider),
           builder: (records) => AppRefreshIndicator(
             onRefresh: () => ref.refresh(provider.future),
@@ -40,9 +41,10 @@ class ParentAttendanceScreen extends ConsumerWidget {
                     message: AppStateMessage(
                       imagePath: 'assets/images/state_no_classes.png',
                       imageSize: const Size(180, 150),
-                      title: 'No attendance yet',
-                      message:
-                          'The classes of ${child.firstName} will show here',
+                      title: t('No attendance yet'),
+                      message: t('The classes of {name} will show here', {
+                        'name': child.firstName,
+                      }),
                     ),
                   )
                 : AttendanceList(

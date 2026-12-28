@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_action_tile.dart';
 import '../../../core/widgets/app_brand_header.dart';
@@ -48,23 +49,23 @@ class ParentHomeScreen extends ConsumerWidget {
                   AsyncValue(value: final child?) => _ChildSection(
                     child: child,
                   ),
-                  AsyncValue(hasValue: true) => const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 48),
+                  AsyncValue(hasValue: true) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 48),
                     child: NoChildrenMessage(),
                   ),
                   AsyncValue(isLoading: true) => const _ChildSkeleton(),
                   _ => Padding(
                     padding: _padding,
                     child: AppInlineNote(
-                      'Your children could not be loaded',
+                      t('Your children could not be loaded'),
                       onRetry: () => ref.invalidate(childrenProvider),
                     ),
                   ),
                 },
                 const SizedBox(height: 24),
-                const Padding(
+                Padding(
                   padding: _padding,
-                  child: AppSectionHeader(title: 'News'),
+                  child: AppSectionHeader(title: t('News')),
                 ),
                 const SizedBox(height: 16),
                 const HomeNews(homePath: '/parent'),
@@ -92,9 +93,9 @@ class _ChildSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (names.length > 1) ...[
-          const Padding(
+          Padding(
             padding: _padding,
-            child: AppSectionHeader(title: 'My Children'),
+            child: AppSectionHeader(title: t('My Children')),
           ),
           AppFilterChips(
             options: names.values.toList(),
@@ -123,7 +124,7 @@ class _ChildSection extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: AppActionTile(
-                        title: "$name's\nProgress",
+                        title: t("{name}'s\nProgress", {'name': name}),
                         backgroundColor: AppColors.cardCoral,
                         assetPath: 'assets/images/tile_progress.png',
                         iconWidth: 81,
@@ -134,7 +135,7 @@ class _ChildSection extends ConsumerWidget {
                     ),
                     Expanded(
                       child: AppActionTile(
-                        title: "$name's\nAttendance",
+                        title: t("{name}'s\nAttendance", {'name': name}),
                         backgroundColor: AppColors.cardPurple,
                         assetPath: 'assets/images/tile_attendance.png',
                         iconWidth: 74,
@@ -168,23 +169,36 @@ class _HomeworkBanner extends ConsumerWidget {
         ?.where((item) => item.canSubmit)
         .length;
     final name = child.firstName;
-    final (prefix, suffix, subtitle) = switch (left) {
+    final (title, subtitle) = switch (left) {
       // Not loaded. The Assignments tab explains any problem.
-      null => ('See the ', '', 'Follow the homework of $name'),
-      0 => ('No ', ' left', '$name has no homework to send'),
-      1 => ('1 ', ' left', '$name still has 1 homework to send'),
-      _ => ('$left ', ' left', '$name still has $left homeworks to send'),
+      null => (
+        t('See the *Homework*'),
+        t('Follow the homework of {name}', {'name': name}),
+      ),
+      0 => (
+        t('No *Homework* left'),
+        t('{name} has no homework to send', {'name': name}),
+      ),
+      1 => (
+        t('1 *Homework* left'),
+        t('{name} still has 1 homework to send', {'name': name}),
+      ),
+      _ => (
+        t('{count} *Homework* left', {'count': left}),
+        t('{name} still has {count} homeworks to send', {
+          'name': name,
+          'count': left,
+        }),
+      ),
     };
 
     return AppFeatureBanner(
       label: child.fullName,
-      titlePrefix: prefix,
-      titleHighlight: 'Homework',
-      titleSuffix: suffix,
+      title: title,
       subtitle: subtitle,
       textWidth: 180,
       imagePath: 'assets/images/banner_enrollments.jpg',
-      actionLabel: 'Check Now',
+      actionLabel: t('Check Now'),
       onAction: () => context.go('/parent/assignments'),
     );
   }
@@ -196,7 +210,7 @@ class _ChildSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Loading your children',
+      label: t('Loading your children'),
       child: const Padding(
         padding: _padding,
         child: Column(

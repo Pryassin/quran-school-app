@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/date_format.dart';
@@ -22,31 +23,28 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppAsyncScreen(
       value: ref.watch(teacherAssignmentsProvider),
-      title: 'Recent Homeworks',
+      title: t('Recent Homeworks'),
       onBack: () => context.go('/teacher'),
-      skeleton: const CardListSkeleton(
-        label: 'Loading homeworks',
-        cardCount: 4,
-      ),
-      errorMessage: 'The homeworks could not be loaded',
+      skeleton: CardListSkeleton(label: t('Loading homeworks'), cardCount: 4),
+      errorMessage: t('The homeworks could not be loaded'),
       onRetry: () => ref.invalidate(teacherAssignmentsProvider),
       builder: (assignments) => Scaffold(
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () => context.go('/teacher/assignments/new'),
-          backgroundColor: AppColors.primaryGreen,
+          backgroundColor: AppColors.greenFill,
           foregroundColor: Colors.white,
           icon: const Icon(Icons.add),
-          label: const Text('New', style: AppTypography.wideButtonLabel),
+          label: Text(t('New'), style: AppTypography.wideButtonLabel),
         ),
         body: AppRefreshIndicator(
           onRefresh: () => ref.refresh(teacherAssignmentsProvider.future),
           child: assignments.isEmpty
-              ? const AppMessagePage(
+              ? AppMessagePage(
                   message: AppStateMessage(
                     imagePath: 'assets/images/state_no_homework.png',
-                    imageSize: Size(267.47, 212.86),
-                    title: 'No recent homeworks',
-                    message: 'Tap New to give homework to a group',
+                    imageSize: const Size(267.47, 212.86),
+                    title: t('No recent homeworks'),
+                    message: t('Tap New to give homework to a group'),
                   ),
                 )
               : ListView.separated(

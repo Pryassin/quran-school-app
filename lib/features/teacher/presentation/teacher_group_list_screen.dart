@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_async_screen.dart';
 import '../../../core/widgets/app_badge.dart';
@@ -31,10 +32,10 @@ class TeacherGroupListScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppAsyncScreen(
       value: ref.watch(teacherGroupsProvider),
-      title: 'My Groups',
+      title: t('My Groups'),
       onBack: () => context.go('/teacher'),
-      skeleton: const CardListSkeleton(label: 'Loading groups', cardCount: 4),
-      errorMessage: 'Your groups could not be loaded',
+      skeleton: CardListSkeleton(label: t('Loading groups'), cardCount: 4),
+      errorMessage: t('Your groups could not be loaded'),
       onRetry: () => ref.invalidate(teacherGroupsProvider),
       builder: (groups) => AppRefreshIndicator(
         onRefresh: () => ref.refresh(teacherGroupsProvider.future),
@@ -51,7 +52,9 @@ class TeacherGroupListScreen extends ConsumerWidget {
                   detail: groups[index].subjectName,
                   badge: showsPending && groups[index].homeworkToGrade > 0
                       ? AppBadge(
-                          label: '${groups[index].homeworkToGrade} pending',
+                          label: t('{count} pending', {
+                            'count': groups[index].homeworkToGrade,
+                          }),
                           color: AppColors.pendingBg,
                         )
                       : null,

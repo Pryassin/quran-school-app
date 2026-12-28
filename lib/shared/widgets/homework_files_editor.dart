@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/network/file_repository.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_card.dart';
+import '../../core/widgets/app_file_icon.dart';
 import '../../core/widgets/app_tappable.dart';
 import '../../core/widgets/dashed_border.dart';
 import '../models/homework_draft.dart';
@@ -90,11 +92,12 @@ class _AddPhotoTile extends StatelessWidget {
               children: [
                 SvgPicture.asset(
                   'assets/icons/image.svg',
+                  colorFilter: AppColors.iconFilter,
                   width: 24,
                   height: 24,
                 ),
                 const SizedBox(height: 4),
-                const Text('Add', style: AppTypography.uploadLabel),
+                Text(t('Add'), style: AppTypography.uploadLabel),
               ],
             ),
           ),
@@ -122,7 +125,7 @@ class _PdfCard extends StatelessWidget {
       padding: const EdgeInsets.only(left: 12, top: 8, bottom: 8),
       child: Row(
         children: [
-          SvgPicture.asset('assets/icons/file_pdf.svg', width: 40, height: 40),
+          const AppFileIcon('file_pdf', size: 40),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -145,9 +148,10 @@ class _PdfCard extends StatelessWidget {
           // 48 px touch area; the icon ends 12 px from the edge.
           IconButton(
             onPressed: onRemove,
-            tooltip: 'Remove PDF',
+            tooltip: t('Remove PDF'),
             icon: SvgPicture.asset(
               'assets/icons/trash.svg',
+              colorFilter: AppColors.iconFilter,
               width: 24,
               height: 24,
             ),
@@ -173,15 +177,14 @@ class _PhotoTile extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // Shows the edges of the tile behind transparent images.
-          const ColoredBox(color: AppColors.skeletonLight),
+          ColoredBox(color: AppColors.skeletonLight),
           if (image != null)
             Image(
               // Decodes a small copy, so many photos do not fill the memory.
               image: ResizeImage(image, width: 400),
               fit: BoxFit.cover,
-              semanticLabel: 'Homework photo',
-              errorBuilder: (_, _, _) =>
-                  const ColoredBox(color: AppColors.skeleton),
+              semanticLabel: t('Homework photo'),
+              errorBuilder: (_, _, _) => ColoredBox(color: AppColors.skeleton),
             ),
           Positioned(
             top: 0,
@@ -189,7 +192,7 @@ class _PhotoTile extends StatelessWidget {
             // 48 px touch area with the icon 8 px from the corner.
             child: IconButton(
               onPressed: onRemove,
-              tooltip: 'Remove photo',
+              tooltip: t('Remove photo'),
               padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
               constraints: const BoxConstraints.tightFor(width: 48, height: 48),
               // The icon is white, so it needs a dark disc on light photos.

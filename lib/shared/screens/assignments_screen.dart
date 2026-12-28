@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
+import '../../core/widgets/app_filter_chips.dart';
 import '../../core/widgets/app_refresh_indicator.dart';
 import '../../core/widgets/app_screen_header.dart';
+import '../../core/widgets/app_segmented_switch.dart';
 import '../../core/widgets/app_state_message.dart';
 import '../models/assignment_model.dart';
 import '../widgets/assignment_card.dart';
-import '../../core/widgets/app_filter_chips.dart';
-import '../../core/widgets/app_segmented_switch.dart';
 import '../widgets/assignments_load_error.dart';
 import '../widgets/assignments_skeleton.dart';
 
@@ -129,8 +130,8 @@ class _AssignmentsViewState extends ConsumerState<_AssignmentsView> {
       children: [
         _Header(screen: screen),
         AppSegmentedSwitch(
-          firstLabel: 'Pending',
-          secondLabel: 'Submitted',
+          firstLabel: t('Pending'),
+          secondLabel: t('Submitted'),
           isSecond: _showSubmitted,
           onChanged: (value) => setState(() => _showSubmitted = value),
         ),
@@ -144,14 +145,14 @@ class _AssignmentsViewState extends ConsumerState<_AssignmentsView> {
           child: AppRefreshIndicator(
             onRefresh: () => ref.refresh(screen.provider.future),
             child: visible.isEmpty
-                ? const SingleChildScrollView(
-                    physics: AlwaysScrollableScrollPhysics(),
-                    padding: EdgeInsets.only(top: 96, bottom: 24),
+                ? SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(top: 96, bottom: 24),
                     child: AppStateMessage(
                       imagePath: 'assets/images/state_no_homework.png',
-                      imageSize: Size(267.47, 212.86),
-                      title: 'No recent homeworks',
-                      message: 'There is no homeworks at this moment',
+                      imageSize: const Size(267.47, 212.86),
+                      title: t('No recent homeworks'),
+                      message: t('There is no homeworks at this moment'),
                     ),
                   )
                 : ListView.separated(

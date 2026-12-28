@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/network/file_repository.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_chevron.dart';
+import '../../core/widgets/app_file_icon.dart';
 import '../../core/widgets/app_tappable.dart';
 import '../models/homework_draft.dart';
 import '../models/submitted_file.dart';
@@ -89,11 +90,7 @@ class _FileRow extends StatelessWidget {
         child: Row(
           spacing: 8,
           children: [
-            SvgPicture.asset(
-              'assets/icons/file_pdf.svg',
-              width: 32,
-              height: 32,
-            ),
+            const AppFileIcon('file_pdf', size: 32),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +111,7 @@ class _FileRow extends StatelessWidget {
                 ],
               ),
             ),
-            const AppChevron(color: AppColors.primaryGreen),
+            AppChevron(color: AppColors.primaryGreen),
           ],
         ),
       ),
@@ -130,11 +127,11 @@ class _Photo extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final photo = ref.watch(fileProvider(file.id));
-    const failed = Center(
+    final failed = Center(
       child: Icon(
         Icons.refresh,
         color: AppColors.textMuted,
-        semanticLabel: 'Load photo again',
+        semanticLabel: t('Load photo again'),
       ),
     );
 
@@ -149,7 +146,7 @@ class _Photo extends ConsumerWidget {
               bytes,
               fit: BoxFit.cover,
               cacheWidth: 400,
-              semanticLabel: 'Homework photo',
+              semanticLabel: t('Homework photo'),
               errorBuilder: (_, _, _) => const SizedBox.expand(),
             ),
           ),

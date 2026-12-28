@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/widgets/app_async_screen.dart';
 import '../../../../core/widgets/app_message_page.dart';
 import '../../../../core/widgets/app_refresh_indicator.dart';
@@ -32,13 +33,13 @@ class SelectedChildView extends ConsumerWidget {
       title: title,
       onBack: onBack,
       skeleton: skeleton,
-      errorMessage: 'Your children could not be loaded',
+      errorMessage: t('Your children could not be loaded'),
       onRetry: () => ref.invalidate(childrenProvider),
       hasHeader: (child) => child == null,
       builder: (child) => child == null
           ? AppRefreshIndicator(
               onRefresh: () => ref.refresh(childrenProvider.future),
-              child: const AppMessagePage(message: NoChildrenMessage()),
+              child: AppMessagePage(message: NoChildrenMessage()),
             )
           // Starts again for another child, without the filters of this one.
           : KeyedSubtree(key: ValueKey(child.id), child: builder(child)),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/widgets/app_button_page.dart';
 import '../../../core/widgets/app_messenger.dart';
 import '../../../core/widgets/app_screen_header.dart';
@@ -37,14 +38,14 @@ class TeacherAssignmentFormScreen extends ConsumerWidget {
           children: [
             AppScreenHeader(
               title: draftId == newAssignmentId
-                  ? 'Create Assignments'
-                  : 'Edit Assignment',
+                  ? t('Create Assignments')
+                  : t('Edit Assignment'),
               onBack: () => context.pop(),
             ),
             Expanded(
               child: AppButtonPage(
                 button: AppWideButton(
-                  label: 'Continue',
+                  label: t('Continue'),
                   onPressed: () => _continue(context, ref),
                 ),
                 children: [

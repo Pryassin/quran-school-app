@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/network/file_repository.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
@@ -19,26 +20,26 @@ class PdfScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppAsyncScreen(
       value: ref.watch(fileProvider(fileId)),
-      title: 'PDF',
+      title: t('PDF'),
       onBack: () => context.pop(),
-      skeleton: const SkeletonPage(
-        label: 'Loading the PDF',
-        children: [
+      skeleton: SkeletonPage(
+        label: t('Loading the PDF'),
+        children: const [
           SkeletonHeader(),
           SizedBox(height: 24),
           SkeletonBone(width: double.infinity, height: 480),
         ],
       ),
-      errorMessage: 'This PDF could not be loaded',
+      errorMessage: t('This PDF could not be loaded'),
       onRetry: () => ref.invalidate(fileProvider(fileId)),
       builder: (bytes) => PdfViewer.data(
         bytes,
         sourceName: fileId,
         params: PdfViewerParams(
           backgroundColor: AppColors.skeletonLight,
-          errorBannerBuilder: (_, _, _, _) => const Center(
+          errorBannerBuilder: (_, _, _, _) => Center(
             child: Text(
-              'This PDF could not be opened',
+              t('This PDF could not be opened'),
               style: AppTypography.stateMessage,
             ),
           ),

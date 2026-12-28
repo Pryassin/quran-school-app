@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/widgets/app_button_page.dart';
 import '../../../core/widgets/app_messenger.dart';
 import '../../../core/widgets/app_screen_header.dart';
@@ -36,12 +37,12 @@ class HomeworkSubmissionScreen extends ConsumerWidget {
         child: PendingAssignmentView(
           assignmentId: assignmentId,
           header: AppScreenHeader(
-            title: 'Submission',
+            title: t('Submission'),
             onBack: () => context.pop(),
           ),
           child: AppButtonPage(
             button: AppWideButton(
-              label: 'Continue',
+              label: t('Continue'),
               onPressed: () => _continue(context, ref),
             ),
             children: [

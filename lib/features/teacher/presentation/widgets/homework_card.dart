@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/date_format.dart';
 import '../../../../core/utils/grade_format.dart';
 import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/app_file_icon.dart';
 import '../../../../core/widgets/app_primary_button.dart';
 import '../../../../core/widgets/app_user_avatar.dart';
 import '../../../../shared/models/student_homework.dart';
@@ -60,7 +61,9 @@ class HomeworkCard extends StatelessWidget {
                 ),
               ),
               AppBadge(
-                label: grade == null ? 'Pending' : '${formatGrade(grade)}/100',
+                label: grade == null
+                    ? t('Pending')
+                    : '${formatGrade(grade)}/100',
                 color: grade == null
                     ? AppColors.pendingBg
                     : AppColors.selectedBg,
@@ -86,14 +89,14 @@ class HomeworkCard extends StatelessWidget {
                         runSpacing: 4,
                         children: [
                           if (files.any((file) => file.isImage))
-                            const _FileTag(
+                            _FileTag(
                               icon: 'file_image',
-                              label: 'Homework.IMG',
+                              label: t('Homework.IMG'),
                             ),
                           if (files.any((file) => !file.isImage))
-                            const _FileTag(
+                            _FileTag(
                               icon: 'file_pdf',
-                              label: 'Homework.PDF',
+                              label: t('Homework.PDF'),
                             ),
                         ],
                       ),
@@ -101,7 +104,7 @@ class HomeworkCard extends StatelessWidget {
                 ),
               ),
               AppPrimaryButton(
-                label: homework.isCorrected ? 'View' : 'Evaluate',
+                label: homework.isCorrected ? t('View') : t('Evaluate'),
                 onPressed: onOpen,
               ),
             ],
@@ -131,7 +134,7 @@ class _FileTag extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 4,
         children: [
-          SvgPicture.asset('assets/icons/$icon.svg', width: 12, height: 12),
+          AppFileIcon(icon, size: 12),
           Flexible(
             child: Text(
               label,

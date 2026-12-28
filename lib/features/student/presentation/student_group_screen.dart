@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_async_screen.dart';
@@ -10,18 +11,18 @@ import '../../../core/widgets/app_refresh_indicator.dart';
 import '../../../core/widgets/app_state_message.dart';
 import '../../../core/widgets/app_user_avatar.dart';
 import '../../../shared/models/school_class.dart';
-import '../../auth/providers/session_provider.dart';
-import '../providers/student_school_provider.dart';
 import '../../../shared/widgets/green_header_page.dart';
 import '../../../shared/widgets/green_photo_header.dart';
 import '../../../shared/widgets/group_skeleton.dart';
-import '../../../shared/widgets/school_images.dart';
 import '../../../shared/widgets/person_tile.dart';
+import '../../../shared/widgets/school_images.dart';
+import '../../auth/providers/session_provider.dart';
+import '../providers/student_school_provider.dart';
 
 /// My Groups, from the Figma section "Group". The design shows one group; any
 /// others follow below it.
 class StudentGroupScreen extends ConsumerWidget {
-  static const _title = 'My Groups';
+  static String get _title => t('My Groups');
 
   const StudentGroupScreen({super.key});
 
@@ -34,7 +35,7 @@ class StudentGroupScreen extends ConsumerWidget {
       title: _title,
       onBack: goBack,
       skeleton: const GroupSkeleton(),
-      errorMessage: 'Your groups could not be loaded',
+      errorMessage: t('Your groups could not be loaded'),
       onRetry: () => ref.invalidate(studentClassesProvider),
       hasHeader: (groups) => groups.isEmpty,
       builder: (groups) {
@@ -44,12 +45,12 @@ class StudentGroupScreen extends ConsumerWidget {
           return AppRefreshIndicator(
             onRefresh: refresh,
             // Not in Figma.
-            child: const AppMessagePage(
+            child: AppMessagePage(
               message: AppStateMessage(
                 imagePath: 'assets/images/state_no_homework.png',
-                imageSize: Size(267.47, 212.86),
-                title: 'No group yet',
-                message: 'You were not added to a group yet',
+                imageSize: const Size(267.47, 212.86),
+                title: t('No group yet'),
+                message: t('You were not added to a group yet'),
               ),
             ),
           );
@@ -97,12 +98,12 @@ class _GroupList extends StatelessWidget {
             ),
             if (index == 0) ...[
               const SizedBox(height: 40),
-              Text('Student name:', style: label),
+              Text(t('Student name:'), style: label),
               const SizedBox(height: 4),
               Text(studentName, style: AppTypography.answerTitle),
             ],
             const SizedBox(height: 40),
-            Text('Teachers:', style: label),
+            Text(t('Teachers:'), style: label),
             for (final course in group.courses)
               Padding(
                 padding: const EdgeInsets.only(top: 8),

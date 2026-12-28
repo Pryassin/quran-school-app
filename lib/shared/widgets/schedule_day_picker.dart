@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/date_format.dart';
@@ -31,7 +32,7 @@ class ScheduleDayPicker extends StatelessWidget {
           child: Row(
             children: [
               AppBackButton(
-                tooltip: 'Previous month',
+                tooltip: t('Previous month'),
                 onPressed: () => onMonthChanged(-1),
               ),
               Expanded(
@@ -42,9 +43,9 @@ class ScheduleDayPicker extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Next month',
+                tooltip: t('Next month'),
                 onPressed: () => onMonthChanged(1),
-                icon: const AppChevron(color: AppColors.assignmentText),
+                icon: AppChevron(color: AppColors.assignmentText),
               ),
             ],
           ),

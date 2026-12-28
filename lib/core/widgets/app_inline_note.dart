@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_typography.dart';
+import '../l10n/app_language.dart';
 
 /// Line of text in place of a part of a screen that is empty or could not be
 /// loaded.
@@ -20,7 +21,7 @@ class AppInlineNote extends StatelessWidget {
         if (onRetry != null)
           TextButton(
             onPressed: onRetry,
-            child: const Text('Try again', style: AppTypography.stateAction),
+            child: Text(t('Try again'), style: AppTypography.stateAction),
           ),
       ],
     );

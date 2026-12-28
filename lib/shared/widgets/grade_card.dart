@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/app_card.dart';
 import '../models/assignment_model.dart';
+import '../../core/l10n/app_language.dart';
 
 /// A graded assignment with the teacher's feedback, if any.
 class GradeCard extends StatelessWidget {
@@ -51,13 +52,12 @@ class GradeCard extends StatelessWidget {
             ],
           ),
           if (remarks.isNotEmpty) ...[
-            const Divider(
-              height: 17,
-              thickness: 1,
-              color: AppColors.heroCardBorder,
-            ),
+            Divider(height: 17, thickness: 1, color: AppColors.heroCardBorder),
             const SizedBox(height: 20),
-            Text('Feedback', style: meta.copyWith(fontWeight: FontWeight.w500)),
+            Text(
+              t('Feedback'),
+              style: meta.copyWith(fontWeight: FontWeight.w500),
+            ),
             const SizedBox(height: 16),
             Text(
               remarks,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/app_language.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/date_format.dart';
@@ -11,10 +12,10 @@ import '../../core/widgets/app_state_message.dart';
 import '../../core/widgets/app_wide_button.dart';
 import '../models/assignment_model.dart';
 import '../widgets/assignment_details_skeleton.dart';
-import '../widgets/homework_header.dart';
-import '../widgets/titled_text.dart';
 import '../widgets/assignments_load_error.dart';
 import '../widgets/homework_content.dart';
+import '../widgets/homework_header.dart';
+import '../widgets/titled_text.dart';
 
 /// One assignment in full, from the Figma frame "Assignment Details".
 class AssignmentDetailsScreen extends ConsumerWidget {
@@ -52,7 +53,7 @@ class AssignmentDetailsScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AppScreenHeader(
-              title: 'Assignment Details',
+              title: t('Assignment Details'),
               onBack: () =>
                   context.canPop() ? context.pop() : context.go(listPath),
             ),
@@ -86,13 +87,13 @@ class AssignmentDetailsScreen extends ConsumerWidget {
         );
       }
     }
-    return const SingleChildScrollView(
-      padding: EdgeInsets.only(top: 96, bottom: 24),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(top: 96, bottom: 24),
       child: AppStateMessage(
         imagePath: 'assets/images/state_no_homework.png',
-        imageSize: Size(267.47, 212.86),
-        title: 'Assignment not found',
-        message: 'It may have been removed by the teacher',
+        imageSize: const Size(267.47, 212.86),
+        title: t('Assignment not found'),
+        message: t('It may have been removed by the teacher'),
       ),
     );
   }
@@ -123,13 +124,13 @@ class _DetailsView extends StatelessWidget {
           if (onNext != null) ...[
             // Figma: 64 px. The button adds 4 px above and below itself.
             const SizedBox(height: 60),
-            AppWideButton(label: 'Next', onPressed: onNext),
+            AppWideButton(label: t('Next'), onPressed: onNext),
           ] else if (assignment.status == AssignmentStatus.pending &&
               assignment.isPastDue) ...[
             const SizedBox(height: 24),
             // Not in Figma; the backend refuses late homework.
-            const Text(
-              'The deadline has passed. Homework can no longer be sent.',
+            Text(
+              t('The deadline has passed. Homework can no longer be sent.'),
               textAlign: TextAlign.center,
               style: AppTypography.loginNote,
             ),
@@ -156,7 +157,7 @@ class _DetailsCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.assignmentCardBg,
         borderRadius: radius,
       ),
@@ -176,7 +177,7 @@ class _DetailsCard extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           HomeworkContent(
-            title: 'Instructions:',
+            title: t('Instructions:'),
             answer: assignment.instructions,
             files: assignment.files,
           ),
@@ -191,11 +192,11 @@ class _DetailsCard extends StatelessWidget {
           // Not in Figma; the requirements ask for the grade and remarks.
           if (grade != null) ...[
             const SizedBox(height: 24),
-            TitledText(title: 'Grade:', text: '${formatGrade(grade)}/100'),
+            TitledText(title: t('Grade:'), text: '${formatGrade(grade)}/100'),
           ],
           if (remarks != null && remarks.isNotEmpty) ...[
             const SizedBox(height: 24),
-            TitledText(title: 'Teacher remarks:', text: remarks),
+            TitledText(title: t('Teacher remarks:'), text: remarks),
           ],
         ],
       ),

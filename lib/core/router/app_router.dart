@@ -11,23 +11,17 @@ import '../../features/parent/presentation/parent_home_screen.dart';
 import '../../features/parent/presentation/parent_profile_screen.dart';
 import '../../features/parent/presentation/parent_progress_screen.dart';
 import '../../features/parent/presentation/parent_shell.dart';
-import '../../shared/screens/homework_editor_screen.dart';
-import '../../shared/screens/pdf_screen.dart';
-import '../../shared/screens/photo_screen.dart';
-import '../../features/student/presentation/student_homework_preview_screen.dart';
+import '../../features/profile/presentation/edit_profile_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/student/presentation/homework_submission_screen.dart';
-import '../widgets/app_success_screen.dart';
-import '../widgets/coming_soon_screen.dart';
 import '../../features/student/presentation/student_assignment_details_screen.dart';
 import '../../features/student/presentation/student_assignments_screen.dart';
 import '../../features/student/presentation/student_attendance_screen.dart';
 import '../../features/student/presentation/student_course_details_screen.dart';
-import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/student/presentation/student_enrollments_screen.dart';
 import '../../features/student/presentation/student_group_screen.dart';
 import '../../features/student/presentation/student_home_screen.dart';
-import '../../shared/screens/news_screen.dart';
-import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/student/presentation/student_homework_preview_screen.dart';
 import '../../features/student/presentation/student_progress_screen.dart';
 import '../../features/student/presentation/student_schedule_screen.dart';
 import '../../features/student/presentation/student_shell.dart';
@@ -37,7 +31,6 @@ import '../../features/teacher/presentation/teacher_assignment_screen.dart';
 import '../../features/teacher/presentation/teacher_assignments_screen.dart';
 import '../../features/teacher/presentation/teacher_attendance_screen.dart';
 import '../../features/teacher/presentation/teacher_grade_screen.dart';
-import '../../features/teacher/providers/teacher_assignments_provider.dart';
 import '../../features/teacher/presentation/teacher_group_list_screen.dart';
 import '../../features/teacher/presentation/teacher_groups_screen.dart';
 import '../../features/teacher/presentation/teacher_home_screen.dart';
@@ -45,6 +38,14 @@ import '../../features/teacher/presentation/teacher_homework_list_screen.dart';
 import '../../features/teacher/presentation/teacher_homework_screen.dart';
 import '../../features/teacher/presentation/teacher_schedule_screen.dart';
 import '../../features/teacher/presentation/teacher_shell.dart';
+import '../../features/teacher/providers/teacher_assignments_provider.dart';
+import '../../shared/screens/homework_editor_screen.dart';
+import '../../shared/screens/news_screen.dart';
+import '../../shared/screens/pdf_screen.dart';
+import '../../shared/screens/photo_screen.dart';
+import '../l10n/app_language.dart';
+import '../widgets/app_success_screen.dart';
+import '../widgets/coming_soon_screen.dart';
 
 /// The form of an assignment, with its preview and text editor.
 GoRoute _assignmentFormRoute(
@@ -68,7 +69,7 @@ GoRoute _assignmentFormRoute(
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => HomeworkEditorScreen(
           draftId: draftIdOf(state),
-          hint: 'Instructions',
+          hint: t('Instructions'),
         ),
       ),
     ],
@@ -115,16 +116,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/student/homework-submitted',
         builder: (context, state) => AppSuccessScreen(
-          message: 'Your work has been successfully submitted',
-          actionLabel: 'Back to home',
+          message: t('Your work has been successfully submitted'),
+          actionLabel: t('Back to home'),
           onDone: () => context.go('/student'),
         ),
       ),
       GoRoute(
         path: '/teacher/homework-graded/:groupId',
         builder: (context, state) => AppSuccessScreen(
-          message: 'Your feedback has been successfully submitted',
-          actionLabel: 'Back to homeworks',
+          message: t('Your feedback has been successfully submitted'),
+          actionLabel: t('Back to homeworks'),
           onDone: () => context.go(
             '/teacher/homework/${state.pathParameters['groupId']}',
           ),
@@ -133,8 +134,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/teacher/assignment-sent',
         builder: (context, state) => AppSuccessScreen(
-          message: 'Your homework has been successfully sent',
-          actionLabel: 'Back to recent',
+          message: t('Your homework has been successfully sent'),
+          actionLabel: t('Back to recent'),
           onDone: () => context.go('/teacher/assignments'),
         ),
       ),

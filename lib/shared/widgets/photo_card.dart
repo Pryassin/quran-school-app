@@ -64,7 +64,7 @@ class PhotoCard extends StatelessWidget {
               ],
             ),
           ),
-          trailing ?? const AppChevron(color: AppColors.primaryGreen),
+          trailing ?? AppChevron(color: AppColors.primaryGreen),
         ],
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_language.dart';
 import '../theme/app_colors.dart';
 import 'app_sheet.dart';
 import 'app_text_link.dart';
@@ -46,7 +47,7 @@ class _CalendarSheetState extends State<_CalendarSheet> {
             data: DatePickerThemeData(
               dayBackgroundColor: WidgetStateProperty.resolveWith(
                 (states) => states.contains(WidgetState.selected)
-                    ? AppColors.primaryGreen
+                    ? AppColors.greenFill
                     : null,
               ),
               todayForegroundColor: WidgetStateProperty.resolveWith(
@@ -56,10 +57,10 @@ class _CalendarSheetState extends State<_CalendarSheet> {
               ),
               todayBackgroundColor: WidgetStateProperty.resolveWith(
                 (states) => states.contains(WidgetState.selected)
-                    ? AppColors.primaryGreen
+                    ? AppColors.greenFill
                     : null,
               ),
-              todayBorder: const BorderSide(color: AppColors.primaryGreen),
+              todayBorder: BorderSide(color: AppColors.primaryGreen),
             ),
             child: CalendarDatePicker(
               initialDate: _day,
@@ -69,10 +70,10 @@ class _CalendarSheetState extends State<_CalendarSheet> {
             ),
           ),
           AppWideButton(
-            label: 'Confirm',
+            label: t('Confirm'),
             onPressed: () => Navigator.pop(context, _day),
           ),
-          AppTextLink(label: 'Cancel', onTap: () => Navigator.pop(context)),
+          AppTextLink(label: t('Cancel'), onTap: () => Navigator.pop(context)),
         ],
       ),
     );

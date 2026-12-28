@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/widgets/skeleton_bone.dart';
 
 /// Loading state of My Homeworks, from the Figma frame "HW Loading".
@@ -9,7 +10,7 @@ class HomeworkListSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SkeletonPage(
-      label: 'Loading homeworks',
+      label: t('Loading homeworks'),
       children: [
         const SkeletonHeader(),
         const SizedBox(height: 24),
