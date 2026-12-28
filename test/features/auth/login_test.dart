@@ -38,6 +38,12 @@ class _FakeAuthRepository implements AuthRepository {
     calls.add((username, password));
     return answer.future;
   }
+
+  @override
+  Future<UserSession?> refresh(String refreshToken) async => null;
+
+  @override
+  Future<void> logout(String refreshToken) async {}
 }
 
 void main() {
@@ -114,6 +120,10 @@ void main() {
       "Can't connect. Check your internet and try again.",
     ),
     (LoginFailure.tooManyTries, 'Too many tries. Wait a moment and try again.'),
+    (
+      LoginFailure.blocked,
+      'Too many wrong passwords. Wait 15 minutes and try again.',
+    ),
     (LoginFailure.unknown, 'Something went wrong. Try again.'),
   ]) {
     testWidgets('explains ${failure.name}, until the text changes', (

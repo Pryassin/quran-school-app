@@ -51,6 +51,8 @@ const french = <String, String>{
       'Nom d’utilisateur ou mot de passe incorrect. Réessayez.',
   'Too many tries. Wait a moment and try again.':
       'Trop de tentatives. Attendez un moment et réessayez.',
+  'Too many wrong passwords. Wait 15 minutes and try again.':
+      'Trop de mots de passe incorrects. Attendez 15 minutes et réessayez.',
   'Something went wrong. Try again.': 'Un problème est survenu. Réessayez.',
   'Personal information': 'Informations personnelles',
   'Other': 'Autres',
@@ -202,6 +204,8 @@ const french = <String, String>{
       'Ce fichier est trop volumineux. La limite est de 10 Mo.',
   'Only PDF, JPG and PNG files can be sent.':
       'Seuls les fichiers PDF, JPG et PNG peuvent être envoyés.',
+  'There is no space left for your files. Tell your school.':
+      'Il n’y a plus d’espace pour vos fichiers. Prévenez votre école.',
   'You can send up to 20 files.': 'Vous pouvez envoyer jusqu’à 20 fichiers.',
   'Could not send your homework. Try again.':
       'Impossible d’envoyer votre devoir. Réessayez.',

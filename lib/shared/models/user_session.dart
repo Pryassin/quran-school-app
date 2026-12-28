@@ -11,11 +11,15 @@ class UserSession {
   final String fullName;
   final String role;
 
+  /// Gets a new token when it is too old. Null if the user must log in then.
+  final String? refreshToken;
+
   const UserSession({
     required this.token,
     required this.username,
     required this.fullName,
     required this.role,
+    this.refreshToken,
   });
 
   factory UserSession.fromJson(Map<String, dynamic> json) => UserSession(
@@ -23,6 +27,7 @@ class UserSession {
     username: json['username'] as String,
     fullName: json['fullName'] as String,
     role: json['role'] as String,
+    refreshToken: json['refreshToken'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -30,7 +35,11 @@ class UserSession {
     'username': username,
     'fullName': fullName,
     'role': role,
+    'refreshToken': ?refreshToken,
   };
+
+  /// Different for each login, but not for each new token.
+  String get loginId => refreshToken ?? token;
 
   /// Path of the user's Home tab. Null for roles without screens.
   // TODO: Add the admin app

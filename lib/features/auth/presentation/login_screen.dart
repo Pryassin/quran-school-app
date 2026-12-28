@@ -101,6 +101,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     LoginFailure.tooManyTries => t(
       'Too many tries. Wait a moment and try again.',
     ),
+    LoginFailure.blocked => t(
+      'Too many wrong passwords. Wait 15 minutes and try again.',
+    ),
     LoginFailure.unknown => t('Something went wrong. Try again.'),
   };
 

@@ -5,7 +5,13 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/api_error.dart';
 import '../../../shared/models/user_session.dart';
 
-enum LoginFailure { wrongCredentials, noConnection, tooManyTries, unknown }
+enum LoginFailure {
+  wrongCredentials,
+  noConnection,
+  tooManyTries,
+  blocked,
+  unknown,
+}
 
 class LoginException implements Exception {
   final LoginFailure failure;
@@ -26,7 +32,11 @@ class AuthRepository {
     try {
       final response = await _client.post<Map<String, dynamic>>(
         'auth/login',
-        data: {'username': username, 'password': password},
+        data: {
+          'username': username,
+          'password': password,
+          'staySignedIn': true,
+        },
       );
       return UserSession.fromJson(response.data!);
     } on DioException catch (error) {
@@ -37,8 +47,28 @@ class AuthRepository {
     }
   }
 
+  /// A new token for the same login. Null if the backend refuses it, so the
+  /// user must log in again. Throws a [DioException] if there is no answer.
+  Future<UserSession?> refresh(String refreshToken) async {
+    try {
+      final response = await _client.post<Map<String, dynamic>>(
+        'auth/refresh',
+        data: {'refreshToken': refreshToken},
+      );
+      return UserSession.fromJson(response.data!);
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 401) return null;
+      rethrow;
+    }
+  }
+
+  /// Makes [refreshToken] useless.
+  Future<void> logout(String refreshToken) =>
+      _client.post<void>('auth/logout', data: {'refreshToken': refreshToken});
+
   static LoginFailure _failureOf(DioException error) {
     if (error.isConnectionProblem) return LoginFailure.noConnection;
+    if (error.code == 'Auth.TooManyAttempts') return LoginFailure.blocked;
     return switch (error.response?.statusCode) {
       401 => LoginFailure.wrongCredentials,
       429 => LoginFailure.tooManyTries,

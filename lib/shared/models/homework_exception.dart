@@ -10,6 +10,7 @@ enum HomeworkFailure {
   fileTooLarge,
   wrongFileType,
   tooManyFiles,
+  noSpace,
   unknown,
 }
 
@@ -28,6 +29,7 @@ class HomeworkException implements Exception {
       'Assignment.PastDueDate' => HomeworkFailure.pastDue,
       'File.TooLarge' => HomeworkFailure.fileTooLarge,
       'File.InvalidType' => HomeworkFailure.wrongFileType,
+      'File.QuotaExceeded' || 'File.StorageFull' => HomeworkFailure.noSpace,
       _ => HomeworkFailure.unknown,
     });
   }
@@ -46,6 +48,9 @@ class HomeworkException implements Exception {
       'Only PDF, JPG and PNG files can be sent.',
     ),
     HomeworkFailure.tooManyFiles => t('You can send up to 20 files.'),
+    HomeworkFailure.noSpace => t(
+      'There is no space left for your files. Tell your school.',
+    ),
     HomeworkFailure.unknown => t('Could not send your homework. Try again.'),
   };
 

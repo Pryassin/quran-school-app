@@ -14,7 +14,7 @@ final studentAttendanceRepositoryProvider = Provider(
 final studentAbsencesProvider = FutureProvider<List<AttendanceRecord>>((
   ref,
 ) async {
-  if (ref.watch(sessionTokenProvider) == null) return const [];
+  if (ref.watch(loginIdProvider) == null) return const [];
   final records = await ref
       .watch(studentAttendanceRepositoryProvider)
       .getAttendance();

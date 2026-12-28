@@ -41,7 +41,7 @@ class ProfileNotifier extends AsyncNotifier<UserProfile> {
 
   @override
   Future<UserProfile> build() async {
-    if (ref.watch(sessionTokenProvider) == null) return const UserProfile();
+    if (ref.watch(loginIdProvider) == null) return const UserProfile();
     try {
       return await ref.watch(profileRepositoryProvider).getProfile();
     } on DioException catch (error) {

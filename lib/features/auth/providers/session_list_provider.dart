@@ -23,4 +23,4 @@ FutureProviderFamily<List<T>, String> sessionListProviderFamily<T>(
 Future<List<T>> _loadForSession<T>(
   Ref ref,
   Future<List<T>> Function() load,
-) async => ref.watch(sessionTokenProvider) == null ? const [] : await load();
+) async => ref.watch(loginIdProvider) == null ? const [] : await load();

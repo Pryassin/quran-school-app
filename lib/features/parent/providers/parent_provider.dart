@@ -36,7 +36,7 @@ final chosenChildIdProvider = NotifierProvider<ChosenChildId, String?>(
 class ChosenChildId extends Notifier<String?> {
   @override
   String? build() {
-    ref.watch(sessionTokenProvider);
+    ref.watch(loginIdProvider);
     return null;
   }
 
