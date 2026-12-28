@@ -250,6 +250,17 @@ void main() {
     expect(find.text('Parent ID'), findsOneWidget);
   });
 
+  testWidgets('can ask to delete the account', (tester) async {
+    const request = 'POST profile/deletion-request';
+    backend.answers[request] = (200, null);
+    await tester.openApp(container);
+    await tapAndWait(tester, 'Profile');
+    await tapAndWait(tester, 'Delete Account');
+    expect(find.textContaining('follow your children'), findsOneWidget);
+    await tapAndWait(tester, 'Send request');
+    expect(backend.count(request), 1);
+  });
+
   testWidgets('opens the news', (tester) async {
     backend.answers['GET news'] = (
       200,

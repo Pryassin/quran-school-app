@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/api_error.dart';
 import '../../../../core/widgets/app_confirm_dialog.dart';
 import '../../../../core/widgets/app_messenger.dart';
+import '../../../../shared/models/user_session.dart';
+import '../../../auth/providers/session_provider.dart';
 import '../../providers/profile_provider.dart';
 import 'profile_row.dart';
 
@@ -21,6 +23,10 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
   bool _isSending = false;
 
   Future<void> _open({required bool isRequested}) async {
+    final role = ref.read(sessionProvider).value?.role;
+    final lost = role == UserSession.parentRole
+        ? 'follow your children'
+        : 'see your classes and homework';
     final isConfirmed = isRequested
         ? await showConfirmDialog(
             context,
@@ -33,8 +39,8 @@ class _DeleteAccountRowState extends ConsumerState<DeleteAccountRow> {
             context,
             title: 'Delete your account?',
             message:
-                'Your school has to accept first. After that you cannot '
-                'log in or see your classes and homework anymore.',
+                'Your school has to accept first. After that you cannot log '
+                'in or $lost anymore.',
             confirmLabel: 'Send request',
             isDestructive: true,
           );
