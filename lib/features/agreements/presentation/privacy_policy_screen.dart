@@ -43,7 +43,11 @@ class PrivacyPolicyScreen extends StatelessWidget {
       ),
       (
         t('How long it is kept'),
-        t('It is deleted 30 days after your child leaves the school.'),
+        t(
+          'Everything about your child is deleted 30 days after your child '
+          'leaves the school. Safety copies are deleted 14 days later. Your '
+          'agreement is kept without the name of your child.',
+        ),
       ),
       (
         t('What you can do'),

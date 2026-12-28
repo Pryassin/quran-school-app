@@ -72,6 +72,7 @@ class _AgreementFormState extends ConsumerState<AgreementForm> {
 
   /// The names, once they are saved.
   List<String>? _saved;
+  DateTime? _savedAt;
 
   @override
   void dispose() {
@@ -116,7 +117,11 @@ class _AgreementFormState extends ConsumerState<AgreementForm> {
           ? repository.agreeForNew(names)
           : repository.agreeFor(child),
     );
-    if (isSaved && mounted) setState(() => _saved = names);
+    if (!isSaved || !mounted) return;
+    setState(() {
+      _saved = names;
+      _savedAt = DateTime.now();
+    });
   }
 
   Future<void> _refuse() async {
@@ -345,7 +350,7 @@ class _AgreementFormState extends ConsumerState<AgreementForm> {
   }
 
   Widget _buildThanks(List<String> names) {
-    final date = formatLongDate(DateTime.now());
+    final date = formatLongDate(_savedAt!);
     final child = widget.child;
     final isOne = names.length == 1;
     return PopScope(

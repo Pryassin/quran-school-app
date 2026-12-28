@@ -103,15 +103,15 @@ class _DetailsState extends ConsumerState<_Details> {
     if (!isConfirmed || !mounted) return;
 
     final messenger = ScaffoldMessenger.of(context);
+    // The parent can leave the page before the answer arrives.
+    final container = ProviderScope.containerOf(context, listen: false);
     setState(() => _isSending = true);
     try {
-      await ref.read(agreementRepositoryProvider).withdraw(child.id!);
-      ref.invalidate(myAgreementsProvider);
-      await ref.read(myAgreementsProvider.future);
+      await container.read(agreementRepositoryProvider).withdraw(child.id!);
     } on DioException catch (error) {
       messenger.showMessage(describeAgreementError(error));
-      ref.invalidate(myAgreementsProvider);
     } finally {
+      container.invalidate(myAgreementsProvider);
       if (mounted) setState(() => _isSending = false);
     }
   }

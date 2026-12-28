@@ -500,6 +500,7 @@ const french = <String, String>{
       'Qui peut voir les informations de votre enfant',
   'You, your child, their teachers and the school’s admins. Other parents and other students cannot see it.': 'Vous, votre enfant, ses enseignants et les administrateurs de l’école. Les autres parents et les autres élèves ne peuvent pas les voir.',
   'How long it is kept': 'Combien de temps',
+  'Everything about your child is deleted 30 days after your child leaves the school. Safety copies are deleted 14 days later. Your agreement is kept without the name of your child.': 'Tout ce qui concerne votre enfant est supprimé 30 jours après son départ de l’école. Les copies de sécurité sont supprimées 14 jours plus tard. Votre accord est gardé sans le nom de votre enfant.',
   'What you can do': 'Ce que vous pouvez faire',
   'You can read and withdraw your agreement in your profile at any time. You can also ask the school to show, correct or delete what it keeps about your child.': 'Vous pouvez relire et retirer votre accord dans votre profil à tout moment. Vous pouvez aussi demander à l’école de vous montrer, de corriger ou de supprimer ce qu’elle garde sur votre enfant.',
   'Questions': 'Questions',
