@@ -19,6 +19,16 @@ class FakeBackend implements HttpClientAdapter {
     'GET news': (200, const <Object?>[]),
     'GET profile': (200, const <String, Object?>{}),
     'GET allocations/my': (200, const <Object?>[]),
+    // A parent who has nothing to answer.
+    'GET parents/agreements': (
+      200,
+      const {
+        'textVersion': 1,
+        'hasAnswered': true,
+        'hasRefused': false,
+        'children': <Object?>[],
+      },
+    ),
   };
 
   int count(String request) =>

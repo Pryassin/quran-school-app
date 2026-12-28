@@ -8,10 +8,14 @@ class AppButtonPage extends StatelessWidget {
   final List<Widget> children;
   final AppWideButton button;
 
+  /// Below the button, for a quieter action.
+  final Widget? footer;
+
   const AppButtonPage({
     super.key,
     required this.children,
     required this.button,
+    this.footer,
   });
 
   @override
@@ -30,7 +34,7 @@ class AppButtonPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: children,
                 ),
-                Padding(padding: const EdgeInsets.only(top: 24), child: button),
+                Column(children: [const SizedBox(height: 24), button, ?footer]),
               ],
             ),
           ),

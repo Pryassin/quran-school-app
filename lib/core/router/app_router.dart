@@ -2,6 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/agreements/presentation/agreement_form.dart';
+import '../../features/agreements/presentation/agreement_screen.dart';
+import '../../features/agreements/presentation/agreements_screen.dart';
+import '../../features/agreements/presentation/privacy_policy_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/providers/session_provider.dart';
 import '../../features/parent/presentation/parent_assignment_details_screen.dart';
@@ -89,6 +93,42 @@ final _editProfileRoute = GoRoute(
   builder: (context, state) => const EditProfileScreen(),
 );
 
+final _agreementsRoute = GoRoute(
+  path: 'agreements',
+  builder: (context, state) => const AgreementsScreen(),
+  routes: [
+    GoRoute(
+      path: 'new',
+      builder: (context, state) {
+        void close() => context.go('/parent/profile/agreements');
+        return AgreementForm(onBack: close, onAgreed: close);
+      },
+    ),
+    GoRoute(
+      path: ':id',
+      builder: (context, state) =>
+          AgreementScreen(id: state.pathParameters['id']!),
+      routes: [
+        GoRoute(
+          path: 'agree',
+          builder: (context, state) => AgreementScreen(
+            id: state.pathParameters['id']!,
+            isAgreeing: true,
+          ),
+        ),
+        GoRoute(
+          path: 'text',
+          builder: (context, state) => AgreementTextScreen(
+            onBack: () => context.go(
+              '/parent/profile/agreements/${state.pathParameters['id']}',
+            ),
+          ),
+        ),
+      ],
+    ),
+  ],
+);
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
   final router = GoRouter(
@@ -138,6 +178,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           actionLabel: t('Back to recent'),
           onDone: () => context.go('/teacher/assignments'),
         ),
+      ),
+      // Outside the tabs: parents also open it before they agreed.
+      GoRoute(
+        path: '/parent/privacy',
+        builder: (context, state) => const PrivacyPolicyScreen(),
       ),
       GoRoute(
         path: '/files/pdf/:id',
@@ -405,7 +450,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/parent/profile',
                 builder: (context, state) => const ParentProfileScreen(),
-                routes: [_editProfileRoute],
+                routes: [_editProfileRoute, _agreementsRoute],
               ),
             ],
           ),

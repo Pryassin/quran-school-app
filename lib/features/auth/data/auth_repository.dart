@@ -10,6 +10,9 @@ enum LoginFailure {
   noConnection,
   tooManyTries,
   blocked,
+
+  /// A parent of the student does not agree.
+  noAgreement,
   unknown,
 }
 
@@ -69,6 +72,7 @@ class AuthRepository {
   static LoginFailure _failureOf(DioException error) {
     if (error.isConnectionProblem) return LoginFailure.noConnection;
     if (error.code == 'Auth.TooManyAttempts') return LoginFailure.blocked;
+    if (error.code == 'Auth.NoAgreement') return LoginFailure.noAgreement;
     return switch (error.response?.statusCode) {
       401 => LoginFailure.wrongCredentials,
       429 => LoginFailure.tooManyTries,

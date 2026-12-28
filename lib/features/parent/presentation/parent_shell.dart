@@ -4,10 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_tab_shell.dart';
 import '../../../shared/providers/news_provider.dart';
+import '../../agreements/presentation/agreement_gate.dart';
 import '../providers/parent_provider.dart';
 
 /// The tabs of the parent.
-class ParentShell extends ConsumerWidget {
+class ParentShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
   /// Path of the page that is open.
@@ -20,12 +21,17 @@ class ParentShell extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return AppTabShell(
-      navigationShell: navigationShell,
-      isLoading: _isLoading(ref),
-      // A page that was open may be about another child.
-      resetsTabs: true,
+  Widget build(BuildContext context) {
+    return AgreementGate(
+      child: Consumer(
+        // Nothing about the children is loaded before the parent answered.
+        builder: (context, ref, _) => AppTabShell(
+          navigationShell: navigationShell,
+          isLoading: _isLoading(ref),
+          // A page that was open may be about another child.
+          resetsTabs: true,
+        ),
+      ),
     );
   }
 
