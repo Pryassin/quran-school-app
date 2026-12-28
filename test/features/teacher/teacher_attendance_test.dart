@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_school_app/core/utils/date_format.dart';
+import 'package:quran_school_app/shared/widgets/attendance_totals.dart';
 
 import '../../support/app_tester.dart';
 import '../../support/fake_backend.dart';
@@ -104,6 +105,8 @@ void main() {
       ],
     });
     expect(find.text('02'), findsOneWidget);
+    // The boxes do not fill the space below a short list.
+    expect(tester.getSize(find.byType(AttendanceTotals)).height, lessThan(80));
     expect(find.text('01'), findsNWidgets(2));
     expect(find.text('Confirm'), findsNothing);
 

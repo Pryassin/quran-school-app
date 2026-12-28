@@ -52,6 +52,7 @@ class _Box extends StatelessWidget {
         // Read as "Present 4".
         child: MergeSemantics(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 label,
