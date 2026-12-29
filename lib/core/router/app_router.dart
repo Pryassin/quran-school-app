@@ -148,8 +148,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // TODO: Replace with the admin screens
       GoRoute(
         path: '/other-role',
-        builder: (context, state) => const ComingSoonScreen(
-          title: 'The Companions School',
+        builder: (context, state) => ComingSoonScreen(
+          title: t('The Companions School'),
           showLogout: true,
         ),
       ),

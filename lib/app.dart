@@ -71,7 +71,7 @@ class _AssahabaAppState extends ConsumerState<AssahabaApp>
       // The clock and battery of the phone stay readable.
       value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: MaterialApp.router(
-        title: 'The Companions School',
+        title: t('The Companions School'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.current,
         locale: Locale(language.code),

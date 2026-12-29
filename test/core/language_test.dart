@@ -36,8 +36,7 @@ void main() {
       for (final file in Directory('lib').listSync(recursive: true))
         if (file is File && file.path.endsWith('.dart'))
           for (final match in plain.allMatches(file.readAsStringSync()))
-            if (!match[0]!.toUpperCase().contains('COMPANIONS SCHOOL') &&
-                !match[0]!.contains('Assahaba Islamic Center'))
+            if (!match[0]!.contains('Assahaba Islamic Center'))
               '${file.path}: ${match[0]}',
     ], isEmpty);
   });

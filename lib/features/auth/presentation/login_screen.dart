@@ -212,7 +212,7 @@ class _LoginHeader extends StatelessWidget {
             text: t('Welcome to\n'),
             children: [
               TextSpan(
-                text: 'The Companions School',
+                text: t('The Companions School'),
                 style: TextStyle(color: AppColors.primaryGreen),
               ),
             ],

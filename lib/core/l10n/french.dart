@@ -33,7 +33,9 @@ const french = <String, String>{
   'Next month': 'Mois suivant',
   'Show password': 'Afficher le mot de passe',
   'Hide password': 'Masquer le mot de passe',
-  'Welcome to\n': 'Bienvenue à\n',
+  'Welcome to\n': 'Bienvenue à l’école\n',
+  'The Companions School': 'Les Compagnons',
+  'THE COMPANIONS SCHOOL': 'LES COMPAGNONS',
   'Log in to follow your classes and homework':
       'Connectez-vous pour suivre vos cours et vos devoirs',
   'Username': 'Nom d’utilisateur',

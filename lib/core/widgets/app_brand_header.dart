@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../l10n/app_language.dart';
 import '../theme/app_typography.dart';
 
 /// Logo and name of the school, at the top of Home.
@@ -22,7 +23,7 @@ class AppBrandHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('THE COMPANIONS SCHOOL', style: AppTypography.brandTitle),
+              Text(t('THE COMPANIONS SCHOOL'), style: AppTypography.brandTitle),
               Text(
                 'Assahaba Islamic Center',
                 style: AppTypography.brandSubtitle,
