@@ -1,0 +1,39 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+# The checks can read the code, not change it.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+
+      - name: Download the packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Check the formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      # Notices about parts of Flutter that will be replaced do not stop the check.
+      - name: Look for mistakes
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test

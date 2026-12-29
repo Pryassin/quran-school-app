@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+
+import '../../core/l10n/app_language.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/skeleton_bone.dart';
+
+/// Loading state of the My Assignments screen, from the Figma frame
+/// "Assignment Loading".
+class AssignmentsSkeleton extends StatelessWidget {
+  const AssignmentsSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: t('Loading assignments'),
+      child: const SingleChildScrollView(
+        physics: NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SkeletonHeader(),
+            SizedBox(height: 32),
+            _SwitchBone(),
+            SizedBox(height: 36),
+            SkeletonChips(),
+            SizedBox(height: 40),
+            _CardBone(),
+            SizedBox(height: 24),
+            _CardBone(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SwitchBone extends StatelessWidget {
+  const _SwitchBone();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 32,
+      clipBehavior: Clip.antiAlias,
+      alignment: Alignment.centerLeft,
+      decoration: BoxDecoration(
+        color: AppColors.skeletonLight,
+        borderRadius: BorderRadius.circular(100),
+      ),
+      child: FractionallySizedBox(
+        widthFactor: 0.5,
+        heightFactor: 1,
+        child: ColoredBox(color: AppColors.skeleton),
+      ),
+    );
+  }
+}
+
+class _CardBone extends StatelessWidget {
+  const _CardBone();
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = BorderRadius.all(Radius.circular(12));
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      decoration: BoxDecoration(
+        color: AppColors.assignmentCardBg,
+        borderRadius: radius,
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: radius,
+        border: Border.all(color: AppColors.heroCardBorder),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            spacing: 12,
+            children: [
+              SkeletonBone(width: 56, height: 56, radius: 28),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 4,
+                children: [
+                  SkeletonBone(width: 86, height: 14),
+                  SkeletonBone(width: 143, height: 20),
+                  SkeletonBone(width: 86, height: 14),
+                ],
+              ),
+            ],
+          ),
+          SizedBox(height: 24),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8,
+            children: [
+              SkeletonBone(width: 86, height: 14),
+              SkeletonBone(width: 263, height: 14),
+              SkeletonBone(width: 263, height: 14),
+              SkeletonBone(width: 177, height: 14),
+              SkeletonBone(width: 78, height: 24, radius: 14),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
