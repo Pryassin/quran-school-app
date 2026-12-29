@@ -492,8 +492,6 @@ const french = <String, String>{
   'The school will not be able to open an account for {name}. You can agree again later.': 'L’école ne pourra pas ouvrir de compte pour {name}. Vous pourrez accepter à nouveau plus tard.',
   'Withdraw': 'Retirer',
   'Agree again': 'Accepter à nouveau',
-  'Draft: the school has not approved this text yet.':
-      'Brouillon : l’école n’a pas encore approuvé ce texte.',
   'What the school keeps': 'Ce que l’école garde',
   'Your name, username and password. The password is stored so that nobody can read it.\nFor your child: name, username, password, class, attendance, homework with its files, grades and teachers’ remarks.\nAn email, a phone number, an address and a photo, only if they are added.\nYour agreements, with their date.': 'Votre nom, votre identifiant et votre mot de passe. Le mot de passe est enregistré de façon que personne ne puisse le lire.\nPour votre enfant : son nom, son identifiant, son mot de passe, sa classe, ses présences, ses devoirs avec leurs fichiers, ses notes et les remarques des enseignants.\nUn e-mail, un numéro de téléphone, une adresse et une photo, seulement s’ils sont ajoutés.\nVos accords, avec leur date.',
   'Why the school keeps it': 'Pourquoi l’école les garde',

@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_language.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_screen_header.dart';
 
 /// Everything the school keeps, and what a parent can ask for.
-// TODO: The school has to approve this text. Then remove the draft card.
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
@@ -75,15 +72,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    AppCard(
-                      color: AppColors.pendingBg,
-                      child: Text(
-                        t('Draft: the school has not approved this text yet.'),
-                        style: AppTypography.listBody,
-                      ),
-                    ),
-                    for (final (title, text) in parts) ...[
-                      const SizedBox(height: 20),
+                    for (final (index, (title, text)) in parts.indexed) ...[
+                      if (index > 0) const SizedBox(height: 20),
                       Text(title, style: AppTypography.sectionTitle),
                       const SizedBox(height: 6),
                       Text(text, style: AppTypography.listBody),
