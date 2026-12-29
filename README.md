@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Pryassin/quran-school-app/actions/workflows/flutter.yml"><img alt="Flutter CI" src="https://github.com/Pryassin/quran-school-app/actions/workflows/flutter.yml/badge.svg?branch=dev"></a>
   <img alt="Flutter 3.50" src="https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white">
   <img alt="Dart 3.14" src="https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white">
   <img alt="Android" src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white">
@@ -134,6 +135,9 @@ dart format --output=none --set-exit-if-changed lib test
 The tests use a fake server and invented people, so they need no phone and no internet. They also check that every text
 has a French translation, and that screens fit a small phone with large text.
 
+GitHub Actions runs the same checks on every push to `dev` and `main`, and on every pull request. The file is
+`.github/workflows/flutter.yml`.
+
 ## Build the app for users
 
 1. Create a signing key once, and keep a copy in a safe place. Phones only accept updates signed with the same key.
@@ -151,6 +155,8 @@ has a French translation, and that screens fit a small phone with large text.
    keyAlias=school
    keyPassword=<password of the key>
    ```
+
+   On Windows, write the path with `/`. In a password, write `\\` for each `\`.
 
 3. Raise `version` in `pubspec.yaml`, then build with the address of the real server:
 
